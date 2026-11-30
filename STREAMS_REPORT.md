@@ -1,6 +1,6 @@
 # Stream Sync Report
 
-**Generated:** 2026-11-29 09:45 UTC
+**Generated:** 2026-11-30 10:55 UTC
 **Validation:** enabled (HEAD-checked)
 
 - **Updated:** 56
@@ -79,7 +79,7 @@
 | `asharq-doc` | UPDATED | `exact:AsharqDocumentary.sa` | 1 | 1 | 2 | 2 |
 | `al-iraqiya` | UPDATED | `fuzzy-title` | 2 | 2 | 5 | 5 |
 | `alsumaria` | ALL_DEAD | `fuzzy-title` | 1 | 0 | 2 | 2 |
-| `alsharqiya` | UPDATED | `exact:AlSharqiya.iq` | 2 | 2 | 5 | 5 |
+| `alsharqiya` | UPDATED | `exact:AlSharqiya.iq` | 2 | 1 | 5 | 5 |
 | `rudaw` | UPDATED | `alt:RudawTV.iq` | 2 | 2 | 4 | 4 |
 | `kurdistan24` | UPDATED | `exact:Kurdistan24.iq` | 1 | 1 | 4 | 4 |
 | `dijlah` | UPDATED | `exact:DijlahTV.iq` | 1 | 1 | 2 | 2 |
