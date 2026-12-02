@@ -1,6 +1,6 @@
 # Stream Sync Report
 
-**Generated:** 2026-12-01 18:27 UTC
+**Generated:** 2026-12-02 23:41 UTC
 **Validation:** enabled (HEAD-checked)
 
 - **Updated:** 56
@@ -22,7 +22,7 @@
 | `otv-lb` | UPDATED | `exact:OneTV.lb` | 1 | 1 | 3 | 3 |
 | `nbn` | UPDATED | `fuzzy-title` | 1 | 1 | 2 | 2 |
 | `teleliban` | ALL_DEAD | `exact:TeleLiban.lb` | 1 | 0 | 4 | 4 |
-| `aljazeera` | UPDATED | `exact:AlJazeera.qa` | 21 | 4 | 5 | 5 |
+| `aljazeera` | UPDATED | `exact:AlJazeera.qa` | 20 | 4 | 5 | 5 |
 | `ajm` | UPDATED | `exact:AlJazeeraMubasher.qa` | 4 | 4 | 5 | 5 |
 | `ajd` | ALL_DEAD | `exact:AlJazeeraDocumentary.qa` | 4 | 0 | 3 | 3 |
 | `alarabiya` | UPDATED | `fuzzy-title` | 10 | 4 | 5 | 5 |
@@ -36,7 +36,7 @@
 | `sky-news-ar` | NOT_IN_HTML | `exact:SkyNewsArabia.ae` | 3 | 3 | 0 | 0 |
 | `bbc-arabic` | NOT_IN_HTML | `fuzzy-title` | 3 | 3 | 0 | 0 |
 | `rt-arabic` | NOT_IN_HTML | `exact:RTArabic.ru` | 2 | 2 | 0 | 0 |
-| `cgtn-arabic` | NOT_IN_HTML | `exact:CGTNArabic.cn` | 3 | 3 | 0 | 0 |
+| `cgtn-arabic` | NOT_IN_HTML | `exact:CGTNArabic.cn` | 2 | 2 | 0 | 0 |
 | `al-hadath` | NOT_IN_HTML | `exact:AlHadath.sa` | 3 | 3 | 0 | 0 |
 | `euronews-ar` | NOT_IN_HTML | `no-match` | 0 | 0 | 0 | 0 |
 | `almashhad` | KEPT_OLD | `no-match` | 0 | 0 | 1 | 1 |
@@ -54,7 +54,7 @@
 | `rotana-cinema` | UPDATED | `alt:RotanaCinemaKSA.sa` | 2 | 1 | 5 | 5 |
 | `mbc-masr` | UPDATED | `exact:MBCMasr.eg` | 2 | 2 | 5 | 5 |
 | `mbc-masr2` | UPDATED | `exact:MBCMasr2.eg` | 1 | 1 | 2 | 2 |
-| `on-tv` | UPDATED | `fuzzy-title` | 54 | 3 | 5 | 5 |
+| `on-tv` | UPDATED | `fuzzy-title` | 53 | 3 | 5 | 5 |
 | `alnahar` | KEPT_OLD | `no-match` | 0 | 0 | 1 | 1 |
 | `alnahar-drama` | KEPT_OLD | `no-match` | 0 | 0 | 1 | 1 |
 | `cbc-egy` | UPDATED | `fuzzy-title` | 33 | 4 | 5 | 5 |
