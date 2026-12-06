@@ -1,10 +1,10 @@
 # Stream Sync Report
 
-**Generated:** 2026-12-05 10:02 UTC
+**Generated:** 2026-12-06 09:46 UTC
 **Validation:** enabled (HEAD-checked)
 
-- **Updated:** 56
-- **Kept old (no fresh streams found):** 17
+- **Updated:** 57
+- **Kept old (no fresh streams found):** 16
 - **Completely dead (no streams anywhere):** 9
 
 ## Per-channel detail
@@ -55,7 +55,7 @@
 | `mbc-masr` | UPDATED | `exact:MBCMasr.eg` | 2 | 2 | 5 | 5 |
 | `mbc-masr2` | UPDATED | `exact:MBCMasr2.eg` | 1 | 1 | 2 | 2 |
 | `on-tv` | UPDATED | `fuzzy-title` | 53 | 3 | 5 | 5 |
-| `alnahar` | KEPT_OLD | `no-match` | 0 | 0 | 1 | 1 |
+| `alnahar` | UPDATED | `fuzzy-title` | 1 | 1 | 1 | 2 |
 | `alnahar-drama` | KEPT_OLD | `no-match` | 0 | 0 | 1 | 1 |
 | `cbc-egy` | UPDATED | `fuzzy-title` | 33 | 4 | 5 | 5 |
 | `ad-aloula` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
@@ -83,7 +83,7 @@
 | `rudaw` | UPDATED | `alt:RudawTV.iq` | 2 | 2 | 4 | 4 |
 | `kurdistan24` | UPDATED | `exact:Kurdistan24.iq` | 1 | 1 | 4 | 4 |
 | `dijlah` | UPDATED | `exact:DijlahTV.iq` | 1 | 1 | 2 | 2 |
-| `palestine-tv` | UPDATED | `fuzzy-title` | 6 | 3 | 5 | 5 |
+| `palestine-tv` | UPDATED | `fuzzy-title` | 6 | 4 | 5 | 5 |
 | `watan-tv` | UPDATED | `fuzzy-title` | 11 | 4 | 5 | 5 |
 | `alquds-tv` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `syria-tv` | UPDATED | `exact:SyriaTV.sy` | 4 | 3 | 5 | 5 |
