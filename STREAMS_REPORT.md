@@ -1,6 +1,6 @@
 # Stream Sync Report
 
-**Generated:** 2026-12-11 17:29 UTC
+**Generated:** 2026-12-12 16:21 UTC
 **Validation:** enabled (HEAD-checked)
 
 - **Updated:** 57
@@ -68,7 +68,7 @@
 | `ad-sport1` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `ad-sport2` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `sharjah-sp` | ALL_DEAD | `alt:SharjahSports.ae` | 1 | 0 | 5 | 5 |
-| `dubai-sp2` | UPDATED | `fuzzy-title` | 4 | 1 | 5 | 5 |
+| `dubai-sp2` | UPDATED | `fuzzy-title` | 4 | 2 | 5 | 5 |
 | `dubai-sp3` | KEPT_OLD | `no-match` | 0 | 0 | 5 | 5 |
 | `spacetoon` | UPDATED | `fuzzy-title` | 2 | 2 | 5 | 5 |
 | `mbc3` | UPDATED | `fuzzy-title` | 4 | 4 | 5 | 5 |
@@ -77,7 +77,7 @@
 | `quran-kareem` | UPDATED | `exact:AlQuranAlKareemTV.sa` | 3 | 3 | 5 | 5 |
 | `sunna-tv` | UPDATED | `exact:AlSunnahAlNabawiyahTV.sa` | 3 | 1 | 5 | 5 |
 | `asharq-doc` | UPDATED | `exact:AsharqDocumentary.sa` | 1 | 1 | 2 | 2 |
-| `al-iraqiya` | UPDATED | `fuzzy-title` | 2 | 1 | 5 | 5 |
+| `al-iraqiya` | UPDATED | `fuzzy-title` | 2 | 2 | 5 | 5 |
 | `alsumaria` | ALL_DEAD | `fuzzy-title` | 1 | 0 | 2 | 2 |
 | `alsharqiya` | UPDATED | `exact:AlSharqiya.iq` | 2 | 1 | 5 | 5 |
 | `rudaw` | UPDATED | `alt:RudawTV.iq` | 2 | 2 | 4 | 4 |
@@ -90,7 +90,7 @@
 | `orient-news` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `syria-al-ikhbariya` | UPDATED | `fuzzy-title` | 5 | 4 | 5 | 5 |
 | `kuwait-tv` | UPDATED | `alt:KTV1.kw` | 2 | 2 | 2 | 2 |
-| `kuwait-alrai` | NOT_IN_HTML | `fuzzy-title` | 3 | 2 | 0 | 0 |
+| `kuwait-alrai` | NOT_IN_HTML | `fuzzy-title` | 3 | 3 | 0 | 0 |
 | `bahrain-tv` | NOT_IN_HTML | `exact:BahrainTV.bh` | 1 | 1 | 0 | 0 |
 | `bahrain-int` | NOT_IN_HTML | `exact:BahrainInternational.bh` | 1 | 1 | 0 | 0 |
 
