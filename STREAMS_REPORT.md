@@ -1,10 +1,10 @@
 # Stream Sync Report
 
-**Generated:** 2026-12-13 15:22 UTC
+**Generated:** 2026-12-14 16:44 UTC
 **Validation:** enabled (HEAD-checked)
 
-- **Updated:** 57
-- **Kept old (no fresh streams found):** 16
+- **Updated:** 58
+- **Kept old (no fresh streams found):** 15
 - **Completely dead (no streams anywhere):** 9
 
 ## Per-channel detail
@@ -47,7 +47,7 @@
 | `mbc-iraq` | UPDATED | `exact:MBCIraq.iq` | 1 | 1 | 3 | 3 |
 | `ifilm-ar` | UPDATED | `exact:iFilmArabic.ir` | 1 | 1 | 4 | 4 |
 | `al-ekhbariya` | UPDATED | `exact:AlEkhbariya.sa` | 2 | 2 | 3 | 3 |
-| `saudi-tv` | UPDATED | `exact:AlSaudiya.sa` | 3 | 2 | 5 | 5 |
+| `saudi-tv` | UPDATED | `exact:AlSaudiya.sa` | 3 | 3 | 5 | 5 |
 | `saudi-alaan` | UPDATED | `exact:AlSaudiyaAlaan.sa` | 1 | 1 | 2 | 2 |
 | `rotana-khalijia` | ALL_DEAD | `exact:RotanaKhalijia.sa` | 1 | 0 | 1 | 1 |
 | `rotana-classic` | UPDATED | `exact:RotanaClassic.sa` | 2 | 1 | 2 | 2 |
@@ -68,8 +68,8 @@
 | `ad-sport1` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `ad-sport2` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `sharjah-sp` | ALL_DEAD | `alt:SharjahSports.ae` | 1 | 0 | 5 | 5 |
-| `dubai-sp2` | UPDATED | `fuzzy-title` | 4 | 2 | 5 | 5 |
-| `dubai-sp3` | KEPT_OLD | `no-match` | 0 | 0 | 5 | 5 |
+| `dubai-sp2` | UPDATED | `fuzzy-title` | 5 | 3 | 5 | 5 |
+| `dubai-sp3` | UPDATED | `fuzzy-title` | 1 | 1 | 5 | 5 |
 | `spacetoon` | UPDATED | `fuzzy-title` | 2 | 2 | 5 | 5 |
 | `mbc3` | UPDATED | `alt:MBC3.ae` | 1 | 1 | 5 | 5 |
 | `majid` | UPDATED | `fuzzy-title` | 1 | 1 | 4 | 4 |
