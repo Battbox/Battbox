@@ -1,6 +1,6 @@
 # Stream Sync Report
 
-**Generated:** 2026-12-14 16:44 UTC
+**Generated:** 2026-12-15 21:04 UTC
 **Validation:** enabled (HEAD-checked)
 
 - **Updated:** 58
@@ -25,7 +25,7 @@
 | `aljazeera` | UPDATED | `exact:AlJazeera.qa` | 19 | 4 | 5 | 5 |
 | `ajm` | UPDATED | `exact:AlJazeeraMubasher.qa` | 4 | 4 | 5 | 5 |
 | `ajd` | ALL_DEAD | `exact:AlJazeeraDocumentary.qa` | 4 | 0 | 3 | 3 |
-| `alarabiya` | UPDATED | `fuzzy-title` | 10 | 4 | 5 | 5 |
+| `alarabiya` | UPDATED | `fuzzy-title` | 11 | 4 | 5 | 5 |
 | `alarabiya-b` | UPDATED | `exact:AlArabiyaBusiness.ae` | 1 | 1 | 3 | 3 |
 | `alaraby` | UPDATED | `alt:AlArabyTV.qa` | 2 | 2 | 5 | 5 |
 | `france24` | UPDATED | `fuzzy-title` | 8 | 4 | 5 | 5 |
