@@ -1,6 +1,6 @@
 # Stream Sync Report
 
-**Generated:** 2026-12-16 13:05 UTC
+**Generated:** 2026-12-17 07:58 UTC
 **Validation:** enabled (HEAD-checked)
 
 - **Updated:** 58
@@ -17,7 +17,7 @@
 | `mayadeen` | UPDATED | `fuzzy-title` | 1 | 1 | 3 | 3 |
 | `manar` | UPDATED | `exact:AlManar.lb` | 1 | 1 | 5 | 5 |
 | `alhiwar` | UPDATED | `fuzzy-title` | 1 | 1 | 2 | 2 |
-| `aliman` | UPDATED | `fuzzy-title` | 5 | 4 | 5 | 5 |
+| `aliman` | UPDATED | `fuzzy-title` | 5 | 3 | 5 | 5 |
 | `assirat` | UPDATED | `fuzzy-title` | 1 | 1 | 3 | 3 |
 | `otv-lb` | UPDATED | `exact:OneTV.lb` | 1 | 1 | 3 | 3 |
 | `nbn` | UPDATED | `fuzzy-title` | 1 | 1 | 2 | 2 |
@@ -46,15 +46,15 @@
 | `mbc5` | UPDATED | `alt:MBC5.ae` | 1 | 1 | 3 | 3 |
 | `mbc-iraq` | UPDATED | `exact:MBCIraq.iq` | 1 | 1 | 3 | 3 |
 | `ifilm-ar` | UPDATED | `exact:iFilmArabic.ir` | 1 | 1 | 4 | 4 |
-| `al-ekhbariya` | UPDATED | `exact:AlEkhbariya.sa` | 2 | 2 | 3 | 3 |
-| `saudi-tv` | UPDATED | `exact:AlSaudiya.sa` | 3 | 3 | 5 | 5 |
+| `al-ekhbariya` | UPDATED | `exact:AlEkhbariya.sa` | 3 | 2 | 3 | 3 |
+| `saudi-tv` | UPDATED | `exact:AlSaudiya.sa` | 4 | 3 | 5 | 5 |
 | `saudi-alaan` | UPDATED | `exact:AlSaudiyaAlaan.sa` | 1 | 1 | 2 | 2 |
 | `rotana-khalijia` | ALL_DEAD | `exact:RotanaKhalijia.sa` | 1 | 0 | 1 | 1 |
 | `rotana-classic` | UPDATED | `exact:RotanaClassic.sa` | 2 | 1 | 2 | 2 |
 | `rotana-cinema` | UPDATED | `alt:RotanaCinemaKSA.sa` | 2 | 1 | 5 | 5 |
 | `mbc-masr` | UPDATED | `exact:MBCMasr.eg` | 2 | 2 | 5 | 5 |
 | `mbc-masr2` | UPDATED | `exact:MBCMasr2.eg` | 1 | 1 | 2 | 2 |
-| `on-tv` | UPDATED | `fuzzy-title` | 54 | 3 | 5 | 5 |
+| `on-tv` | UPDATED | `fuzzy-title` | 54 | 4 | 5 | 5 |
 | `alnahar` | UPDATED | `fuzzy-title` | 1 | 1 | 2 | 2 |
 | `alnahar-drama` | KEPT_OLD | `no-match` | 0 | 0 | 1 | 1 |
 | `cbc-egy` | UPDATED | `fuzzy-title` | 33 | 4 | 5 | 5 |
@@ -74,8 +74,8 @@
 | `mbc3` | UPDATED | `alt:MBC3.ae` | 1 | 1 | 5 | 5 |
 | `majid` | UPDATED | `fuzzy-title` | 1 | 1 | 4 | 4 |
 | `iqraa` | UPDATED | `fuzzy-title` | 3 | 3 | 5 | 5 |
-| `quran-kareem` | UPDATED | `exact:AlQuranAlKareemTV.sa` | 3 | 3 | 5 | 5 |
-| `sunna-tv` | UPDATED | `exact:AlSunnahAlNabawiyahTV.sa` | 3 | 3 | 5 | 5 |
+| `quran-kareem` | UPDATED | `exact:AlQuranAlKareemTV.sa` | 4 | 3 | 5 | 5 |
+| `sunna-tv` | UPDATED | `exact:AlSunnahAlNabawiyahTV.sa` | 4 | 3 | 5 | 5 |
 | `asharq-doc` | UPDATED | `exact:AsharqDocumentary.sa` | 1 | 1 | 2 | 2 |
 | `al-iraqiya` | UPDATED | `fuzzy-title` | 2 | 2 | 5 | 5 |
 | `alsumaria` | ALL_DEAD | `fuzzy-title` | 1 | 0 | 2 | 2 |
@@ -83,16 +83,16 @@
 | `rudaw` | UPDATED | `alt:RudawTV.iq` | 2 | 2 | 4 | 4 |
 | `kurdistan24` | UPDATED | `exact:Kurdistan24.iq` | 1 | 1 | 4 | 4 |
 | `dijlah` | UPDATED | `exact:DijlahTV.iq` | 1 | 1 | 2 | 2 |
-| `palestine-tv` | UPDATED | `fuzzy-title` | 6 | 3 | 5 | 5 |
+| `palestine-tv` | UPDATED | `fuzzy-title` | 6 | 4 | 5 | 5 |
 | `watan-tv` | UPDATED | `fuzzy-title` | 10 | 4 | 5 | 5 |
 | `alquds-tv` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `syria-tv` | UPDATED | `exact:SyriaTV.sy` | 4 | 3 | 5 | 5 |
 | `orient-news` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
-| `syria-al-ikhbariya` | UPDATED | `fuzzy-title` | 5 | 4 | 5 | 5 |
+| `syria-al-ikhbariya` | UPDATED | `fuzzy-title` | 6 | 4 | 5 | 5 |
 | `kuwait-tv` | UPDATED | `alt:KTV1.kw` | 2 | 2 | 2 | 2 |
 | `kuwait-alrai` | NOT_IN_HTML | `fuzzy-title` | 3 | 3 | 0 | 0 |
-| `bahrain-tv` | NOT_IN_HTML | `exact:BahrainTV.bh` | 1 | 1 | 0 | 0 |
-| `bahrain-int` | NOT_IN_HTML | `exact:BahrainInternational.bh` | 1 | 1 | 0 | 0 |
+| `bahrain-tv` | NOT_IN_HTML | `exact:BahrainTV.bh` | 2 | 2 | 0 | 0 |
+| `bahrain-int` | NOT_IN_HTML | `exact:BahrainInternational.bh` | 2 | 2 | 0 | 0 |
 
 ## Legend
 
