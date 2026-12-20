@@ -1,10 +1,10 @@
 # Stream Sync Report
 
-**Generated:** 2026-12-19 07:19 UTC
+**Generated:** 2026-12-20 07:29 UTC
 **Validation:** enabled (HEAD-checked)
 
-- **Updated:** 58
-- **Kept old (no fresh streams found):** 15
+- **Updated:** 59
+- **Kept old (no fresh streams found):** 14
 - **Completely dead (no streams anywhere):** 9
 
 ## Per-channel detail
@@ -32,7 +32,7 @@
 | `dw-ar` | UPDATED | `fuzzy-title` | 1 | 1 | 4 | 4 |
 | `trt-ar` | UPDATED | `exact:TRTArabi.tr` | 1 | 1 | 2 | 2 |
 | `alhurra` | KEPT_OLD | `no-match` | 0 | 0 | 3 | 3 |
-| `almamlaka` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
+| `almamlaka` | UPDATED | `fuzzy-title` | 1 | 1 | 2 | 3 |
 | `sky-news-ar` | NOT_IN_HTML | `exact:SkyNewsArabia.ae` | 3 | 3 | 0 | 0 |
 | `bbc-arabic` | NOT_IN_HTML | `fuzzy-title` | 3 | 3 | 0 | 0 |
 | `rt-arabic` | NOT_IN_HTML | `exact:RTArabic.ru` | 2 | 2 | 0 | 0 |
@@ -70,7 +70,7 @@
 | `sharjah-sp` | ALL_DEAD | `alt:SharjahSports.ae` | 1 | 0 | 5 | 5 |
 | `dubai-sp2` | UPDATED | `fuzzy-title` | 4 | 3 | 5 | 5 |
 | `dubai-sp3` | UPDATED | `fuzzy-title` | 1 | 1 | 5 | 5 |
-| `spacetoon` | UPDATED | `fuzzy-title` | 2 | 1 | 5 | 5 |
+| `spacetoon` | UPDATED | `fuzzy-title` | 2 | 2 | 5 | 5 |
 | `mbc3` | UPDATED | `alt:MBC3.ae` | 2 | 2 | 5 | 5 |
 | `majid` | UPDATED | `fuzzy-title` | 1 | 1 | 4 | 4 |
 | `iqraa` | UPDATED | `fuzzy-title` | 3 | 3 | 5 | 5 |
@@ -83,7 +83,7 @@
 | `rudaw` | UPDATED | `alt:RudawTV.iq` | 2 | 2 | 4 | 4 |
 | `kurdistan24` | UPDATED | `exact:Kurdistan24.iq` | 1 | 1 | 4 | 4 |
 | `dijlah` | UPDATED | `exact:DijlahTV.iq` | 1 | 1 | 2 | 2 |
-| `palestine-tv` | UPDATED | `fuzzy-title` | 6 | 4 | 5 | 5 |
+| `palestine-tv` | UPDATED | `fuzzy-title` | 5 | 4 | 5 | 5 |
 | `watan-tv` | UPDATED | `fuzzy-title` | 10 | 4 | 5 | 5 |
 | `alquds-tv` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `syria-tv` | UPDATED | `exact:SyriaTV.sy` | 4 | 3 | 5 | 5 |
