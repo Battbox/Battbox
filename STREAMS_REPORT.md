@@ -1,10 +1,10 @@
 # Stream Sync Report
 
-**Generated:** 2026-12-20 07:29 UTC
+**Generated:** 2026-12-21 08:17 UTC
 **Validation:** enabled (HEAD-checked)
 
-- **Updated:** 59
-- **Kept old (no fresh streams found):** 14
+- **Updated:** 55
+- **Kept old (no fresh streams found):** 18
 - **Completely dead (no streams anywhere):** 9
 
 ## Per-channel detail
@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|---|
 | `aljadeed` | UPDATED | `exact:AlJadeed.lb` | 2 | 2 | 5 | 5 |
 | `lbc` | UPDATED | `exact:LBCInternational.lb` | 1 | 1 | 5 | 5 |
-| `mtv-lb` | UPDATED | `exact:MTVLebanon.lb` | 2 | 2 | 5 | 5 |
+| `mtv-lb` | UPDATED | `exact:MTVLebanon.lb` | 1 | 1 | 5 | 5 |
 | `mayadeen` | UPDATED | `fuzzy-title` | 1 | 1 | 3 | 3 |
 | `manar` | UPDATED | `exact:AlManar.lb` | 1 | 1 | 5 | 5 |
 | `alhiwar` | UPDATED | `fuzzy-title` | 1 | 1 | 2 | 2 |
@@ -32,7 +32,7 @@
 | `dw-ar` | UPDATED | `fuzzy-title` | 1 | 1 | 4 | 4 |
 | `trt-ar` | UPDATED | `exact:TRTArabi.tr` | 1 | 1 | 2 | 2 |
 | `alhurra` | KEPT_OLD | `no-match` | 0 | 0 | 3 | 3 |
-| `almamlaka` | UPDATED | `fuzzy-title` | 1 | 1 | 2 | 3 |
+| `almamlaka` | ALL_DEAD | `fuzzy-title` | 1 | 0 | 3 | 3 |
 | `sky-news-ar` | NOT_IN_HTML | `exact:SkyNewsArabia.ae` | 3 | 3 | 0 | 0 |
 | `bbc-arabic` | NOT_IN_HTML | `fuzzy-title` | 3 | 3 | 0 | 0 |
 | `rt-arabic` | NOT_IN_HTML | `exact:RTArabic.ru` | 2 | 2 | 0 | 0 |
@@ -55,9 +55,9 @@
 | `mbc-masr` | UPDATED | `exact:MBCMasr.eg` | 2 | 2 | 5 | 5 |
 | `mbc-masr2` | UPDATED | `exact:MBCMasr2.eg` | 1 | 1 | 2 | 2 |
 | `on-tv` | UPDATED | `fuzzy-title` | 53 | 3 | 5 | 5 |
-| `alnahar` | UPDATED | `fuzzy-title` | 1 | 1 | 2 | 2 |
+| `alnahar` | ALL_DEAD | `fuzzy-title` | 1 | 0 | 2 | 2 |
 | `alnahar-drama` | KEPT_OLD | `no-match` | 0 | 0 | 1 | 1 |
-| `cbc-egy` | UPDATED | `exact:CBC.eg` | 1 | 1 | 5 | 5 |
+| `cbc-egy` | ALL_DEAD | `exact:CBC.eg` | 1 | 0 | 5 | 5 |
 | `ad-aloula` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `emirates` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `sharjah-tv` | UPDATED | `exact:SharjahTV.ae` | 2 | 2 | 4 | 4 |
@@ -68,10 +68,10 @@
 | `ad-sport1` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `ad-sport2` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `sharjah-sp` | ALL_DEAD | `alt:SharjahSports.ae` | 1 | 0 | 5 | 5 |
-| `dubai-sp2` | UPDATED | `fuzzy-title` | 4 | 3 | 5 | 5 |
-| `dubai-sp3` | UPDATED | `fuzzy-title` | 1 | 1 | 5 | 5 |
+| `dubai-sp2` | UPDATED | `fuzzy-title` | 4 | 2 | 5 | 5 |
+| `dubai-sp3` | ALL_DEAD | `fuzzy-title` | 1 | 0 | 5 | 5 |
 | `spacetoon` | UPDATED | `fuzzy-title` | 2 | 2 | 5 | 5 |
-| `mbc3` | UPDATED | `alt:MBC3.ae` | 2 | 2 | 5 | 5 |
+| `mbc3` | UPDATED | `alt:MBC3.ae` | 2 | 1 | 5 | 5 |
 | `majid` | UPDATED | `fuzzy-title` | 1 | 1 | 4 | 4 |
 | `iqraa` | UPDATED | `fuzzy-title` | 3 | 3 | 5 | 5 |
 | `quran-kareem` | UPDATED | `exact:AlQuranAlKareemTV.sa` | 4 | 3 | 5 | 5 |
@@ -89,10 +89,10 @@
 | `syria-tv` | UPDATED | `exact:SyriaTV.sy` | 4 | 3 | 5 | 5 |
 | `orient-news` | KEPT_OLD | `no-match` | 0 | 0 | 2 | 2 |
 | `syria-al-ikhbariya` | UPDATED | `fuzzy-title` | 6 | 4 | 5 | 5 |
-| `kuwait-tv` | UPDATED | `alt:KTV1.kw` | 3 | 3 | 3 | 3 |
+| `kuwait-tv` | UPDATED | `alt:KTV1.kw` | 3 | 2 | 3 | 3 |
 | `kuwait-alrai` | NOT_IN_HTML | `fuzzy-title` | 3 | 3 | 0 | 0 |
-| `bahrain-tv` | NOT_IN_HTML | `exact:BahrainTV.bh` | 2 | 2 | 0 | 0 |
-| `bahrain-int` | NOT_IN_HTML | `exact:BahrainInternational.bh` | 2 | 2 | 0 | 0 |
+| `bahrain-tv` | NOT_IN_HTML | `exact:BahrainTV.bh` | 2 | 1 | 0 | 0 |
+| `bahrain-int` | NOT_IN_HTML | `exact:BahrainInternational.bh` | 2 | 1 | 0 | 0 |
 
 ## Legend
 
