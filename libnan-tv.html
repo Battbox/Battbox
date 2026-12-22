@@ -716,6 +716,8 @@ video{
 }
 .has-logo .rc-logo-ph,.has-logo .rw-logo-ph,.has-logo .card-label,
 .has-logo .hero-logo-text,.side-ch-logo.has-logo span{display:none}
+/* a logo still on its way: kept in the layout (so lazy-loading sees it) but invisible */
+img.logo-wait{position:absolute!important;opacity:0;pointer-events:none}
 
 /* Status dot: green = a source was verified by last night's check, amber = none answered */
 .rc-live-dot.warn,.card-hdot.warn,.side-ch-dot.warn{background:var(--gold);box-shadow:none}
@@ -1752,6 +1754,7 @@ var gen = 0;          // bumps on every (re)start so stale callbacks can be igno
 var surfIds = [];     // the list ⏮ / ⏭ and the remote's up/down move through
 var gridIds = [];     // what the channel grid currently shows
 
+var PREFLIGHT_MS = 2500;    // first visit to a channel: how long to wait for sources to answer
 var LOAD_TIMEOUT = 10000;   // a source gets this long to answer with a playlist ...
 var START_TIMEOUT = 16000;  // ... and this long again to show its first picture
 var STALL_SECS   = 12;      // a frozen picture for this long switches source
@@ -1844,12 +1847,19 @@ function norm(s) {
     .replace(/\u0649/g, '\u064A')
     .replace(/\s+/g, ' ').trim();
 }
+// Every tile starts with the channel's name. The logo replaces it only once the
+// picture has really arrived, so a slow or missing logo never leaves a blank tile.
 function logoImg(c, cls) {
   if (!c.logo) return '';
-  return '<img class="' + cls + '" src="' + esc(c.logo) + '" alt="" loading="lazy" decoding="async" ' +
-    'referrerpolicy="no-referrer" onerror="logoFail(this)">';
+  return '<img class="' + (cls ? cls + ' ' : '') + 'logo-wait" src="' + esc(c.logo) + '" alt="" loading="lazy" decoding="async" ' +
+    'referrerpolicy="no-referrer" onload="logoOk(this)" onerror="logoFail(this)">';
 }
-// A logo that will not load falls back to the channel's name.
+function logoOk(img) {
+  var p = img.parentNode;
+  if (!p || !img.naturalWidth) { logoFail(img); return; }
+  img.classList.remove('logo-wait');
+  p.classList.add('has-logo');
+}
 function logoFail(img) {
   var p = img.parentNode;
   if (p && p.classList) p.classList.remove('has-logo');
@@ -1900,7 +1910,7 @@ function setLastGood(id, url) {
 // ─── card templates ────────────────────────────────────────
 function rowCard(c, listKey) {
   return '<div class="row-card' + (isLive(c) ? '' : ' dim') + '" tabindex="0" data-id="' + c.id + '" onclick="play(\'' + c.id + '\',\'' + listKey + '\')">' +
-    '<div class="rc-art' + (c.logo ? ' has-logo' : '') + '"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
+    '<div class="rc-art"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
     '<div class="rc-live-dot' + dotCls(c) + '"></div>' + logoImg(c, 'rc-logo') +
     '<div class="rc-logo-ph">' + esc(c.name) + '</div></div>' +
     '<div class="rc-info"><div class="rc-name">' + esc(c.name) + '</div>' +
@@ -1908,7 +1918,7 @@ function rowCard(c, listKey) {
 }
 function rwCard(c, ts) {
   return '<div class="rw-card" tabindex="0" data-id="' + c.id + '" onclick="play(\'' + c.id + '\',\'recent\')">' +
-    '<div class="rw-art' + (c.logo ? ' has-logo' : '') + '"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
+    '<div class="rw-art"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
     logoImg(c, 'rw-logo') + '<div class="rw-logo-ph">' + esc(c.name) + '</div>' +
     '<div class="rw-resume"><div class="rw-resume-fill" style="width:100%"></div></div></div>' +
     '<div class="rw-info"><div class="rw-name">' + esc(c.name) + '</div>' +
@@ -1916,7 +1926,7 @@ function rwCard(c, ts) {
 }
 function gridCard(c) {
   return '<div class="ch-card' + (isLive(c) ? '' : ' dim') + '" tabindex="0" data-id="' + c.id + '" onclick="cardTap(\'' + c.id + '\')" oncontextmenu="return favToggle(event,\'' + c.id + '\')">' +
-    '<div class="card-art' + (c.logo ? ' has-logo' : '') + '"><div class="card-art-bg" style="' + artBg(c) + '"></div>' +
+    '<div class="card-art"><div class="card-art-bg" style="' + artBg(c) + '"></div>' +
     '<div class="card-hdot' + dotCls(c) + '"></div>' +
     (isFav(c.id) ? '<div class="card-fav">★</div>' : '') + logoImg(c, 'card-logo') +
     '<div class="card-label">' + flagEmoji(c.flag) + '<br>' + esc(c.name) + '</div></div>' +
@@ -1925,7 +1935,7 @@ function gridCard(c) {
 }
 function sideItem(c) {
   return '<div class="side-ch-item" tabindex="0" onclick="play(\'' + c.id + '\')">' +
-    '<div class="side-ch-logo' + (c.logo ? ' has-logo' : '') + '">' + logoImg(c, '') + '<span>' + esc(abbr(c.name)) + '</span></div>' +
+    '<div class="side-ch-logo">' + logoImg(c, '') + '<span>' + esc(abbr(c.name)) + '</span></div>' +
     '<div class="side-ch-name">' + esc(c.name) + '</div>' +
     '<div class="side-ch-dot' + dotCls(c) + '"></div></div>';
 }
@@ -1973,7 +1983,7 @@ function renderHero() {
     s += '<div class="hero-slide' + (i === 0 ? ' active' : '') + '" data-i="' + i + '">' +
       '<div class="hero-bg" style="background:radial-gradient(circle at 28% 30%,' + (c.color || '#00d97e') + '99,#080a0d 68%)"></div>' +
       '<div class="hero-grad"></div>' +
-      '<div class="hero-logo-badge' + (c.logo ? ' has-logo' : '') + '">' + logoImg(c, '') +
+      '<div class="hero-logo-badge">' + logoImg(c, '') +
       '<div class="hero-logo-text">' + esc(shortName(c.name)) + '</div></div>' +
       '<div class="hero-content">' +
       '<div class="hero-cat">' + flagEmoji(c.flag) + ' ' + esc(catLabel(c.cat)) + ' &middot; Live</div>' +
@@ -2139,11 +2149,70 @@ function play(id, listKey) {
   syncFavBtn();
   recordHist(id);
   togQualityMenu(true);
-  session = { id: id, order: sourcesFor(c), pos: 0, played: false, cycles: 0 };
-  startStream();
+  beginSession(c);
   showControls();
   startProg();
   startWatchdog();
+}
+function teardownVideo() {
+  destroyHls();
+  var vid = $('vid');
+  vid.onloadedmetadata = null; vid.onerror = null;
+  if (vid.getAttribute('src')) { try { vid.removeAttribute('src'); vid.load(); } catch (e) {} }
+}
+// Start a channel. If this device already knows a source that works, go straight
+// to it. Otherwise ask every source at once and start with the best-ranked one
+// that answers from here — a source that is fine elsewhere can be blocked in
+// your country, and waiting for each in turn costs ten seconds a time.
+function beginSession(c) {
+  session = { id: c.id, order: sourcesFor(c), pos: 0, played: false, cycles: 0 };
+  var known = lastGood(c.id);
+  if (session.order.length < 2 || (known && session.order[0] === known) || !window.fetch || !window.AbortController) {
+    startStream();
+    return;
+  }
+  var my = ++gen;
+  clearTimeout(loadTimer);
+  teardownVideo();
+  if ($('perr')) $('perr').classList.remove('on');
+  setLoading(true, 'Connecting…');
+  if ($('p-ch-prog')) $('p-ch-prog').textContent = 'Live broadcast';
+  preflight(session.order, function (order) {
+    if (my !== gen || !session) return;
+    session.order = order;
+    startStream();
+  });
+}
+function preflight(urls, done) {
+  var n = urls.length, state = [], ctrls = [], finished = false, tm = null;
+  for (var k = 0; k < n; k++) state.push(0);          // 0 waiting, 1 answered, 2 failed
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearTimeout(tm);
+    ctrls.forEach(function (c) { try { c.abort(); } catch (e) {} });
+    var ok = [], rest = [];
+    urls.forEach(function (u, i) { (state[i] === 1 ? ok : rest).push(u); });
+    done(ok.concat(rest));                             // answered first, ranking kept within each group
+  }
+  // Go as soon as the best-ranked source that answered has nothing better still waiting.
+  function check() {
+    if (finished) return;
+    for (var i = 0; i < n; i++) {
+      if (state[i] === 0) return;
+      if (state[i] === 1) break;
+    }
+    finish();
+  }
+  urls.forEach(function (u, i) {
+    var c = new AbortController();
+    ctrls.push(c);
+    fetch(u, { mode: 'cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: c.signal })
+      .then(function (r) { if (!r.ok) throw new Error('status'); return r.text(); })
+      .then(function (t) { if (state[i] === 0) state[i] = /^\s*#EXTM3U/.test(t.slice(0, 80)) ? 1 : 2; check(); })
+      .catch(function () { if (state[i] === 0) state[i] = 2; check(); });
+  });
+  tm = setTimeout(finish, PREFLIGHT_MS);
 }
 // Order the sources for this device: https before http when the page itself is
 // https (browsers block the http ones there), and the source that last worked first.
@@ -2203,9 +2272,7 @@ function startStream(useNative) {
   session.stall = 0;
   if (!useNative) session.nativeTried = false;
   var vid = $('vid');
-  destroyHls();
-  vid.onloadedmetadata = null; vid.onerror = null;
-  if (vid.getAttribute('src')) { try { vid.removeAttribute('src'); vid.load(); } catch (e) {} }
+  teardownVideo();
   loadTimer = setTimeout(function () { if (my === gen) nextSource(); }, LOAD_TIMEOUT);
 
   if (!useNative && window.Hls && Hls.isSupported()) {
@@ -2299,8 +2366,12 @@ function showError() {
   destroyHls();
   var c = LIST[playIdx], n = session ? session.order.length : 0;
   if ($('err-body')) {
-    $('err-body').textContent = (n > 1 ? 'None of the ' + n + ' sources' : 'The source') +
-      ' for ' + (c ? c.name : 'this channel') + ' answered. It may be off air right now or blocked in your region.';
+    var name = c ? c.name : 'this channel';
+    var httpOnly = location.protocol === 'https:' && !/; wv\)/.test(navigator.userAgent) && session &&
+      session.order.some(function (u) { return /^http:/i.test(u); });
+    $('err-body').textContent = (n > 1 ? 'None of the ' + n + ' sources' : 'The source') + ' for ' + name + ' answered.' +
+      (httpOnly ? ' Its working source is a plain http stream, which web browsers block on this page — it plays in the Libnan TV app on Android and Fire TV.'
+                : ' It may be off air right now or blocked in your region.');
   }
   if ($('p-ch-prog')) $('p-ch-prog').textContent = 'Unavailable';
   if ($('perr')) $('perr').classList.add('on');
@@ -2377,8 +2448,7 @@ function togMute() { var v = $('vid'); v.muted = !v.muted; syncMute(); }
 // "Try again" on the error screen: start over from the best source.
 function retryStream() {
   var c = LIST[playIdx]; if (!c) return;
-  session = { id: c.id, order: sourcesFor(c), pos: 0, played: false, cycles: 0 };
-  startStream();
+  beginSession(c);
 }
 // ↺ in the player: this source is poor — move to the next one.
 function switchSource() {
