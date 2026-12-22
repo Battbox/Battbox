@@ -6,7 +6,7 @@ on:
   workflow_dispatch:        # manual trigger from Actions tab
     inputs:
       validate_streams:
-        description: 'HEAD-check stream URLs before applying (slower, recommended)'
+        description: 'Test every stream before applying (slower, recommended)'
         required: false
         default: 'true'
         type: choice
@@ -15,7 +15,7 @@ on:
           - 'false'
 
 concurrency:
-  group: stream-sync
+  group: stream-sync-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -24,10 +24,14 @@ env:
   CHANNELS_API: https://iptv-org.github.io/api/channels.json
   MIN_STREAM_BYTES: "10000"
   REPORT_FILE: STREAMS_REPORT.md
+  # The address the app is served from. Streams are tested with this Origin so
+  # the CORS result matches what the real app gets.
+  APP_ORIGIN: https://battbox.github.io
 
 jobs:
   sync-streams:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
 
@@ -55,14 +59,11 @@ jobs:
           echo "::endgroup::"
 
       # ─────────────────────────────────────────
-      - name: Back up current HTML
-        run: cp "${{ env.HTML_FILE }}" "${{ env.HTML_FILE }}.bak"
-
-      # ─────────────────────────────────────────
-      - name: Patch stream URLs into app
+      - name: Refresh and test stream URLs
         id: patch
         env:
           VALIDATE_STREAMS: ${{ github.event.inputs.validate_streams || 'true' }}
+          PYTHONDONTWRITEBYTECODE: "1"
         run: |
           # The script self-validates and exits non-zero (without writing) if the
           # result would be corrupted or truncated. A failure here stops the job
@@ -71,30 +72,42 @@ jobs:
 
       # ─────────────────────────────────────────
       - name: Verify HTML integrity (safety net)
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
         run: |
           python3 - <<'PY'
           import re, sys
+          sys.path.insert(0, "scripts")
+          import sync_streams as ss
           html = open("${{ env.HTML_FILE }}", encoding="utf-8").read()
           problems = []
           if not html.rstrip().endswith("</html>"):
               problems.append("file does not end with </html> (truncated?)")
-          if "</script>" not in html:
-              problems.append("missing </script>")
           for sig in ("AV_APPPKGNAME", "[ADS", "CACHEBUSTER", "content_livestream"):
               if sig in html:
                   problems.append("ad-macro signature present: " + sig)
+          try:
+              channels = ss.read_channels(html)
+              print("channel block parses: %d channels, %d stream URLs"
+                    % (len(channels), sum(len(c["streams"]) for c in channels)))
+              for c in channels:
+                  for u in c["streams"]:
+                      if not ss.url_is_safe(u):
+                          problems.append("unsafe URL in %s" % c["id"])
+          except ss.BlockError as ex:
+              problems.append("channel block: %s" % ex)
           blocks = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', html, re.S)
-          if not blocks:
-              problems.append("no inline <script> block found")
-          else:
-              open("inline_check.js", "w", encoding="utf-8").write(blocks[0])
+          if len(blocks) < 2:
+              problems.append("expected the channel data and app engine script blocks")
+          for i, block in enumerate(blocks):
+              open("inline_check_%d.js" % i, "w", encoding="utf-8").write(block)
           if problems:
               sys.stderr.write("INTEGRITY FAIL:\n  - " + "\n  - ".join(problems) + "\n")
               sys.exit(1)
-          print("Structural checks passed")
+          print("Structural checks passed (%d inline script blocks)" % len(blocks))
           PY
-          # Parse-check the inline app script (channel data + engine) with Node.
-          node --check inline_check.js
+          # Parse-check every inline script (channel data + app engine) with Node.
+          for f in inline_check_*.js; do node --check "$f"; done
           echo "node --check passed — HTML is safe to commit"
 
       # ─────────────────────────────────────────
@@ -102,14 +115,13 @@ jobs:
         if: always()
         run: |
           if [ -f "${{ env.REPORT_FILE }}" ]; then
-            echo "## Stream Sync Report" >> $GITHUB_STEP_SUMMARY
             cat "${{ env.REPORT_FILE }}" >> $GITHUB_STEP_SUMMARY
           fi
 
       # ─────────────────────────────────────────
       - name: Clean up temp files
         if: always()
-        run: rm -f streams.json channels.json inline_check.js "${{ env.HTML_FILE }}.bak" "${{ env.HTML_FILE }}.tmp"
+        run: rm -rf streams.json channels.json inline_check_*.js "${{ env.HTML_FILE }}.tmp" scripts/__pycache__
 
       # ─────────────────────────────────────────
       - name: Commit and push
@@ -125,6 +137,6 @@ jobs:
           KEPT="${{ steps.patch.outputs.kept }}"
           DEAD="${{ steps.patch.outputs.dead }}"
           DATE=$(date +'%Y-%m-%d')
-          git commit -m "chore: stream sync ${DATE} — ${UPDATED} updated, ${KEPT} unchanged, ${DEAD} dead"
+          git commit -m "chore: stream sync ${DATE} — ${UPDATED} changed, ${KEPT} unchanged, ${DEAD} with nothing verified"
           git push
           echo "Pushed updated stream URLs"

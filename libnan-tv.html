@@ -6,17 +6,15 @@
 <meta name="description" content="Libnan TV — Free live Arabic television. Lebanon, Iraq, Palestine, Syria, Gulf, News and more. No subscription required.">
 <meta name="theme-color" content="#00d97e">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Libnan TV">
 <title>Libnan TV — Live Arabic Television</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<!-- FIX C1: Preconnect to major stream CDNs for faster tune-in -->
-<link rel="preconnect" href="https://mysat-live.ercdn.net">
-<link rel="preconnect" href="https://shls-live-enc.edgenextcdn.net">
-<link rel="preconnect" href="https://svs.itworkscdn.net">
-<link rel="preconnect" href="https://akamaized.net" crossorigin>
-<link rel="preconnect" href="https://live.alarabiya.net">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://i.imgur.com">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -198,7 +196,7 @@ html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--
   display:flex;align-items:center;justify-content:center;
   backdrop-filter:blur(8px);overflow:hidden
 }
-.hero-logo-badge img{width:48px;height:48px;object-fit:contain}
+.hero-logo-badge img{width:52px;height:52px;object-fit:contain}
 .hero-logo-badge .hero-logo-text{
   font-size:11px;font-weight:800;color:var(--white);
   text-align:center;padding:4px;line-height:1.2
@@ -255,7 +253,7 @@ html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--
 }
 .rc-art-bg{position:absolute;inset:0;opacity:0.25}
 .rc-logo{
-  width:52px;height:52px;object-fit:contain;
+  width:86px;height:44px;object-fit:contain;
   position:relative;z-index:1;
   filter:drop-shadow(0 2px 8px rgba(0,0,0,0.6))
 }
@@ -294,7 +292,7 @@ html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--
   height:88px;display:flex;align-items:center;
   justify-content:center;position:relative;overflow:hidden
 }
-.rw-logo{width:64px;height:64px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.6))}
+.rw-logo{width:108px;height:58px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.6))}
 .rw-logo-ph{font-size:12px;font-weight:800;color:rgba(255,255,255,0.85);position:relative;z-index:1}
 .rw-resume{
   position:absolute;bottom:0;left:0;right:0;
@@ -313,7 +311,7 @@ html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--
   background:var(--bg2);border-bottom:1px solid var(--border);
   flex-wrap:nowrap
 }
-.search-wrap{position:relative;width:150px;flex-shrink:0}
+.search-wrap{position:relative;width:170px;flex-shrink:0}
 .search-wrap input{
   width:100%;background:var(--surface);
   border:1px solid var(--border);
@@ -371,7 +369,7 @@ html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--
 }
 .card-art-bg{position:absolute;inset:0;opacity:0.2}
 .card-logo{
-  width:60px;height:60px;object-fit:contain;
+  width:108px;height:54px;object-fit:contain;
   position:relative;z-index:1;
   filter:drop-shadow(0 2px 10px rgba(0,0,0,0.7))
 }
@@ -704,6 +702,75 @@ video{
   .ch-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
   #hero{height:380px}
 }
+/* ═══════════════════════════════════════════════════════════
+   v4 — logos, Arabic names, real status dots, favourites,
+   TV-remote focus
+   ═══════════════════════════════════════════════════════════ */
+.ar{font-family:'Cairo',var(--font);direction:rtl;unicode-bidi:isolate}
+
+/* Channel logos. The faint white halo keeps dark logos readable on the dark UI. */
+.rc-logo,.card-logo,.rw-logo,.hero-logo-badge img,.side-ch-logo img{
+  filter:drop-shadow(0 0 1px rgba(255,255,255,0.6)) drop-shadow(0 2px 8px rgba(0,0,0,0.6))
+}
+.has-logo .rc-logo-ph,.has-logo .rw-logo-ph,.has-logo .card-label,
+.has-logo .hero-logo-text,.side-ch-logo.has-logo span{display:none}
+
+/* Status dot: green = a source was verified by last night's check, amber = none answered */
+.rc-live-dot.warn,.card-hdot.warn,.side-ch-dot.warn{background:var(--gold);box-shadow:none}
+.dim .rc-art,.dim .card-art,.dim .rw-art{opacity:0.45}
+.dim .rc-name,.dim .card-name{color:var(--muted)}
+
+.rc-cat,.card-cat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-cat .ar,.card-cat .ar{font-size:11px;text-transform:none;letter-spacing:0;color:var(--text)}
+.card-fav{
+  position:absolute;top:4px;right:7px;z-index:2;
+  font-size:13px;color:var(--gold);text-shadow:0 1px 4px rgba(0,0,0,0.85)
+}
+.pill.fav{color:var(--gold)}
+.pill.fav.on{background:rgba(244,185,66,0.12);border-color:rgba(244,185,66,0.45);color:var(--gold)}
+
+/* Player */
+#p-ch-name{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+#p-ch-ar{font-size:14px;font-weight:700;color:rgba(240,244,248,0.85)}
+.pbtn.fav{color:var(--gold);font-size:15px}
+.pbtn.fav.on{background:rgba(244,185,66,0.2);border-color:rgba(244,185,66,0.5)}
+.err-nav{flex-wrap:wrap;justify-content:center}
+.err-nav-btn.retry{background:rgba(77,166,255,0.1);color:#4da6ff;border:1px solid rgba(77,166,255,0.3)}
+.err-nav-btn.retry:hover{background:rgba(77,166,255,0.2)}
+.err-body{max-width:260px}
+.qm-item:focus{outline:none;background:var(--surface2);color:var(--green)}
+.side-ch-item:focus{outline-offset:-2px}
+.sec-more:focus,#sq:focus,.qm-item:focus-visible{
+  outline:3px solid var(--green);outline-offset:2px
+}
+
+/* Mouse and touch users don't need the big remote-control focus ring */
+.ch-card:focus:not(:focus-visible),.row-card:focus:not(:focus-visible),
+.rw-card:focus:not(:focus-visible),.side-ch-item:focus:not(:focus-visible),
+.pbtn:focus:not(:focus-visible),.pill:focus:not(:focus-visible),
+.nt:focus:not(:focus-visible),.btn-watch:focus:not(:focus-visible),
+.btn-info:focus:not(:focus-visible),.err-nav-btn:focus:not(:focus-visible){
+  outline:none;box-shadow:none
+}
+.row-card:focus-visible,.rw-card:focus-visible,.ch-card:focus-visible{
+  transform:translateY(-3px) scale(1.03);border-color:var(--green)
+}
+
+/* Scrolling strips clip an outside ring, so draw it inside on tabs and pills */
+.nt:focus{outline-offset:-4px}
+.pill:focus{outline-offset:-2px}
+/* room above each row so a focused or hovered card is not cut off */
+.ch-row{padding-top:8px}
+.sec-head{padding-bottom:2px}
+
+/* TVs and landscape phones are short: give the rows more of the screen */
+@media(max-height:600px){
+  #hero{height:210px}
+  .hero-slide{padding:18px 24px}
+  .hero-sub{display:none}
+  .hero-title{margin-bottom:12px}
+  .hero-logo-badge{top:14px}
+}
 </style>
 </head>
 <body>
@@ -726,9 +793,9 @@ video{
 
 <!-- NAV -->
 <div id="nav">
-  <button class="nt on" onclick="go('home',this)">Home</button>
-  <button class="nt" onclick="go('ch',this)">Channels <span class="nb" id="nb-ch">82</span></button>
-  <button class="nt" id="nav-play" onclick="go('player',this)" style="display:none">Now Playing</button>
+  <button class="nt on" onclick="go('home')">Home</button>
+  <button class="nt" onclick="go('ch')">Channels <span class="nb" id="nb-ch">0</span></button>
+  <button class="nt" id="nav-play" onclick="go('player')" style="display:none">Now Playing</button>
 </div>
 
 <div id="body">
@@ -758,65 +825,14 @@ video{
       <!-- Favourites -->
       <div class="home-section" id="sec-favs" style="display:none">
         <div class="sec-head">
-          <div class="sec-title"><div class="sec-bar"></div>Your Favourites</div>
-          <button class="sec-more" onclick="go('ch',document.querySelectorAll('.nt')[1])">View all</button>
+          <div class="sec-title"><div class="sec-bar gold"></div>Your Favourites</div>
+          <button class="sec-more" onclick="filterAndGo('fav')">View all</button>
         </div>
         <div class="ch-row" id="fav-row"></div>
       </div>
 
-      <!-- Lebanese TV -->
-      <div class="home-section">
-        <div class="sec-head">
-          <div class="sec-title"><div class="sec-bar"></div>Lebanese TV</div>
-          <button class="sec-more" onclick="filterAndGo('Lebanon')">View all</button>
-        </div>
-        <div class="ch-row" id="lb-row"></div>
-      </div>
-
-      <!-- News -->
-      <div class="home-section">
-        <div class="sec-head">
-          <div class="sec-title"><div class="sec-bar red"></div>News</div>
-          <button class="sec-more" onclick="filterAndGo('News')">View all</button>
-        </div>
-        <div class="ch-row" id="news-row"></div>
-      </div>
-
-      <!-- Sports -->
-      <div class="home-section">
-        <div class="sec-head">
-          <div class="sec-title"><div class="sec-bar gold"></div>Sports</div>
-          <button class="sec-more" onclick="filterAndGo('Sports')">View all</button>
-        </div>
-        <div class="ch-row" id="sports-row"></div>
-      </div>
-
-      <!-- Iraq -->
-      <div class="home-section">
-        <div class="sec-head">
-          <div class="sec-title"><div class="sec-bar" style="background:#00d97e"></div>Iraq</div>
-          <button class="sec-more" onclick="filterAndGo('Iraq')">View all</button>
-        </div>
-        <div class="ch-row" id="iraq-row"></div>
-      </div>
-
-      <!-- Palestine & Syria -->
-      <div class="home-section">
-        <div class="sec-head">
-          <div class="sec-title"><div class="sec-bar" style="background:#f4b942"></div>Palestine &amp; Syria</div>
-          <button class="sec-more" onclick="filterAndGo('Palestine')">View all</button>
-        </div>
-        <div class="ch-row" id="ps-row"></div>
-      </div>
-
-      <!-- Drama & Entertainment -->
-      <div class="home-section">
-        <div class="sec-head">
-          <div class="sec-title"><div class="sec-bar"></div>Drama &amp; Entertainment</div>
-          <button class="sec-more" onclick="filterAndGo('Drama')">View all</button>
-        </div>
-        <div class="ch-row" id="drama-row"></div>
-      </div>
+      <!-- Category rows are built by renderHome() from HOME_ROWS -->
+      <div id="home-rows"></div>
 
     </div>
   </div>
@@ -827,26 +843,10 @@ video{
   <div class="toolbar">
     <div class="search-wrap">
       <span class="search-icon">⌕</span>
-      <input type="text" id="sq" placeholder="Search..." oninput="filterCh()">
+      <input type="text" id="sq" placeholder="Search / بحث" oninput="filterCh()" autocomplete="off" autocapitalize="off" spellcheck="false">
     </div>
-    <div class="pills" id="cat-pills">
-      <button class="pill on" onclick="setCat('all',this)">All</button>
-      <button class="pill" onclick="setCat('Lebanon',this)">Lebanon</button>
-      <button class="pill" onclick="setCat('News',this)">News</button>
-      <button class="pill" onclick="setCat('Iraq',this)">Iraq</button>
-      <button class="pill" onclick="setCat('Palestine',this)">Palestine</button>
-      <button class="pill" onclick="setCat('Syria',this)">Syria</button>
-      <button class="pill" onclick="setCat('Drama',this)">Drama</button>
-      <button class="pill" onclick="setCat('Gulf',this)">Gulf</button>
-      <button class="pill" onclick="setCat('Kuwait',this)">Kuwait</button>
-      <button class="pill" onclick="setCat('Bahrain',this)">Bahrain</button>
-      <button class="pill" onclick="setCat('Saudi',this)">Saudi</button>
-          <button class="pill" onclick="setCat('Egypt',this)">Egypt</button>
-      <button class="pill" onclick="setCat('Sports',this)">Sports</button>
-      <button class="pill" onclick="setCat('Kids',this)">Kids</button>
-      <button class="pill" onclick="setCat('Religious',this)">Islamic</button>
-      <button class="pill" onclick="setCat('Documentary',this)">Docs</button>
-    </div>
+    <!-- pills are built by renderPills() from CATS -->
+    <div class="pills" id="cat-pills"></div>
   </div>
   <div class="grid-wrap"><div class="ch-grid" id="ch-grid"></div></div>
 </div>
@@ -864,12 +864,16 @@ video{
       <div class="err-body" id="err-body">All streams were tried.</div>
       <div class="err-nav">
         <button class="err-nav-btn prev" onclick="jumpCh(-1)" id="err-prev">⏮ Previous</button>
+        <button class="err-nav-btn retry" onclick="retryStream()" id="err-retry">↺ Try again</button>
         <button class="err-nav-btn next" onclick="jumpCh(1)" id="err-next">Next Channel ⏭</button>
       </div>
       <div class="err-links" id="err-links"></div>
     </div>
     <div id="ptop">
-      <div><div id="p-ch-name">-</div><div id="p-ch-prog">-</div></div>
+      <div>
+        <div id="p-ch-name"><span id="p-ch-en">-</span><span id="p-ch-ar" class="ar"></span></div>
+        <div id="p-ch-prog">-</div>
+      </div>
       <div class="live-pill"><div class="dot dot-red"></div>LIVE</div>
     </div>
     <div id="pbot">
@@ -880,7 +884,8 @@ video{
         <button class="pbtn big" id="pbtn-play" onclick="togPause()" aria-label="Play/Pause">⏸</button>
         <button class="pbtn" onclick="nextCh()" aria-label="Next channel">⏭</button>
         <button class="pbtn" id="pbtn-mute" onclick="togMute()" aria-label="Mute/Unmute">🔊</button>
-        <button class="pbtn blue" onclick="retryStream()" aria-label="Retry stream">↺</button>
+        <button class="pbtn blue" onclick="switchSource()" title="Try another source" aria-label="Try another source">↺</button>
+        <button class="pbtn fav" id="pbtn-fav" onclick="favCurrent()" title="Favourite" aria-label="Add to favourites">☆</button>
         <button class="pbtn" id="pbtn-quality" onclick="togQualityMenu()" title="Quality" aria-label="Quality selector" style="font-size:10px;font-weight:800;color:#aaa">HD</button>
         <button class="pbtn fs" onclick="goFullscreen()" aria-label="Toggle fullscreen">⛶</button>
       </div>
@@ -913,625 +918,988 @@ video{
 </div><!-- /app -->
 <div id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+<!-- hls.js is pinned to a known-good version, with a second CDN as backup -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js"></script>
+<script>window.Hls || document.write('<script src="https://unpkg.com/hls.js@1.7.5/dist/hls.min.js"><\/script>');</script>
 <script>
-// ─────────────────────────────────────────
-// CHANNEL DATA — with multi-CDN fallbacks
-// Priority: primary CDN → Shahid edgenext → akamaized → alternate
-// Auto-failover handled by startStream() retry loop
-// ─────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════
+// CHANNEL DATA — strict JSON, one channel per block.
+//
+//   src      iptv-org catalogue ID(s) the nightly sync pulls streams from
+//            ("Id" = any feed, "Id@Feed" = that feed only)
+//   streams  sources in the order the player tries them (best first)
+//   ok       how many sources last night's check verified (0 = amber dot)
+//
+// To add a channel: copy a block, give it a new id/name/src and leave
+// "streams":[] — the nightly sync fills it in. Keep the two CHANNELS
+// marker comments exactly as they are.
+// ═══════════════════════════════════════════════════════════
+/* CHANNELS:BEGIN — managed by scripts/sync_streams.py (it rewrites "streams" and "ok" only) */
 var CH = [
-  // ═══ LEBANON ═══
-  {id:"aljadeed",  name:"Al Jadeed",         cat:"Lebanon", flag:"LB", color:"#8B0000",
-   streams:[
-     "http://185.9.2.18/chid_391/mono.m3u8",
-     "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/al_jadeed/live.livx/playlist.m3u8",
-     "https://p-mysat-live.ercdn.net/aljadeed/aljadeed.m3u8",
-     "https://mysat-live.ercdn.net/aljadeed/aljadeed.m3u8",
-     "https://p-mysat-live.ercdn.net/aljadeed/aljadeed_1080p.m3u8"
-   ], web:"https://www.aljadeed.tv"},
-
-  {id:"lbc",       name:"LBC International", cat:"Lebanon", flag:"LB", color:"#003399",
-   streams:[
-     "http://185.9.2.18/chid_521/index.m3u8",
-     "http://185.9.2.18/chid_327/index.m3u8",
-     "https://mysat-live.ercdn.net/lbcinternational/lbcinternational.m3u8",
-     "https://p-mysat-live.ercdn.net/lbcinternational/lbcinternational.m3u8",
-     "https://shls-live-enc.edgenextcdn.net/out/v1/lbc/index.m3u8"
-   ], web:"https://www.lbcgroup.tv"},
-
-  {id:"mtv-lb",    name:"MTV Lebanon",        cat:"Lebanon", flag:"LB", color:"#CC0000",
-   streams:[
-     "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/mtv_lebanon/live.livx/playlist.m3u8",
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mtv-lebanon/b8ebb2a5affb812f1541712adde10e26/index.m3u8",
-     "https://mysat-live.ercdn.net/mtvlebanon/mtvlebanon.m3u8",
-     "https://mysat-live.ercdn.net/mtvhd/mtvhd.m3u8",
-     "https://shls-live-enc.edgenextcdn.net/out/v1/45ad6fbe1f7149ad9f05f8aefc38f6c0/index.m3u8"
-   ], web:"https://www.mtv.com.lb"},
-
-  {id:"mayadeen",  name:"Al Mayadeen",        cat:"Lebanon", flag:"LB", color:"#1a5c1a",
-   streams:[
-     "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8",
-     "https://lmdstrm.cdn.octivid.com/mayadeen-live/smil:mayadeen.smil/playlist.m3u8",
-     "https://mayadeen-i.akamaihd.net/hls/live/mayadeen/master.m3u8"
-   ], web:"https://www.almayadeen.net"},
-
-  {id:"alhiwar",   name:"Al Hiwar",           cat:"Lebanon", flag:"LB", color:"#2a2a6a",
-   streams:[
-     "https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8",
-     "https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/chunklist_b1264000.m3u8"
-   ], web:"https://www.alhiwar.net"},
-
-  {id:"manar",     name:"Al Manar",           cat:"Lebanon", flag:"LB", color:"#006600",
-   streams:[
-     "https://edge.fastpublish.me/live/index.m3u8",
-     "https://streaming.zaytonatube.com:8081/AlMadinatv/almadina21/index.m3u8",
-     "http://89.108.183.22:8060/hls/32/32.m3u8",
-     "https://manar.live/iptv/playlist.m3u8",
-     "https://manar-i.akamaihd.net/hls/live/manar/master.m3u8"
-   ], web:"https://www.almanar.com.lb"},
-
-  {id:"aliman",    name:"Aliman TV",          cat:"Lebanon", flag:"LB", color:"#1a3a1a",
-   streams:[
-     "https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8",
-     "https://ott-balancer.tvri.go.id/live/eds/Kalteng/hls/Kalteng.m3u8",
-     "https://ott-balancer.tvri.go.id/live/eds/Kaltim/hls/Kaltim.m3u8",
-     "https://ott-balancer.tvri.go.id/live/eds/Kalsel/hls/Kalsel.m3u8",
-     "https://ott-balancer.tvri.go.id/live/eds/Kalbar/hls/Kalbar.m3u8"
-   ], web:"https://www.alimannet.net"},
-
-  {id:"assirat",   name:"Assirat TV",         cat:"Lebanon", flag:"LB", color:"#1a2a3a",
-   streams:[
-     "https://softverse.b-cdn.net/Assirat/assiratobs/playlist.m3u8",
-     "https://svs.itworkscdn.net/assiratvlive/assirat/playlist.m3u8",
-     "https://svs.itworkscdn.net/assiratvlive/assirat/chunklist_b800000.m3u8"
-   ], web:"https://www.assiratnews.com"},
-
-  {id:"otv-lb",    name:"OTV Lebanon",        cat:"Lebanon", flag:"LB", color:"#FFA500",
-   streams:[
-     "https://hms.pfs.gdn/v1/broadcast/one/playlist.m3u8",
-     "https://otv.hibridcdn.net/otv/tv_abr/playlist.m3u8",
-     "https://svs.itworkscdn.net/otvlebanonlive/otv.smil/playlist.m3u8"
-   ], web:"https://www.otv.com.lb"},
-
-  {id:"nbn",       name:"NBN",                cat:"Lebanon", flag:"LB", color:"#003366",
-   streams:[
-     "https://cdn.jmvstream.com/w/LVW-8410/LVW8410_uiZOVm6vz1/playlist.m3u8",
-     "http://5.9.119.146:8883/nbn/index.m3u8"
-   ], web:"https://www.nbn.com.lb"},
-
-  {id:"teleliban", name:"Tele Liban",         cat:"Lebanon", flag:"LB", color:"#CC0033",
-   streams:[
-     "http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/telelima.stream/playlist.m3u8",
-     "https://live-evg11.tv360.bitel.com.pe/bitel/telelimaSRT/playlist.m3u8",
-     "http://190.108.83.69:8000/play/a05o/index.m3u8",
-     "https://stream.teleliban.com.lb/live/teleliban/playlist.m3u8"
-   ], web:"https://www.teleliban.com.lb"},
-
-  // ═══ NEWS ═══
-  {id:"aljazeera", name:"Al Jazeera",         cat:"News",    flag:"QA", color:"#8B4000",
-   streams:[
-     "https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8",
-     "https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8",
-     "https://live-hls-apps-aja-v3-fa.getaj.net/AJA/index.m3u8",
-     "https://live-hls-web-aja-fa.thehlive.com/AJA/index.m3u8",
-     "https://dash4.antik.sk/live/test_aljazeera/playlist.m3u8"
-   ], web:"https://www.aljazeera.net"},
-
-  {id:"ajm",       name:"Al Jazeera Mubasher",cat:"News",    flag:"QA", color:"#7a3800",
-   streams:[
-     "https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8",
-     "https://live-hls-apps-ajm-v3-fa.getaj.net/AJM/index.m3u8",
-     "https://live-hls-web-ajm-fa.thehlive.com/AJM/index.m3u8",
-     "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8",
-     "https://live-hls-v3-aja.getaj.net/AJM/index.m3u8"
-   ], web:"https://www.aljazeera.net"},
-
-  {id:"ajd",       name:"Al Jazeera Doc",     cat:"Documentary",flag:"QA",color:"#3a3a00",
-   streams:[
-     "https://ktvlive.online/stream/hls/ch3.m3u8",
-     "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8",
-     "https://live-hls-v3-aja.getaj.net/AJD/index.m3u8"
-   ], web:"https://www.aljazeera.net"},
-
-  {id:"alarabiya", name:"Al Arabiya",         cat:"News",    flag:"AE", color:"#003366",
-   streams:[
-     "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
-     "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/alarabiapublish/alarabiya_1080p/chunks.m3u8",
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-alarabiya/7f90de73d777d04f3dada92f90d35c44/index.m3u8",
-     "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/al_arabiya/live.livx/playlist.m3u8",
-     "http://185.9.2.18/chid_146/index.m3u8"
-   ], web:"https://www.alarabiya.net"},
-
-  {id:"alarabiya-b",name:"Al Arabiya Business",cat:"News",   flag:"AE", color:"#002244",
-   streams:[
-     "https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8",
-     "https://alarabiya-business-ak.akamaized.net/out/v1/126027fa2f8c4d19be4551b77ec08cbb/index.m3u8",
-     "https://live.alarabiya.net/alarabiabusiness/alarabiabusiness.smil/playlist.m3u8"
-   ], web:"https://www.alarabiya.net"},
-
-  {id:"alaraby",   name:"Al Araby TV",        cat:"News",    flag:"QA", color:"#330066",
-   streams:[
-     "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8",
-     "https://stream.ads.ottera.tv/playlist.m3u8?network_id=5616",
-     "https://origin-cae-t482536.cdn.nextologies.com/6837800d47c40cb2/1544c5accd8e84d5ALA2306/playlist.m3u8",
-     "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/chunklist.m3u8",
-     "https://alaraby-i.akamaihd.net/hls/live/alaraby/master.m3u8"
-   ], web:"https://alaraby.tv"},
-
-  {id:"france24",  name:"France 24 Arabic",   cat:"News",    flag:"FR", color:"#00003a",
-   streams:[
-     "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8",
-     "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8",
-     "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_2300.m3u8",
-     "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_2300.m3u8",
-     "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_900.m3u8"
-   ], web:"https://www.france24.com/ar"},
-
-  {id:"dw-ar",     name:"DW Arabic",          cat:"News",    flag:"DE", color:"#1a0066",
-   streams:[
-     "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",
-     "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8",
-     "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8",
-     "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8"
-   ], web:"https://www.dw.com/ar"},
-
-  {id:"trt-ar",    name:"TRT Arabic",         cat:"News",    flag:"TR", color:"#660000",
-   streams:[
-     "https://tv-trtarabi.medya.trt.com.tr/master.m3u8",
-     "https://trtarabi.daioncdn.net/trtarabi/trtarabi.m3u8"
-   ], web:"https://www.trtarabi.com"},
-
-  {id:"alhurra",   name:"Alhurra",            cat:"News",    flag:"US", color:"#003366",
-   streams:[
-     "https://mbn-ingest-worldsafe.akamaized.net/hls/live/2038900/MBN_Alhurra_Worldsafe_HLS/master.m3u8",
-     "https://mbn-ingest-worldsafe.akamaized.net/hls/live/2038900/MBN_Alhurra_Worldsafe_HLS/merge.m3u8",
-     "https://mbn-ingest-worldsafe.akamaized.net/hls/live/586122/worldsafe/master_2596.m3u8"
-   ], web:"https://www.alhurra.com"},
-
-  {id:"almamlaka", name:"Al Mamlaka",         cat:"News",    flag:"JO", color:"#006633",
-   streams:[
-     "http://edge02.cdn.omxx.net/live/ar/jo/xx/almamlaka/index.m3u8",
-     "http://edge01.cdn.omxx.net/live/ar/jo/xx/almamlaka/index.m3u8",
-     "https://bcovlive-a.akamaihd.net/4109c7ba30fd4a44ad9afe917c67a8c8/eu-central-1/6415809151001/playlist.m3u8",
-     "https://jrtv-live.ercdn.net/almamlaka/almamlaka.m3u8"
-   ], web:"https://www.mamlaka.tv"},
-
-  {id:"almashhad", name:"Al Mashhad",         cat:"News",    flag:"AE", color:"#1a1a66",
-   streams:[
-     "https://bcovlive-a.akamaihd.net/20c3ca22be3c4f03b30afbf3c92cfd14/ap-south-1/6313884884001/playlist.m3u8"
-   ], web:"https://almashhad.ae"},
-
-  // ═══ DRAMA ═══
-  {id:"mbc1",      name:"MBC 1",              cat:"Drama",   flag:"SA", color:"#1a0033",
-   streams:[
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8",
-     "https://mbc-1-usa-ak.akamaized.net/out/v1/8c1ce74bfd0743aab1026ef5b2aecfa4/index.m3u8",
-     "https://d3o3cim6uzorb4.cloudfront.net/out/v1/0965e4d7deae49179172426cbfb3bc5e/index.m3u8",
-     "https://mbc1-enc.edgenextcdn.net/out/v1/0965e4d7deae49179172426cbfb3bc5e/index.m3u8",
-     "https://shls-live-enc.edgenextcdn.net/out/v1/0965e4d7deae49179172426cbfb3bc5e/index.m3u8"
-   ], web:"https://shahid.mbc.net"},
-
-  {id:"mbc-drama", name:"MBC Drama",          cat:"Drama",   flag:"SA", color:"#330033",
-   streams:[
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8",
-     "https://mbc1-enc.edgenextcdn.net/out/v1/b0b3a0e6750d4408bb86d703d5feffd1/index.m3u8",
-     "https://shls-mbcdramaksa-ak.akamaized.net/out/v1/ce0f0762d89e4394a856c5fd13e43645/index.m3u8",
-     "https://shls-mbcdramaksa-ak.akamaized.net/out/v1/84ab37e99d6e4b16b33c6600f94f6ccb/index.m3u8",
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama-usa/ea2f5db904aff224b7066e59c7f585a2/index.m3u8"
-   ], web:"https://shahid.mbc.net"},
-
-  {id:"mbc4",      name:"MBC 4",              cat:"Drama",   flag:"SA", color:"#1a1a33",
-   streams:[
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8",
-     "https://mbc4-prod-dub-ak.akamaized.net/out/v1/c08681f81775496ab4afa2bac7ae7638/index.m3u8",
-     "https://shls-masr-ak.akamaized.net/out/v1/c08681f81775496ab4afa2bac7ae7638/index.m3u8"
-   ], web:"https://shahid.mbc.net"},
-
-  {id:"mbc5",      name:"MBC 5",              cat:"Drama",   flag:"SA", color:"#1a1a40",
-   streams:[
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8",
-     "https://mbc5-prod-dub-ak.akamaized.net/out/v1/2720564b6a4641658fdfb6884b160da2/index.m3u8",
-     "https://shls-mbc5-prod-dub.shahid.net/out/v1/2720564b6a4641658fdfb6884b160da2/index.m3u8"
-   ], web:"https://shahid.mbc.net"},
-
-  {id:"mbc-iraq",  name:"MBC Iraq",           cat:"Drama",   flag:"IQ", color:"#2a1a00",
-   streams:[
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8",
-     "https://iraq-prod-dub-ak.akamaized.net/out/v1/c9bf1e87ea66478bb20bc5c93c9d41ea/index.m3u8",
-     "https://shls-iraq-prod-dub.shahid.net/out/v1/c9bf1e87ea66478bb20bc5c93c9d41ea/index.m3u8"
-   ], web:"https://shahid.mbc.net"},
-
-  {id:"ifilm-ar",  name:"iFilm Arabic",       cat:"Drama",   flag:"IR", color:"#3a0033",
-   streams:[
-     "https://live.presstv.co.uk/hls/ifilmar.m3u8",
-     "https://live.presstv.ir/hls/ifilmar.m3u8",
-     "https://cdnlive.presstv.ir/ifilmlive/smil:ifilmar.smil/playlist.m3u8",
-     "https://ifilmar-i.akamaihd.net/hls/live/ifilmar/master.m3u8"
-   ], web:"https://ifilmtv.ir"},
-
-  // ═══ SAUDI ARABIA ═══
-  {id:"al-ekhbariya", name:"Al Ekhbariya",    cat:"Saudi", flag:"SA", color:"#006C35",
-   streams:[
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8",
-     "https://cdn-globecast.akamaized.net/live/eds/al_ekhbariya/hls_roku/index.m3u8",
-     "https://aloula-redirect.vercel.app/4/playlist.m3u8"
-   ], web:"https://www.alekhbariya.net.sa"},
-
-  {id:"saudi-tv",  name:"Al Saudiya",         cat:"Saudi", flag:"SA", color:"#003a1a",
-   streams:[
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-saudi-tv/2ad66056b51fd8c1b624854623112e43/index.m3u8",
-     "https://cdn-globecast.akamaized.net/live/eds/saudi_tv/hls_roku/index.m3u8",
-     "https://list.iptvcat.com/my_list/s/c40a8dcdb403912a5a3d6a2a7b6be679.m3u8",
-     "https://streams.comclark.com/pknsd/saudi/playlist.m3u8",
-     "https://aloula-redirect.vercel.app/2/playlist.m3u8"
-   ], web:"https://www.saudichannel.tv"},
-
-  {id:"saudi-alaan", name:"Al Saudiya Alaan", cat:"Saudi", flag:"SA", color:"#1a4a3a",
-   streams:[
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-ksa-now/71ed3aa814c643306c0a8bc4fcc7d17f/index.m3u8",
-     "https://aloula-redirect.vercel.app/17/playlist.m3u8"
-   ], web:"https://www.saudichannel.tv"},
-
-  {id:"rotana-khalijia", name:"Rotana Khalijia", cat:"Saudi", flag:"SA", color:"#7a1a4a",
-   streams:[
-     "https://shls-rotanakhalijia-prod-dub.shahid.net/out/v1/a639fd49db684f1b8c063d398101a888/index.m3u8"
-   ], web:"https://rotana.net"},
-
-  {id:"rotana-classic", name:"Rotana Classic",cat:"Saudi", flag:"SA", color:"#4a1a3a",
-   streams:[
-     "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8",
-     "https://shls-rotanaclassic-prod-dub.shahid.net/out/v1/4eebed211c8441228321b4f67a46c5a5/index.m3u8"
-   ], web:"https://rotana.net"},
-
-  {id:"rotana-cinema", name:"Rotana Cinema",  cat:"Saudi", flag:"SA", color:"#5a1a4a",
-   streams:[
-     "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8",
-     "https://gcinemahls.wns.live/hls/stream.m3u8",
-     "https://cinehls.persiana.live/hls/stream.m3u8",
-     "https://aes.m3u8simplu.workers.dev/procinema/index.m3u8",
-     "https://dokagents.site/live/procinema/mono.m3u8"
-   ], web:"https://rotana.net"},
-
-  // ═══ EGYPT ═══
-  {id:"mbc-masr",  name:"MBC Masr",           cat:"Egypt",   flag:"EG", color:"#3a1a00",
-   streams:[
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8",
-     "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/mbc_masr/live.livx/playlist.m3u8",
-     "https://shls-masr-ak.akamaized.net/out/v1/d5036cabf11e45bf9d0db410ca135c18/index.m3u8",
-     "https://mbc1-enc.edgenextcdn.net/out/v1/d5036cabf11e45bf9d0db410ca135c18/index.m3u8",
-     "https://masr-usa-ak.akamaized.net/out/v1/5fcaf05b5cd64b3cb4a969e0470080c8/index.m3u8"
-   ], web:"https://shahid.mbc.net"},
-
-  {id:"mbc-masr2", name:"MBC Masr 2",         cat:"Egypt",   flag:"EG", color:"#3a0a00",
-   streams:[
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8",
-     "https://shls-masr2-prod-dub.shahid.net/out/v1/f683685242b549f48ea8a5171e3e993a/index.m3u8"
-   ], web:"https://shahid.mbc.net"},
-
-  {id:"on-tv",     name:"ON E",               cat:"Egypt",   flag:"EG", color:"#dc143c",
-   streams:[
-     "https://amg00276-amg00276c15-samsung-gb-3790.playouts.now.amagi.tv/playlist.m3u8",
-     "https://82934cf9c8696bd2.mediapackage.us-east-1.amazonaws.com/out/v1/72b5a55e4c35445f9e742871aa0aefa2/index.m3u8",
-     "https://jmp2.uk/plu-69e6be40fde57cd5ba562b29.m3u8",
-     "https://streaming.sattvgo.com.br/FASHION_TV_HD/playlist.m3u8",
-     "https://mumt01.tangotv.in/O5aw8Zn3FASHIONTV/index.m3u8"
-   ], web:"https://www.ontvlive.com"},
-
-  {id:"alnahar",   name:"Al Nahar",           cat:"Egypt",   flag:"EG", color:"#b22222",
-   streams:[
-     "http://edge02.cdn.omxx.net/live/ar/dz/xx/ennahar_tv_algerie/index.m3u8",
-     "http://edge01.cdn.omxx.net/live/ar/dz/xx/ennahar_tv_algerie/index.m3u8",
-     "http://livecdnh2.tvanywhere.ae:80/hls/nahar_sd/03.m3u8"
-   ], web:"https://alnaharegypt.com"},
-
-  {id:"alnahar-drama", name:"Al Nahar Drama", cat:"Egypt",   flag:"EG", color:"#8b1a1a",
-   streams:[
-     "http://livecdnh2.tvanywhere.ae:80/hls/nahar_sd_drama/03.m3u8"
-   ], web:"https://alnaharegypt.com"},
-
-  {id:"cbc-egy",   name:"CBC",                cat:"Egypt",   flag:"EG", color:"#1e3a8a",
-   streams:[
-     "http://edge02.cdn.omxx.net/live/ar/eg/cbc/cbc/index.m3u8",
-     "http://edge01.cdn.omxx.net/live/ar/eg/cbc/cbc/index.m3u8",
-     "https://amagi-streams.akamaized.net/hls/live/2110963/cbccomedy/master.m3u8",
-     "https://amagi-streams.akamaized.net/hls/live/2113391/cbcheartland/master.m3u8",
-     "https://amagi-streams.akamaized.net/hls/live/2120483/cbckids/master.m3u8"
-   ], web:"https://www.cbc-eg.com"},
-
-  // ═══ GULF ═══
-  {id:"ad-aloula", name:"Abu Dhabi Aloula",   cat:"Gulf",    flag:"AE", color:"#1a3300",
-   streams:[
-     "https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiChannel/HLS/index.m3u8",
-     "https://adtv.ercdn.net/adtv/adtv.m3u8"
-   ], web:"https://www.adtv.ae"},
-
-  {id:"emirates",  name:"Emirates Channel",   cat:"Gulf",    flag:"AE", color:"#003300",
-   streams:[
-     "https://vo-live.cdb.cdn.orange.com/Content/Channel/EmiratesChannel/HLS/index.m3u8",
-     "https://adtv.ercdn.net/emirates/emirates.m3u8"
-   ], web:"https://www.adtv.ae"},
-
-  {id:"sharjah-tv",name:"Sharjah TV",         cat:"Gulf",    flag:"AE", color:"#003322",
-   streams:[
-     "https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8",
-     "https://cdn-globecast.akamaized.net/live/eds/sharjah_tv/hls_roku/index.m3u8",
-     "https://svs.itworkscdn.net/smc1live/smc1.smil/playlist.m3u8",
-     "https://svs.itworkscdn.net/smc1live/smc1.smil/chunklist_b1000000.m3u8"
-   ], web:"https://www.sharjah.ae"},
-
-  {id:"roya",      name:"Roya TV",            cat:"Gulf",    flag:"JO", color:"#330022",
-   streams:[
-     "https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8",
-     "https://rodjatv.com/rodjatv/live.m3u8",
-     "https://ncdn.telewebion.ir/iribu/live/playlist.m3u8",
-     "https://live.rojatv.cloud/rojatv/rojatv/index.m3u8",
-     "https://royatv-live.daioncdn.net/royatv/royatv.m3u8"
-   ], web:"https://www.roya.tv"},
-
-  {id:"jordan-tv", name:"Jordan TV",          cat:"Gulf",    flag:"JO", color:"#1a3300",
-   streams:[
-     "https://jrtv-live.ercdn.net/jordanhd/jordanhd.m3u8",
-     "https://jrtv-live.ercdn.net/jordan/jordan.m3u8"
-   ], web:"https://www.jrtv.gov.jo"},
-
-  {id:"qatar-tv",  name:"Qatar TV",           cat:"Gulf",    flag:"QA", color:"#330011",
-   streams:[
-     "https://avr.host247.net/live/AvarTv/playlist.m3u8",
-     "https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8",
-     "https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8",
-     "https://cdn4.skygo.mn/live/disk1/Star/HLSv3-FTA/Star.m3u8",
-     "https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5"
-   ], web:"https://www.qatar.tv"},
-
-  {id:"oman-tv",   name:"Oman TV",            cat:"Gulf",    flag:"OM", color:"#003322",
-   streams:[
-     "https://partneta.cdn.mgmlcdn.com/omantv/smil:omantv.stream.smil/chunklist.m3u8",
-     "https://cdn-globecast.akamaized.net/live/eds/oman_tv/hls_roku/index.m3u8",
-     "https://omantv-i.akamaihd.net/hls/live/omantv/master.m3u8"
-   ], web:"https://www.omantv.net"},
-
-  // ═══ SPORTS ═══
-  {id:"ad-sport1", name:"Abu Dhabi Sport 1",  cat:"Sports",  flag:"AE", color:"#003300",
-   streams:[
-     "https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel1/HLS/index.m3u8",
-     "https://adtv.ercdn.net/adsport1/adsport1.m3u8"
-   ], web:"https://www.adtv.ae"},
-
-  {id:"ad-sport2", name:"Abu Dhabi Sport 2",  cat:"Sports",  flag:"AE", color:"#002200",
-   streams:[
-     "https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel2/HLS/index.m3u8",
-     "https://adtv.ercdn.net/adsport2/adsport2.m3u8"
-   ], web:"https://www.adtv.ae"},
-
-  {id:"sharjah-sp",name:"Sharjah Sport",      cat:"Sports",  flag:"AE", color:"#003311",
-   streams:[
-     "https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8",
-     "https://cdn-globecast.akamaized.net/live/eds/sharjah_tv/hls_roku/index.m3u8",
-     "https://svs.itworkscdn.net/smc1live/smc1.smil/playlist.m3u8",
-     "https://svs.itworkscdn.net/smc4sportslive/smc4.smil/playlist.m3u8",
-     "https://svs.itworkscdn.net/smc4sportslive/smc4.smil/chunklist_b1000000.m3u8"
-   ], web:"https://www.sharjah.ae"},
-
-  {id:"dubai-sp2", name:"Dubai Sport 2",      cat:"Sports",  flag:"AE", color:"#001a33",
-   streams:[
-     "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
-     "http://92.83.151.161:8808/play/a046/index.m3u8",
-     "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/index.m3u8",
-     "http://45.134.141.161:2200/ARG/DTV_SP2/tracks-v1a1/mono.m3u8",
-     "http://86.192.195.47:9034/stream/2/index.m3u8"
-   ], web:"https://www.dubaimediainc.ae"},
-
-  {id:"dubai-sp3", name:"Dubai Sport 3",      cat:"Sports",  flag:"AE", color:"#001122",
-   streams:[
-     "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_fhd/index.m3u8",
-     "http://86.192.195.47:9034/stream/4/index.m3u8",
-     "http://primetv.cc.cd/beinfhd33/index.m3u8",
-     "http://primetv.cc.cd/beinfhd3/index.m3u8",
-     "https://dokagents.site/live/digisport3/mono.m3u8"
-   ], web:"https://www.dubaimediainc.ae"},
-
-  // ═══ KIDS ═══
-  {id:"spacetoon", name:"Spacetoon",          cat:"Kids",    flag:"AE", color:"#1a0055",
-   streams:[
-     "https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8",
-     "https://live-tr-next.spacetoongo.com/ST_TR_NEXT/hls/h7qefeiwfbjn1.m3u8",
-     "https://live-uae.spacetoongo.com/ST_Live_UAE/hls/index.m3u8",
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-spacetoon/d8382fb9ab4b2307058f12c7ea90db54/index.m3u8",
-     "https://shls-spacetoon-prod-dub.shahid.net/out/v1/6240b773a3f34cca95d119f9e76aec02/index.m3u8"
-   ], web:"https://www.spacetoon.com"},
-
-  {id:"mbc3",      name:"MBC 3",              cat:"Kids",    flag:"SA", color:"#003366",
-   streams:[
-     "http://185.9.2.18/chid_376/index.m3u8",
-     "http://edge01.cdn.omxx.net/live/ar/sa/mbc/mbc_3/index.m3u8",
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8",
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8",
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8"
-   ], web:"https://shahid.mbc.net"},
-
-  {id:"majid",     name:"Majid",              cat:"Kids",    flag:"AE", color:"#003333",
-   streams:[
-     "https://shd-amg-fast.edgenextcdn.net/tx019/playlist.m3u8",
-     "https://shls-live-mood-ak.akamaized.net/out/v1/8e2419c6c7494dbba478be025af490ee/index.m3u8",
-     "https://vo-live.cdb.cdn.orange.com/Content/Channel/MajidChildrenChannel/HLS/index.m3u8",
-     "https://majid-i.akamaihd.net/hls/live/majid/master.m3u8"
-   ], web:"https://www.majidtv.com"},
-
-  // ═══ RELIGIOUS ═══
-  {id:"iqraa",     name:"Iqraa TV",           cat:"Religious",flag:"SA", color:"#1a3300",
-   streams:[
-     "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8",
-     "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8",
-     "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8",
-     "https://amg01573-7nn-7nnono-ono-pcdj3.amagi.tv/playlist.m3u8",
-     "https://iqraa-i.akamaihd.net/hls/live/iqraa/master.m3u8"
-   ], web:"https://www.iqraa.com"},
-
-  {id:"quran-kareem", name:"Quran Kareem TV", cat:"Religious",flag:"SA", color:"#0d4d2e",
-   streams:[
-     "http://m.live.net.sa:1935/live/quran/gmswf.m3u8",
-     "http://m.live.net.sa:1935/live/quran/playlist.m3u8",
-     "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
-     "https://aloula-redirect.vercel.app/7/playlist.m3u8",
-     "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/saudi_quran/hls1/saudi_quran.m3u8"
-   ], web:"https://qurankareem.tv"},
-
-  {id:"sunna-tv",  name:"Sunna Nabawiya",     cat:"Religious",flag:"SA", color:"#1a5c2e",
-   streams:[
-     "http://m.live.net.sa:1935/live/sunnah/gmswf.m3u8",
-     "http://m.live.net.sa:1935/live/sunnah/playlist.m3u8",
-     "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
-     "https://aloula-redirect.vercel.app/6/playlist.m3u8",
-     "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/saudi_sunnah/hls1/saudi_sunnah.m3u8"
-   ], web:"https://qurankareem.tv"},
-
-  // ═══ DOCUMENTARY ═══
-  {id:"asharq-doc",name:"Asharq Documentary", cat:"Documentary",flag:"SA",color:"#2a1a00",
-   streams:[
-     "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
-     "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/chunklist_b1000000.m3u8"
-   ], web:"https://asharq.com"},
-
-  // ═══ IRAQ ═══
-  {id:"al-iraqiya",   name:"Al Iraqiya",         cat:"Iraq",    flag:"IQ", color:"#006600",
-   streams:[
-     "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
-     "https://imn-live.esite-lab.com/hls/iraqia-general.m3u8",
-     "https://edge1.theplatform.eu/a/1234/iraqia/live/iraqia.m3u8",
-     "https://bcovlive-a.akamaihd.net/a8b0e0a0c5e64bc1b31c3e6dfc2b7cd7/eu-central-1/6056594208001/playlist.m3u8",
-     "https://iraqia.cdn.flowplayer.com/live/iraqia/master.m3u8"
-   ], web:"https://www.iraqia.tv"},
-
-  {id:"alsumaria",    name:"Al Sumaria",          cat:"Iraq",    flag:"IQ", color:"#1a0a00",
-   streams:[
-     "https://3ack3cch2j.execute-api.eu-west-1.amazonaws.com/prod/v1/master/f71f8e0e5e4b4cc5b7e6b4fe7b2c8c6a/alsumaria/playlist.m3u8",
-     "https://alsumaria.cdn.flowplayer.com/live/alsumaria/master.m3u8"
-   ], web:"https://www.alsumaria.tv"},
-
-  {id:"alsharqiya",   name:"Al Sharqiya",         cat:"Iraq",    flag:"IQ", color:"#1a1a00",
-   streams:[
-     "https://indexforce.com/tvhighres/mystream/playlist.m3u8",
-     "http://185.9.2.18/chid_144/index.m3u8",
-     "https://5d94523502c2d.streamlock.net/home/mystream/playlist.m3u8",
-     "https://live.alsharqiya.com/alsharqiya/smil:alsharqiya.stream.smil/playlist.m3u8",
-     "https://alsharqiya-i.akamaihd.net/hls/live/alsharqiya/master.m3u8"
-   ], web:"https://www.alsharqiya.com"},
-
-  {id:"rudaw",        name:"Rudaw",               cat:"Iraq",    flag:"IQ", color:"#002244",
-   streams:[
-     "https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8",
-     "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
-     "https://rudaw.mn.mncdn.com/rudawlive/smil:rudaw.smil/playlist.m3u8",
-     "https://rudaw-i.akamaihd.net/hls/live/rudaw/master.m3u8"
-   ], web:"https://www.rudaw.net"},
-
-  {id:"kurdistan24",  name:"Kurdistan 24",        cat:"Iraq",    flag:"IQ", color:"#003366",
-   streams:[
-     "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8",
-     "https://d1x82nydcxndze.cloudfront.net/live/index.m3u8",
-     "https://k24stream.cdn.flowplayer.com/live/k24/master.m3u8",
-     "https://mn-nl.mncdn.com/k24live/smil:k24.smil/playlist.m3u8"
-   ], web:"https://www.kurdistan24.net"},
-
-  {id:"dijlah",       name:"Dijlah TV",           cat:"Iraq",    flag:"IQ", color:"#331100",
-   streams:[
-     "https://ghaasiflu.online/Dijlah/index.m3u8",
-     "https://djtv.mn.mncdn.com/djtv_live/smil:djtv.smil/playlist.m3u8"
-   ], web:"https://www.dijlahtv.com"},
-
-  // ═══ PALESTINE ═══
-  {id:"palestine-tv", name:"Palestine TV",        cat:"Palestine",flag:"PS",color:"#006600",
-   streams:[
-     "http://190.181.61.93:8000/play/a009/index.m3u8",
-     "https://tv.bitstreaming.net:3234/live/palenquetvlive.m3u8",
-     "https://live.paltodaytv.com/paltv/live/playlist.m3u8",
-     "https://ncdn.telewebion.ir/palestine/live/playlist.m3u8",
-     "http://15.204.246.24:8080/PalenqueTVSD/index.m3u8"
-   ], web:"https://www.pbc.ps"},
-
-  {id:"watan-tv",     name:"Watan TV",            cat:"Palestine",flag:"PS",color:"#1a3300",
-   streams:[
-     "https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8",
-     "https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8",
-     "https://live.kwikmotion.com/waarmedialive/waarmedia.smil/waarmediapublish/waarmedia_source/chunks.m3u8",
-     "https://rp.tactivemedia.com/watantv_source/live/playlist.m3u8",
-     "https://mumbai-edge.smartplaytv.in/SwatantraTV/index.m3u8"
-   ], web:"https://www.watannetwork.org"},
-
-  {id:"alquds-tv",    name:"Al Quds TV",          cat:"Palestine",flag:"PS",color:"#2a0033",
-   streams:[
-     "https://alquds.cdn.mangomolo.com/alquds/smil:alquds.smil/playlist.m3u8",
-     "https://alquds-i.akamaihd.net/hls/live/alquds/master.m3u8"
-   ], web:"https://www.alquds.tv"},
-
-  // ═══ SYRIA ═══
-  {id:"syria-tv",     name:"Syria TV",            cat:"Syria",   flag:"SY", color:"#006633",
-   streams:[
-     "https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8",
-     "https://stream.ads.ottera.tv/playlist.m3u8?network_id=6017",
-     "https://svs.itworkscdn.net/syriatvlive/syriatv.smil/playlist_dvr.m3u8",
-     "https://rtv.gov.sy/live/rtv.m3u8",
-     "https://syriamb.mn.mncdn.com/syriatv/smil:syriatv.smil/playlist.m3u8"
-   ], web:"https://www.rtv.gov.sy"},
-
-  {id:"orient-news",  name:"Orient News",         cat:"Syria",   flag:"SY", color:"#1a0033",
-   streams:[
-     "https://orient.cdn.mangomolo.com/orient/smil:orient.smil/playlist.m3u8",
-     "https://orientnews-i.akamaihd.net/hls/live/orientnews/master.m3u8"
-   ], web:"https://www.orientnews.net"},
-
-  {id:"syria-al-ikhbariya",name:"Al Ikhbariya Syria",cat:"Syria",flag:"SY",color:"#330011",
-   streams:[
-     "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8",
-     "https://cdn-globecast.akamaized.net/live/eds/al_ekhbariya/hls_roku/index.m3u8",
-     "http://185.9.2.18/chid_423/index.m3u8",
-     "https://indexforce.com/tvhighres/mystream/playlist.m3u8",
-     "http://185.9.2.18/chid_144/index.m3u8"
-   ], web:"https://www.ikhbariyasyr.net"},
-
-  // ═══ KUWAIT ═══
-  {id:"kuwait-tv",    name:"Kuwait TV",           cat:"Kuwait",  flag:"KW", color:"#006633",
-   streams:[
-     "https://kwtktv1ta.cdn.mangomolo.com/ktv1/smil:ktv1.stream.smil/chunklist.m3u8",
-     "https://cdn-globecast.akamaized.net/live/eds/kuwait_tv1/hls_roku/index.m3u8",
-     "http://edge01.cdn.omxx.net/live/ar/kw/xx/kuwait_1/index.m3u8"
-   ], web:"https://www.media.gov.kw"}
+{"id":"aljadeed","name":"Al Jadeed","ar":"الجديد","cat":"Lebanon","flag":"LB","color":"#8B0000","logo":"https://i.imgur.com/CfxR8o3.png","web":"https://www.aljadeed.tv","src":["AlJadeed.lb"],
+ "streams":[
+  "http://185.9.2.18/chid_391/mono.m3u8",
+  "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/al_jadeed/live.livx/playlist.m3u8",
+  "https://p-mysat-live.ercdn.net/aljadeed/aljadeed.m3u8",
+  "https://mysat-live.ercdn.net/aljadeed/aljadeed.m3u8",
+  "https://p-mysat-live.ercdn.net/aljadeed/aljadeed_1080p.m3u8"
+ ]},
+{"id":"lbc","name":"LBC International","ar":"إل بي سي","cat":"Lebanon","flag":"LB","color":"#003399","logo":"https://i.imgur.com/h26xtUv.png","web":"https://www.lbcgroup.tv","src":["LBCInternational.lb"],
+ "streams":[
+  "http://185.9.2.18/chid_521/index.m3u8",
+  "https://mysat-live.ercdn.net/lbcinternational/lbcinternational.m3u8",
+  "https://p-mysat-live.ercdn.net/lbcinternational/lbcinternational.m3u8",
+  "https://shls-live-enc.edgenextcdn.net/out/v1/lbc/index.m3u8"
+ ]},
+{"id":"mtv-lb","name":"MTV Lebanon","ar":"إم تي في","cat":"Lebanon","flag":"LB","color":"#CC0000","logo":"https://upload.wikimedia.org/wikipedia/commons/7/75/Murr_tv.png","web":"https://www.mtv.com.lb","src":["MTVLebanon.lb"],
+ "streams":[
+  "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/mtv_lebanon/live.livx/playlist.m3u8",
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mtv-lebanon/b8ebb2a5affb812f1541712adde10e26/index.m3u8",
+  "https://mysat-live.ercdn.net/mtvlebanon/mtvlebanon.m3u8",
+  "https://mysat-live.ercdn.net/mtvhd/mtvhd.m3u8",
+  "https://shls-live-enc.edgenextcdn.net/out/v1/45ad6fbe1f7149ad9f05f8aefc38f6c0/index.m3u8"
+ ]},
+{"id":"otv-lb","name":"OTV Lebanon","ar":"أو تي في","cat":"Lebanon","flag":"LB","color":"#FFA500","logo":"https://i.imgur.com/toxFMeY.png","web":"https://www.otv.com.lb","src":["OTV.lb"],
+ "streams":[
+  "https://otv.hibridcdn.net/otv/tv_abr/playlist.m3u8",
+  "https://svs.itworkscdn.net/otvlebanonlive/otv.smil/playlist.m3u8"
+ ]},
+{"id":"nbn","name":"NBN","ar":"إن بي إن","cat":"Lebanon","flag":"LB","color":"#003366","logo":"https://i.imgur.com/EefFcIk.png","web":"https://www.nbn.com.lb","src":["NBN.lb"],
+ "streams":[
+  "http://5.9.119.146:8883/nbn/index.m3u8"
+ ]},
+{"id":"teleliban","name":"Tele Liban","ar":"تلفزيون لبنان","cat":"Lebanon","flag":"LB","color":"#CC0033","logo":"https://i.imgur.com/5VPYxJi.png","web":"https://www.teleliban.com.lb","src":["TeleLiban.lb"],
+ "streams":[
+  "https://stream.teleliban.com.lb/live/teleliban/playlist.m3u8",
+  "https://cdn.catiacast.video/abr/ed8f807e2548db4507d2a6f4ba0c4a06/playlist.m3u8"
+ ]},
+{"id":"lbc-sat","name":"LBC Sat","ar":"إل بي سي الفضائية","cat":"Lebanon","flag":"LB","color":"#00337a","logo":"https://s3.eu-central-1.amazonaws.com/rotana.website/channels/1688402500.webp","web":"https://www.lbcgroup.tv","src":["LBC.sa"],
+ "streams":[
+  "http://185.9.2.18/chid_327/index.m3u8",
+  "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/lbc_sat/live.livx/playlist.m3u8"
+ ]},
+{"id":"mayadeen","name":"Al Mayadeen","ar":"الميادين","cat":"Lebanon","flag":"LB","color":"#1a5c1a","logo":"https://i.imgur.com/GtQOKeW.png","web":"https://www.almayadeen.net","src":["AlMayadeenTV.lb"],
+ "streams":[
+  "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8",
+  "https://lmdstrm.cdn.octivid.com/mayadeen-live/smil:mayadeen.smil/playlist.m3u8",
+  "https://mayadeen-i.akamaihd.net/hls/live/mayadeen/master.m3u8"
+ ]},
+{"id":"manar","name":"Al Manar","ar":"المنار","cat":"Lebanon","flag":"LB","color":"#006600","logo":"https://i.imgur.com/sOQLV7L.png","web":"https://www.almanar.com.lb","src":["AlManar.lb"],
+ "streams":[
+  "https://edge.fastpublish.me/live/index.m3u8",
+  "http://89.108.183.22:8060/hls/32/32.m3u8",
+  "https://manar.live/iptv/playlist.m3u8",
+  "https://manar-i.akamaihd.net/hls/live/manar/master.m3u8"
+ ]},
+{"id":"vdl","name":"Voice of Lebanon","ar":"صوت لبنان","cat":"Lebanon","flag":"LB","color":"#0a4d8c","logo":"https://i.imgur.com/f8WcqRY.png","web":"https://www.vdl.me","src":["VoiceofLebanon.lb"],
+ "streams":[
+  "https://svs.itworkscdn.net/vdltvlive/vdltv.smil/playlist.m3u8"
+ ]},
+{"id":"red-tv","name":"Red TV","cat":"Lebanon","flag":"LB","color":"#a3121c","logo":"https://i.imgur.com/bWwY885.png","web":"https://redtvlebanon.com","src":["RedTVLebanon.lb"],
+ "streams":[
+  "https://live.kwikmotion.com/redtvlive/redtv.smil/playlist.m3u8"
+ ]},
+{"id":"lana-tv","name":"Lana TV","ar":"لنا","cat":"Lebanon","flag":"LB","color":"#7a2a6a","logo":"https://i.imgur.com/xPoycVY.png","web":"https://ltv.com.lb/","src":["LanaTV.lb"],
+ "streams":[
+  "https://cdn.streamlane.tv/hls/ltv/master.m3u8"
+ ]},
+{"id":"al-ittihad","name":"Al Ittihad TV","ar":"الاتحاد","cat":"Lebanon","flag":"LB","color":"#14506e","logo":"https://i.imgur.com/QMUjPXx.png","src":["AlIttihadTV.lb"],
+ "streams":[
+  "http://185.105.4.151:8080/_defapp_/ittihad/index.m3u8",
+  "https://live.alittihad.tv:444/ittihad/index.m3u8"
+ ]},
+{"id":"nabaa","name":"Nabaa TV","ar":"نبأ","cat":"Lebanon","flag":"LB","color":"#1d5a3c","logo":"https://i.imgur.com/p8eRgSs.png","web":"https://nabaatv.net/","src":["NabaaTV.lb"],
+ "streams":[
+  "http://31.14.40.237:1935/live/Nabaa/playlist.m3u8",
+  "https://5dc7d824154d0.streamlock.net/live/Nabaa/playlist.m3u8",
+  "https://655ca86f46b1f.streamlock.net/live/Nabaa/playlist.m3u8"
+ ]},
+{"id":"unews","name":"UNews","ar":"يونيوز","cat":"Lebanon","flag":"LB","color":"#8a5a12","web":"https://unews.com.lb/live","src":["UNews.lb"],
+ "streams":[
+  "https://cdn.catiacast.video/abr/9436b5ab3c1171ab04a59af11951292f/playlist.m3u8"
+ ]},
+{"id":"alwifak","name":"Al Wifak News","ar":"الوفاق","cat":"Lebanon","flag":"LB","color":"#3b4a7a","logo":"https://i.imgur.com/1vqhmNz.png","web":"https://www.alwifaknews.com/alwifaknewstv","src":["ALWifakNewsTV.lb"],
+ "streams":[
+  "http://alwifaklive.info:1935/live/myStream/playlist.m3u8"
+ ]},
+{"id":"aliman","name":"Aliman TV","ar":"الإيمان","cat":"Lebanon","flag":"LB","color":"#1a3a1a","logo":"https://i.imgur.com/4WKQppG.png","web":"https://www.alimannet.net","src":["AlImanTV.lb"],
+ "streams":[
+  "https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8"
+ ]},
+{"id":"assirat","name":"Assirat TV","ar":"الصراط","cat":"Lebanon","flag":"LB","color":"#1a2a3a","logo":"https://i.imgur.com/ps4Gtj0.png","web":"https://www.assiratnews.com","src":["AssiratTV.ir"],
+ "streams":[
+  "https://softverse.b-cdn.net/Assirat/assiratobs/playlist.m3u8",
+  "https://svs.itworkscdn.net/assiratvlive/assirat/playlist.m3u8",
+  "https://svs.itworkscdn.net/assiratvlive/assirat/chunklist_b800000.m3u8"
+ ]},
+{"id":"aljazeera","name":"Al Jazeera","ar":"الجزيرة","cat":"News","flag":"QA","color":"#8B4000","logo":"https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540","web":"https://www.aljazeera.net","src":["AlJazeera.qa@Arabic"],
+ "streams":[
+  "https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8",
+  "https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8",
+  "https://live-hls-apps-aja-v3-fa.getaj.net/AJA/index.m3u8",
+  "https://live-hls-web-aja-fa.thehlive.com/AJA/index.m3u8",
+  "https://dash4.antik.sk/live/test_aljazeera/playlist.m3u8",
+  "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/al_jazeera_arabic/live.livx/playlist.m3u8"
+ ]},
+{"id":"ajm","name":"Al Jazeera Mubasher","ar":"الجزيرة مباشر","cat":"News","flag":"QA","color":"#7a3800","logo":"https://i.imgur.com/DfJI4t5.png","web":"https://www.aljazeera.net","src":["AlJazeeraMubasher.qa"],
+ "streams":[
+  "https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8",
+  "https://live-hls-apps-ajm-v3-fa.getaj.net/AJM/index.m3u8",
+  "https://live-hls-web-ajm-fa.thehlive.com/AJM/index.m3u8",
+  "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8",
+  "https://live-hls-v3-aja.getaj.net/AJM/index.m3u8"
+ ]},
+{"id":"alarabiya","name":"Al Arabiya","ar":"العربية","cat":"News","flag":"AE","color":"#003366","logo":"https://shahid.mbc.net/mediaObject/a4c125db-ede8-4970-9eed-963948c78651?height=auto&width=512&croppingPoint=&version=1&type=png","web":"https://www.alarabiya.net","src":["Alarabiya.ae"],
+ "streams":[
+  "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
+  "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/alarabiapublish/alarabiya_1080p/chunks.m3u8",
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-alarabiya/7f90de73d777d04f3dada92f90d35c44/index.m3u8",
+  "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/al_arabiya/live.livx/playlist.m3u8",
+  "http://185.9.2.18/chid_146/index.m3u8"
+ ]},
+{"id":"al-hadath","name":"Al Hadath","ar":"الحدث","cat":"News","flag":"SA","color":"#7a1420","logo":"https://i.imgur.com/De4SEWE.png","web":"https://www.alhadath.net/","src":["AlHadath.sa"],
+ "streams":[
+  "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8",
+  "https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8"
+ ]},
+{"id":"sky-news-ar","name":"Sky News Arabia","ar":"سكاي نيوز عربية","cat":"News","flag":"AE","color":"#b01020","logo":"https://i.imgur.com/SvjU4h6.png","web":"https://www.skynewsarabia.com/","src":["SkyNewsArabia.ae"],
+ "streams":[
+  "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",
+  "https://stream.skynewsarabia.com/ott/ott.m3u8",
+  "https://stream.skynewsarabia.com/hls/sna.m3u8"
+ ]},
+{"id":"asharq-news","name":"Asharq News","ar":"الشرق للأخبار","cat":"News","flag":"SA","color":"#0e4a5c","logo":"https://i.imgur.com/bqRC3sl.png","web":"https://asharq.com/","src":["AsharqNews.sa"],
+ "streams":[
+  "https://live-news.asharq.com/asharq.m3u8",
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-asharq/10ae30c64e21402c8116a7fb1e5aa789/index.m3u8",
+  "https://svs.itworkscdn.net/bloomberarlive/bloomberg.smil/playlist_dvr.m3u8"
+ ]},
+{"id":"alaraby","name":"Al Araby TV","ar":"العربي","cat":"News","flag":"QA","color":"#330066","logo":"https://i.imgur.com/YMqWEe4.png","web":"https://alaraby.tv","src":["AlArabyTV.qa"],
+ "streams":[
+  "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8",
+  "https://stream.ads.ottera.tv/playlist.m3u8?network_id=5616",
+  "https://origin-cae-t482536.cdn.nextologies.com/6837800d47c40cb2/1544c5accd8e84d5ALA2306/playlist.m3u8",
+  "https://alaraby.cdn.octivid.com/alaraby/smil:alaraby.stream.smil/chunklist.m3u8",
+  "https://alaraby-i.akamaihd.net/hls/live/alaraby/master.m3u8"
+ ]},
+{"id":"alaraby2","name":"Al Araby 2","ar":"العربي 2","cat":"News","flag":"QA","color":"#4a1a7a","logo":"https://i.imgur.com/Gp5mNea.png","web":"https://www.alaraby.com/alaraby2","src":["AlArabyTV2.qa"],
+ "streams":[
+  "https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8",
+  "https://stream.ads.ottera.tv/playlist.m3u8?network_id=5617",
+  "https://origin-cae-t482536.cdn.nextologies.com/63d8c759c5db83b4/25c4f89d27a79014ALA2306/playlist.m3u8"
+ ]},
+{"id":"bbc-arabic","name":"BBC Arabic","ar":"بي بي سي عربي","cat":"News","flag":"GB","color":"#8a0000","logo":"https://i.imgur.com/ScyTG6P.png","web":"https://www.bbc.com/arabic","src":["BBCArabic.uk"],
+ "streams":[
+  "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/mobile_wifi_main_hd_abr_v2.m3u8",
+  "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.m3u8",
+  "https://vs-hls-pushb-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.m3u8"
+ ]},
+{"id":"france24","name":"France 24 Arabic","ar":"فرانس 24","cat":"News","flag":"FR","color":"#00003a","logo":"https://upload.wikimedia.org/wikipedia/commons/c/c1/France_24_logo_%282013%29.svg","web":"https://www.france24.com/ar","src":["France24.fr@Arabic"],
+ "streams":[
+  "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8",
+  "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8",
+  "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_2300.m3u8",
+  "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_2300.m3u8",
+  "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_900.m3u8",
+  "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_900.m3u8"
+ ]},
+{"id":"dw-ar","name":"DW Arabic","ar":"دويتشه فيله","cat":"News","flag":"DE","color":"#1a0066","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/960px-Deutsche_Welle_symbol_2012.svg.png","web":"https://www.dw.com/ar","src":["DW.de@Arabic"],
+ "streams":[
+  "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",
+  "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8",
+  "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8",
+  "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8"
+ ]},
+{"id":"trt-ar","name":"TRT Arabic","ar":"تي آر تي عربي","cat":"News","flag":"TR","color":"#660000","logo":"https://i.imgur.com/dEfI2M9.png","web":"https://www.trtarabi.com","src":["TRTArabi.tr"],
+ "streams":[
+  "https://tv-trtarabi.medya.trt.com.tr/master.m3u8",
+  "https://trtarabi.daioncdn.net/trtarabi/trtarabi.m3u8"
+ ]},
+{"id":"rt-arabic","name":"RT Arabic","ar":"روسيا اليوم","cat":"News","flag":"RU","color":"#3a6a12","logo":"https://i.imgur.com/G8vGrn1.png","web":"https://arabic.rt.com/","src":["RTArabic.ru"],
+ "streams":[
+  "https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8",
+  "https://rt-arb.rttv.com/live/rtarab/playlist.m3u8"
+ ]},
+{"id":"cgtn-arabic","name":"CGTN Arabic","ar":"CGTN العربية","cat":"News","flag":"CN","color":"#7a5a10","logo":"https://i.imgur.com/AkFFrS7.png","web":"https://arabic.cgtn.com/","src":["CGTNArabic.cn"],
+ "streams":[
+  "https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8",
+  "https://dash3.antik.sk/live/test_cgtn_arb_tizen/playlist.m3u8"
+ ]},
+{"id":"alhurra","name":"Alhurra","ar":"الحرة","cat":"News","flag":"US","color":"#003366","logo":"https://i.imgur.com/tiQp2sR.png","web":"https://www.alhurra.com","src":["Alhurra.us"],
+ "streams":[
+  "https://mbn-ingest-worldsafe.akamaized.net/hls/live/2038900/MBN_Alhurra_Worldsafe_HLS/master.m3u8",
+  "https://mbn-ingest-worldsafe.akamaized.net/hls/live/2038900/MBN_Alhurra_Worldsafe_HLS/merge.m3u8",
+  "https://mbn-ingest-worldsafe.akamaized.net/hls/live/586122/worldsafe/master_2596.m3u8"
+ ]},
+{"id":"alarabiya-b","name":"Al Arabiya Business","ar":"العربية Business","cat":"News","flag":"AE","color":"#002244","logo":"https://shahid.mbc.net/mediaObject/73142189-aeca-4f65-8977-d769c91e2573?height=auto&width=600&croppingPoint=&version=1&type=png","web":"https://www.alarabiya.net","src":["AlArabiyaBusiness.ae"],
+ "streams":[
+  "https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8",
+  "https://alarabiya-business-ak.akamaized.net/out/v1/126027fa2f8c4d19be4551b77ec08cbb/index.m3u8",
+  "https://live.alarabiya.net/alarabiabusiness/alarabiabusiness.smil/playlist.m3u8"
+ ]},
+{"id":"cnbc-arabiya","name":"CNBC Arabiya","ar":"سي إن بي سي عربية","cat":"News","flag":"AE","color":"#0a3a7a","logo":"https://upload.wikimedia.org/wikipedia/commons/e/ea/CNBC_Arabia_2025.svg","web":"https://www.cnbcarabia.com/","src":["CNBCArabiya.ae"],
+ "streams":[
+  "https://cnbc-live.akamaized.net/cnbc/master.m3u8"
+ ]},
+{"id":"almamlaka","name":"Al Mamlaka","ar":"المملكة","cat":"News","flag":"JO","color":"#006633","logo":"https://i.imgur.com/UeTseMV.png","web":"https://www.mamlaka.tv","src":["AlMamlakaTV.jo"],
+ "streams":[
+  "http://edge02.cdn.omxx.net/live/ar/jo/xx/almamlaka/index.m3u8",
+  "http://edge01.cdn.omxx.net/live/ar/jo/xx/almamlaka/index.m3u8",
+  "https://bcovlive-a.akamaihd.net/4109c7ba30fd4a44ad9afe917c67a8c8/eu-central-1/6415809151001/playlist.m3u8",
+  "https://jrtv-live.ercdn.net/almamlaka/almamlaka.m3u8"
+ ]},
+{"id":"almashhad","name":"Al Mashhad","ar":"المشهد","cat":"News","flag":"AE","color":"#1a1a66","logo":"https://i.imgur.com/6G6fxs5.png","web":"https://almashhad.ae","src":["AlMashhad.ae"],
+ "streams":[
+  "https://bcovlive-a.akamaihd.net/20c3ca22be3c4f03b30afbf3c92cfd14/ap-south-1/6313884884001/playlist.m3u8"
+ ]},
+{"id":"al-ghad","name":"Al Ghad TV","ar":"الغد","cat":"News","flag":"EG","color":"#7a2a10","logo":"https://i.imgur.com/ga6NXb9.png","web":"https://www.alghad.tv/","src":["AlGhadTV.eg"],
+ "streams":[
+  "https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8"
+ ]},
+{"id":"al-qahera-news","name":"Al Qahera News","ar":"القاهرة الإخبارية","cat":"News","flag":"EG","color":"#8a1a1a","logo":"https://i.imgur.com/37t7yfO.png","web":"https://alqaheranews.net/","src":["AlQaheraNews.eg"],
+ "streams":[
+  "http://edge02.cdn.omxx.net/live/ar/eg/xx/alqahera_news/index.m3u8"
+ ]},
+{"id":"alhiwar","name":"Al Hiwar","ar":"الحوار","cat":"News","flag":"GB","color":"#2a2a6a","logo":"https://i.imgur.com/UjOxwdd.png","web":"https://www.alhiwar.net","src":["AlHiwarTV.uk"],
+ "streams":[
+  "https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8",
+  "https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/chunklist_b1264000.m3u8"
+ ]},
+{"id":"aje","name":"Al Jazeera English","cat":"News","flag":"QA","color":"#8B5a00","logo":"https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540","web":"https://www.aljazeera.com","src":["AlJazeera.qa@English"],
+ "streams":[
+  "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+  "https://live-hls-apps-aje-v3-fa.getaj.net/AJE/index.m3u8",
+  "https://live-hls-web-aje-fa.thehlive.com/AJE/index.m3u8",
+  "http://170.83.16.50/ALJAZEERA/index.m3u8",
+  "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/al_jazeera_english/live.livx/playlist.m3u8",
+  "https://streams.tangotv.in/ALJAZEERAHD/ORIGIN/index.m3u8"
+ ]},
+{"id":"mbc1","name":"MBC 1","ar":"إم بي سي 1","cat":"Drama","flag":"SA","color":"#1a0033","logo":"https://i.imgur.com/CiA3plN.png","web":"https://shahid.mbc.net","src":["MBC1.ae"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8",
+  "https://mbc-1-usa-ak.akamaized.net/out/v1/8c1ce74bfd0743aab1026ef5b2aecfa4/index.m3u8",
+  "https://d3o3cim6uzorb4.cloudfront.net/out/v1/0965e4d7deae49179172426cbfb3bc5e/index.m3u8",
+  "https://mbc1-enc.edgenextcdn.net/out/v1/0965e4d7deae49179172426cbfb3bc5e/index.m3u8",
+  "https://shls-live-enc.edgenextcdn.net/out/v1/0965e4d7deae49179172426cbfb3bc5e/index.m3u8"
+ ]},
+{"id":"mbc-drama","name":"MBC Drama","ar":"إم بي سي دراما","cat":"Drama","flag":"SA","color":"#330033","logo":"https://i.imgur.com/g5PWnqp.png","web":"https://shahid.mbc.net","src":["MBCDrama.ae"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8",
+  "https://mbc1-enc.edgenextcdn.net/out/v1/b0b3a0e6750d4408bb86d703d5feffd1/index.m3u8",
+  "https://shls-mbcdramaksa-ak.akamaized.net/out/v1/ce0f0762d89e4394a856c5fd13e43645/index.m3u8",
+  "https://shls-mbcdramaksa-ak.akamaized.net/out/v1/84ab37e99d6e4b16b33c6600f94f6ccb/index.m3u8"
+ ]},
+{"id":"mbc4","name":"MBC 4","ar":"إم بي سي 4","cat":"Drama","flag":"SA","color":"#1a1a33","logo":"https://i.imgur.com/BcXASJp.png","web":"https://shahid.mbc.net","src":["MBC4.ae"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8",
+  "https://mbc4-prod-dub-ak.akamaized.net/out/v1/c08681f81775496ab4afa2bac7ae7638/index.m3u8",
+  "https://shls-masr-ak.akamaized.net/out/v1/c08681f81775496ab4afa2bac7ae7638/index.m3u8"
+ ]},
+{"id":"mbc5","name":"MBC 5","ar":"إم بي سي 5","cat":"Drama","flag":"SA","color":"#1a1a40","logo":"https://i.imgur.com/fRWaDyF.png","web":"https://shahid.mbc.net","src":["MBC5.ae"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8",
+  "https://mbc5-prod-dub-ak.akamaized.net/out/v1/2720564b6a4641658fdfb6884b160da2/index.m3u8",
+  "https://shls-mbc5-prod-dub.shahid.net/out/v1/2720564b6a4641658fdfb6884b160da2/index.m3u8"
+ ]},
+{"id":"mbc2","name":"MBC 2","ar":"إم بي سي 2","cat":"Drama","flag":"SA","color":"#1a2a55","logo":"https://i.imgur.com/n9mSHuP.png","web":"https://www.mbc.net/channels/mbc2","src":["MBC2.ae"],
+ "streams":[
+  "http://185.9.2.18/chid_375/index.m3u8"
+ ]},
+{"id":"mbc-action","name":"MBC Action","ar":"إم بي سي أكشن","cat":"Drama","flag":"SA","color":"#3a1a1a","logo":"https://i.imgur.com/OWZAghw.png","src":["MBCAction.ae"],
+ "streams":[
+  "http://185.9.2.18/chid_378/index.m3u8",
+  "http://edge02.cdn.omxx.net/live/ar/sa/mbc/mbc_action/index.m3u8"
+ ]},
+{"id":"mbc-max","name":"MBC Max","ar":"إم بي سي ماكس","cat":"Drama","flag":"SA","color":"#102a4a","logo":"https://i.imgur.com/A02CptP.png","web":"https://www.mbc.net/pages/mbc-max/","src":["MBCMax.sa"],
+ "streams":[
+  "http://edge01.cdn.omxx.net/live/ar/sa/mbc/mbc_max/index.m3u8"
+ ]},
+{"id":"mbc-iraq","name":"MBC Iraq","ar":"إم بي سي العراق","cat":"Drama","flag":"IQ","color":"#2a1a00","logo":"https://i.imgur.com/D0LxiPE.png","web":"https://shahid.mbc.net","src":["MBCIraq.iq"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8",
+  "https://iraq-prod-dub-ak.akamaized.net/out/v1/c9bf1e87ea66478bb20bc5c93c9d41ea/index.m3u8",
+  "https://shls-iraq-prod-dub.shahid.net/out/v1/c9bf1e87ea66478bb20bc5c93c9d41ea/index.m3u8"
+ ]},
+{"id":"bab-al-hara","name":"Bab Al Hara","ar":"باب الحارة","cat":"Drama","flag":"SY","color":"#6a4a1a","logo":"https://i.imgur.com/QtlnZbq.png","src":["BabAlHara.sa"],
+ "streams":[
+  "https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8"
+ ]},
+{"id":"maraya","name":"Maraya","ar":"مرايا","cat":"Drama","flag":"SY","color":"#4a3a6a","logo":"https://shahid.mbc.net/mediaObject/d089a559-4f41-4def-a786-f98fcfbf0464?height=auto&width=288&croppingPoint=&version=1&type=png","src":["Maraya.sa"],
+ "streams":[
+  "https://shd-amg-fast.edgenextcdn.net/tx008/playlist.m3u8"
+ ]},
+{"id":"aflam","name":"Aflam","ar":"أفلام","cat":"Drama","flag":"SA","color":"#5a1a2a","logo":"https://i.imgur.com/cTLj7Yt.png","src":["Aflam.sa"],
+ "streams":[
+  "https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8"
+ ]},
+{"id":"rotana-cinema","name":"Rotana Cinema","ar":"روتانا سينما","cat":"Drama","flag":"SA","color":"#5a1a4a","logo":"https://i.imgur.com/pGgp38I.png","web":"https://rotana.net","src":["RotanaCinemaKSA.sa"],
+ "streams":[
+  "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8"
+ ]},
+{"id":"rotana-classic","name":"Rotana Classic","ar":"روتانا كلاسيك","cat":"Drama","flag":"SA","color":"#4a1a3a","logo":"https://i.imgur.com/pMMUvkt.png","web":"https://rotana.net","src":["RotanaClassic.sa"],
+ "streams":[
+  "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8",
+  "https://shls-rotanaclassic-prod-dub.shahid.net/out/v1/4eebed211c8441228321b4f67a46c5a5/index.m3u8"
+ ]},
+{"id":"zee-alwan","name":"Zee Alwan","ar":"زي ألوان","cat":"Drama","flag":"AE","color":"#6a1a5a","logo":"https://i.imgur.com/OLuCox7.png","web":"https://www.zeealwan.com/","src":["ZeeAlwan.ae"],
+ "streams":[
+  "https://amg01117-amg01117c8-amgplt0643.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01117-amg01117c8-amgplt0643/playlist.m3u8"
+ ]},
+{"id":"ifilm-ar","name":"iFilm Arabic","ar":"آي فيلم","cat":"Drama","flag":"IR","color":"#3a0033","logo":"https://upload.wikimedia.org/wikipedia/commons/b/b9/IFILM.png","web":"https://ifilmtv.ir","src":["iFilmArabic.ir"],
+ "streams":[
+  "https://live.presstv.co.uk/hls/ifilmar.m3u8",
+  "https://live.presstv.ir/hls/ifilmar.m3u8",
+  "https://cdnlive.presstv.ir/ifilmlive/smil:ifilmar.smil/playlist.m3u8",
+  "https://ifilmar-i.akamaihd.net/hls/live/ifilmar/master.m3u8"
+ ]},
+{"id":"fairuz","name":"Fairuz","ar":"فيروز","cat":"Music","flag":"LB","color":"#5a3a1a","logo":"https://shahid.mbc.net/mediaObject/f809d51c-e83d-43c9-8236-78731c2216ad?type=png","src":["Fairuz.sa"],
+ "streams":[
+  "https://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8"
+ ]},
+{"id":"aghani","name":"Aghani Aghani","ar":"أغاني أغاني","cat":"Music","flag":"LB","color":"#8a1a5a","logo":"https://i.imgur.com/o6HSfNg.png","web":"https://aghaniaghani.com/","src":["AghaniAghaniTV.lb"],
+ "streams":[
+  "https://cdn.streamlane.tv/hls/aghanitv/index.m3u8"
+ ]},
+{"id":"arabica","name":"Arabica TV","ar":"أرابيكا","cat":"Music","flag":"LB","color":"#7a3a10","logo":"https://i.imgur.com/sTOoDy1.png","web":"https://www.arabicagroup.tv/","src":["ArabicaTV.lb"],
+ "streams":[
+  "http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8"
+ ]},
+{"id":"one-tv","name":"One TV","cat":"Music","flag":"LB","color":"#b0600a","logo":"https://i.imgur.com/O4DuR9G.png","web":"https://www.mtv.com.lb/OneTV/Live","src":["OneTV.lb"],
+ "streams":[
+  "https://hms.pfs.gdn/v1/broadcast/one/playlist.m3u8"
+ ]},
+{"id":"mfm","name":"MFM","cat":"Music","flag":"LB","color":"#8a1a1a","logo":"https://www.mtv.com.lb/images/header/mfm-logo.svg","src":["mfm.lb"],
+ "streams":[
+  "https://hms.pfs.gdn/hms/v1/broadcast/hlmvmp2hfriode891/playlist.m3u8"
+ ]},
+{"id":"onefm","name":"One FM","cat":"Music","flag":"LB","color":"#a04a0a","logo":"https://i.ibb.co/Vp2G9wTz/onefmlb.png","web":"https://www.mtv.com.lb/OneTV/Live","src":["OneFM.lb"],
+ "streams":[
+  "https://hms.pfs.gdn/v1/broadcast/onefm/playlist.m3u8"
+ ]},
+{"id":"senses","name":"Senses TV","cat":"Music","flag":"LB","color":"#4a1a6a","logo":"https://i.imgur.com/hnTx8eK.png","src":["SensesTV.lb"],
+ "streams":[
+  "http://31.14.41.69:8080/hls/sensesonline/index.m3u8"
+ ]},
+{"id":"rotana-clip","name":"Rotana Clip","ar":"روتانا كليب","cat":"Music","flag":"SA","color":"#6a1a4a","logo":"https://i.imgur.com/nhREk0o.png","web":"https://rotana.net/","src":["RotanaClip.sa"],
+ "streams":[
+  "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_clip/live.livx/playlist.m3u8"
+ ]},
+{"id":"rotana-music","name":"Rotana Music","ar":"روتانا موسيقى","cat":"Music","flag":"SA","color":"#7a1a3a","logo":"https://i.imgur.com/2zFQbQi.png","web":"https://rotana.net/","src":["RotanaMusic.sa"],
+ "streams":[
+  "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_music/live.livx/playlist.m3u8"
+ ]},
+{"id":"rotana-khalijia","name":"Rotana Khalijia","ar":"روتانا خليجية","cat":"Music","flag":"SA","color":"#7a1a4a","logo":"https://i.imgur.com/6HMluzv.png","web":"https://rotana.net","src":["RotanaKhalijia.sa"],
+ "streams":[
+  "https://shls-rotanakhalijia-prod-dub.shahid.net/out/v1/a639fd49db684f1b8c063d398101a888/index.m3u8"
+ ]},
+{"id":"tarab","name":"Tarab","ar":"طرب","cat":"Music","flag":"SA","color":"#5a2a4a","logo":"https://assets.mbcmood.com/channels/1738059679TARAB_Logo.png","src":["Tarab.sa"],
+ "streams":[
+  "https://shd-amg-fast.edgenextcdn.net/tx002/playlist.m3u8"
+ ]},
+{"id":"mbc-mood","name":"MBC Mood","ar":"إم بي سي مود","cat":"Music","flag":"SA","color":"#3a1a5a","logo":"https://shahid.mbc.net/mediaObject/c2b6a882-458b-446e-b0fe-f97f7992149a?height=auto&width=144&croppingPoint=&version=1&type=png","web":"https://www.mbcmood.com/","src":["MBCMood.sa"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-mood/78367bf48ccdba501d0d014a10c21031/index.m3u8"
+ ]},
+{"id":"mazzika","name":"Mazzika","ar":"مزيكا","cat":"Music","flag":"EG","color":"#8a2a1a","logo":"https://i.imgur.com/P7PUHIx.png","web":"https://mazzikagroup.com/","src":["Mazzika.eg"],
+ "streams":[
+  "http://149.100.11.235:8080/Mazzika/index.m3u8"
+ ]},
+{"id":"nogoum","name":"Nogoum FM TV","ar":"نجوم إف إم","cat":"Music","flag":"EG","color":"#1a3a7a","logo":"https://i.imgur.com/krp3kgv.png","web":"https://www.nogoumfm.net/","src":["NogoumFMTV.eg"],
+ "streams":[
+  "https://nogoumtv.nrpstream.com/hls/stream.m3u8"
+ ]},
+{"id":"marina","name":"Marina TV","ar":"مارينا","cat":"Music","flag":"KW","color":"#0a5a7a","logo":"https://i.imgur.com/F2PzEaw.png","src":["MarinaTV.kw"],
+ "streams":[
+  "https://ffs.gulfsat.com/Marina-TV-HD/index.m3u8"
+ ]},
+{"id":"falastini","name":"Falastini TV","ar":"فلسطيني","cat":"Music","flag":"PS","color":"#1a5a2a","logo":"https://i.imgur.com/6B3Cims.png","src":["FalastiniTV.ps"],
+ "streams":[
+  "https://rp.tactivemedia.com/palestiniantv_source/live/playlist.m3u8"
+ ]},
+{"id":"spacetoon","name":"Spacetoon","ar":"سبيستون","cat":"Kids","flag":"AE","color":"#1a0055","logo":"https://upload.wikimedia.org/wikipedia/en/2/2b/Spacetoon_logo.png","web":"https://www.spacetoon.com","src":["SpacetoonArabic.ae"],
+ "streams":[
+  "https://live-uae.spacetoongo.com/ST_Live_UAE/hls/index.m3u8",
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-spacetoon/d8382fb9ab4b2307058f12c7ea90db54/index.m3u8",
+  "https://shls-spacetoon-prod-dub.shahid.net/out/v1/6240b773a3f34cca95d119f9e76aec02/index.m3u8"
+ ]},
+{"id":"mbc3","name":"MBC 3","ar":"إم بي سي 3","cat":"Kids","flag":"SA","color":"#003366","logo":"https://i.imgur.com/PVt8OPN.png","web":"https://shahid.mbc.net","src":["MBC3.ae"],
+ "streams":[
+  "http://185.9.2.18/chid_376/index.m3u8",
+  "http://edge01.cdn.omxx.net/live/ar/sa/mbc/mbc_3/index.m3u8"
+ ]},
+{"id":"majid","name":"Majid","ar":"ماجد","cat":"Kids","flag":"AE","color":"#003333","logo":"https://i.imgur.com/TzOKMMy.png","web":"https://www.majidtv.com","src":["Majid.ae"],
+ "streams":[
+  "https://vo-live.cdb.cdn.orange.com/Content/Channel/MajidChildrenChannel/HLS/index.m3u8",
+  "https://majid-i.akamaihd.net/hls/live/majid/master.m3u8"
+ ]},
+{"id":"baraem","name":"Baraem","ar":"براعم","cat":"Kids","flag":"QA","color":"#7a5a0a","logo":"https://i.imgur.com/7woV4Cz.png","web":"https://baraem.tv/","src":["Baraem.qa"],
+ "streams":[
+  "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_baraem/index.m3u8"
+ ]},
+{"id":"jeem","name":"Jeem TV","ar":"جيم","cat":"Kids","flag":"QA","color":"#0a5a8a","logo":"https://i.imgur.com/dvCrNQ8.png","web":"https://jeemtv.net","src":["JeemTV.qa"],
+ "streams":[
+  "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_jeem_hd/index.m3u8"
+ ]},
+{"id":"cn-arabic","name":"Cartoon Network Arabic","ar":"كرتون نتورك بالعربية","cat":"Kids","flag":"AE","color":"#222222","logo":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Cartoon_Network_Arabic_logo.png/960px-Cartoon_Network_Arabic_logo.png","web":"https://www.cartoonnetworkarabic.com/","src":["CartoonNetworkArabic.ae"],
+ "streams":[
+  "http://149.100.11.252:8000/play/a056/index.m3u8"
+ ]},
+{"id":"taha","name":"Taha TV","ar":"طه","cat":"Kids","flag":"LB","color":"#1a6a4a","logo":"https://i.imgur.com/hdsrxvX.png","web":"https://www.tahatv.com/","src":["TahaTV.lb"],
+ "streams":[
+  "https://stream.starmenajo.com/hls/app/live/ts:fhd.m3u8"
+ ]},
+{"id":"atfal","name":"Atfal & Mawaheb","ar":"أطفال ومواهب","cat":"Kids","flag":"SA","color":"#7a3a6a","logo":"https://i.imgur.com/Y2BqP9m.png","web":"https://atfal1.com/","src":["AtfalMawahebTV.sa"],
+ "streams":[
+  "https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8",
+  "https://5d658d7e9f562.streamlock.net/atfal1.com/atfal2/playlist.m3u8"
+ ]},
+{"id":"ad-sport1","name":"Abu Dhabi Sport 1","ar":"أبو ظبي الرياضية 1","cat":"Sports","flag":"AE","color":"#003300","logo":"https://i.imgur.com/6BVWk8z.png","web":"https://www.adtv.ae","src":["AbuDhabiSports1.ae"],
+ "streams":[
+  "https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel1/HLS/index.m3u8",
+  "https://adtv.ercdn.net/adsport1/adsport1.m3u8"
+ ]},
+{"id":"ad-sport2","name":"Abu Dhabi Sport 2","ar":"أبو ظبي الرياضية 2","cat":"Sports","flag":"AE","color":"#002200","logo":"https://i.imgur.com/y1I2jFK.png","web":"https://www.adtv.ae","src":["AbuDhabiSports2.ae"],
+ "streams":[
+  "https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel2/HLS/index.m3u8",
+  "https://adtv.ercdn.net/adsport2/adsport2.m3u8"
+ ]},
+{"id":"sharjah-sp","name":"Sharjah Sport","ar":"الشارقة الرياضية","cat":"Sports","flag":"AE","color":"#003311","logo":"https://i.imgur.com/CsEElsJ.png","web":"https://www.sharjah.ae","src":["SharjahSports.ae"],
+ "streams":[
+  "https://svs.itworkscdn.net/smc4sportslive/smc4.smil/playlist.m3u8",
+  "https://svs.itworkscdn.net/smc4sportslive/smc4.smil/chunklist_b1000000.m3u8",
+  "https://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8"
+ ]},
+{"id":"ksa-sports1","name":"KSA Sports 1","ar":"السعودية الرياضية 1","cat":"Sports","flag":"SA","color":"#0a5a2a","logo":"https://i.imgur.com/ONKNOAp.png","web":"https://www.aloula.sa/live/ksa-sports1","src":["KSASports1.sa"],
+ "streams":[
+  "https://m3u8-byte.alwaysdata.net/live/9.m3u8"
+ ]},
+{"id":"ksa-sports2","name":"KSA Sports 2","ar":"السعودية الرياضية 2","cat":"Sports","flag":"SA","color":"#0a4a2a","logo":"https://i.imgur.com/v8ULLqg.png","web":"https://www.aloula.sa/live/ksa-sports2","src":["KSASports2.sa"],
+ "streams":[
+  "https://m3u8-byte.alwaysdata.net/live/10.m3u8"
+ ]},
+{"id":"alkass1","name":"Alkass One","ar":"الكأس 1","cat":"Sports","flag":"QA","color":"#6a0a2a","logo":"https://i.imgur.com/10mmlha.png","web":"https://www.alkass.net/","src":["AlkassOne.qa"],
+ "streams":[
+  "http://edge01.cdn.omxx.net/live/ar/qa/alkass/alkass_1/index.m3u8"
+ ]},
+{"id":"alkass2","name":"Alkass Two","ar":"الكأس 2","cat":"Sports","flag":"QA","color":"#5a0a2a","logo":"https://i.imgur.com/8w61kFX.png","web":"https://www.alkass.net/","src":["AlkassTwo.qa"],
+ "streams":[
+  "http://edge01.cdn.omxx.net/live/ar/qa/alkass/alkass_2/index.m3u8"
+ ]},
+{"id":"iraqia-sport","name":"Al Iraqia Sport","ar":"العراقية الرياضية","cat":"Sports","flag":"IQ","color":"#0a4a1a","logo":"https://i.imgur.com/DrrlxTO.png","src":["AlIraqiaSport.iq"],
+ "streams":[
+  "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8"
+ ]},
+{"id":"ktv-sport","name":"KTV Sport","ar":"الكويت الرياضية","cat":"Sports","flag":"KW","color":"#0a3a6a","logo":"https://i.imgur.com/R1hGX1d.png","web":"https://media.gov.kw/","src":["KTVSport.kw"],
+ "streams":[
+  "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8"
+ ]},
+{"id":"ktv-sport-plus","name":"KTV Sport Plus","cat":"Sports","flag":"KW","color":"#0a2a5a","logo":"https://i.imgur.com/l4oX0gf.png","src":["KTVSportPlus.kw"],
+ "streams":[
+  "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8"
+ ]},
+{"id":"bahrain-sports1","name":"Bahrain Sports 1","ar":"البحرين الرياضية 1","cat":"Sports","flag":"BH","color":"#7a0a1a","logo":"https://i.imgur.com/fBpLsbC.png","web":"https://www.mia.gov.bh/media-center/live-tv-and-radio/?lang=en","src":["BahrainSports1.bh"],
+ "streams":[
+  "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8"
+ ]},
+{"id":"oman-sports","name":"Oman Sports","ar":"عمان الرياضية","cat":"Sports","flag":"OM","color":"#6a1a0a","logo":"https://i.imgur.com/1omi7p8.png","src":["OmanSportsTV.om"],
+ "streams":[
+  "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8"
+ ]},
+{"id":"jordan-sport","name":"Jordan Sport","ar":"الأردن الرياضية","cat":"Sports","flag":"JO","color":"#1a4a2a","logo":"https://i.imgur.com/2EmrZPQ.png","src":["JordanSport.jo"],
+ "streams":[
+  "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8"
+ ]},
+{"id":"mbc-masr","name":"MBC Masr","ar":"إم بي سي مصر","cat":"Egypt","flag":"EG","color":"#3a1a00","logo":"https://i.imgur.com/o2elx0u.png","web":"https://shahid.mbc.net","src":["MBCMasr.eg"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8",
+  "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/mbc_masr/live.livx/playlist.m3u8",
+  "https://shls-masr-ak.akamaized.net/out/v1/d5036cabf11e45bf9d0db410ca135c18/index.m3u8",
+  "https://mbc1-enc.edgenextcdn.net/out/v1/d5036cabf11e45bf9d0db410ca135c18/index.m3u8",
+  "https://masr-usa-ak.akamaized.net/out/v1/5fcaf05b5cd64b3cb4a969e0470080c8/index.m3u8"
+ ]},
+{"id":"mbc-masr2","name":"MBC Masr 2","ar":"إم بي سي مصر 2","cat":"Egypt","flag":"EG","color":"#3a0a00","logo":"https://i.imgur.com/KHo7Gtn.png","web":"https://shahid.mbc.net","src":["MBCMasr2.eg"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8",
+  "https://shls-masr2-prod-dub.shahid.net/out/v1/f683685242b549f48ea8a5171e3e993a/index.m3u8"
+ ]},
+{"id":"mbc-masr-drama","name":"MBC Masr Drama","ar":"إم بي سي مصر دراما","cat":"Egypt","flag":"EG","color":"#4a1a0a","logo":"https://media0070.elcinema.com/tvguide/1399_1.png","web":"https://www.mbc.net/","src":["MBCMasrDrama.sa"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8"
+ ]},
+{"id":"cbc-egy","name":"CBC","ar":"سي بي سي","cat":"Egypt","flag":"EG","color":"#1e3a8a","logo":"https://i.imgur.com/8apNaLP.png","web":"https://www.cbc-eg.com","src":["CBC.eg"],
+ "streams":[
+  "http://edge02.cdn.omxx.net/live/ar/eg/cbc/cbc/index.m3u8",
+  "http://edge01.cdn.omxx.net/live/ar/eg/cbc/cbc/index.m3u8",
+  "https://amagi-streams.akamaized.net/hls/live/2110963/cbccomedy/master.m3u8",
+  "https://amagi-streams.akamaized.net/hls/live/2113391/cbcheartland/master.m3u8",
+  "https://amagi-streams.akamaized.net/hls/live/2120483/cbckids/master.m3u8"
+ ]},
+{"id":"cbc-drama","name":"CBC Drama","ar":"سي بي سي دراما","cat":"Egypt","flag":"EG","color":"#2a2a7a","logo":"https://i.imgur.com/I8YdakH.png","web":"https://www.cbc-eg.com/drama","src":["CBCDrama.eg"],
+ "streams":[
+  "http://edge02.cdn.omxx.net/live/ar/eg/cbc/cbc_drama/index.m3u8"
+ ]},
+{"id":"cbc-sofra","name":"CBC Sofra","ar":"سي بي سي سفرة","cat":"Egypt","flag":"EG","color":"#8a4a0a","logo":"https://i.imgur.com/YAdk2WR.png","web":"https://sofra.cbc-eg.com/","src":["CBCSofra.eg"],
+ "streams":[
+  "http://edge02.cdn.omxx.net/live/ar/eg/cbc/cbc_sofra/index.m3u8"
+ ]},
+{"id":"dmc","name":"DMC","ar":"دي إم سي","cat":"Egypt","flag":"EG","color":"#1a1a5a","logo":"https://i.imgur.com/iy70Xxr.png","web":"https://dmc.com.eg/","src":["DMC.eg"],
+ "streams":[
+  "http://edge02.cdn.omxx.net/live/ar/eg/dmc/dmc/index.m3u8"
+ ]},
+{"id":"dmc-drama","name":"DMC Drama","ar":"دي إم سي دراما","cat":"Egypt","flag":"EG","color":"#2a1a5a","logo":"https://i.imgur.com/OOXylJI.png","web":"https://dmc.com.eg/","src":["DMCDrama.eg"],
+ "streams":[
+  "http://edge02.cdn.omxx.net/live/ar/eg/dmc/dmc_drama/index.m3u8"
+ ]},
+{"id":"al-masriyah","name":"Al Masriyah","ar":"المصرية","cat":"Egypt","flag":"EG","color":"#7a1a1a","logo":"https://i.imgur.com/wTeOM2J.png","src":["AlMasriyah.eg"],
+ "streams":[
+  "http://185.9.2.18/chid_247/index.m3u8"
+ ]},
+{"id":"alnahar","name":"Al Nahar","ar":"النهار","cat":"Egypt","flag":"EG","color":"#b22222","logo":"https://yt3.googleusercontent.com/dB8EHJ6PctY5KeLwv1As_a8cRlEechp5LSCsQ-aKmohEicId1H1dChy5OIK5vv1Ehuzv_tIr_g=s160-c-k-c0x00ffffff-no-rj","web":"https://alnaharegypt.com","src":["AlNahar.eg"],
+ "streams":[
+  "http://livecdnh2.tvanywhere.ae:80/hls/nahar_sd/03.m3u8"
+ ]},
+{"id":"alnahar-drama","name":"Al Nahar Drama","ar":"النهار دراما","cat":"Egypt","flag":"EG","color":"#8b1a1a","logo":"https://i.imgur.com/ieckdoE.png","web":"https://alnaharegypt.com","src":["AlNaharDrama.eg"],
+ "streams":[
+  "http://livecdnh2.tvanywhere.ae:80/hls/nahar_sd_drama/03.m3u8"
+ ]},
+{"id":"ad-aloula","name":"Abu Dhabi TV","ar":"قناة أبوظبي","cat":"Gulf","flag":"AE","color":"#1a3300","logo":"https://i.imgur.com/8DAriPs.png","web":"https://www.adtv.ae","src":["AbuDhabiTV.ae"],
+ "streams":[
+  "https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiChannel/HLS/index.m3u8",
+  "https://adtv.ercdn.net/adtv/adtv.m3u8"
+ ]},
+{"id":"emirates","name":"Emirates Channel","ar":"قناة الإمارات","cat":"Gulf","flag":"AE","color":"#003300","logo":"https://i.imgur.com/iSbZqn4.png","web":"https://www.adtv.ae","src":["AbuDhabiEmirates.ae"],
+ "streams":[
+  "https://vo-live.cdb.cdn.orange.com/Content/Channel/EmiratesChannel/HLS/index.m3u8",
+  "https://adtv.ercdn.net/emirates/emirates.m3u8"
+ ]},
+{"id":"dubai-tv","name":"Dubai TV","ar":"تلفزيون دبي","cat":"Gulf","flag":"AE","color":"#5a4a1a","logo":"https://i.imgur.com/UMmbyHv.png","src":["DubaiTVInternational.ae"],
+ "streams":[
+  "http://185.9.2.18/chid_139/index.m3u8"
+ ]},
+{"id":"sharjah-tv","name":"Sharjah TV","ar":"تلفزيون الشارقة","cat":"Gulf","flag":"AE","color":"#003322","logo":"https://i.imgur.com/Oz2bPOt.png","web":"https://www.sharjah.ae","src":["SharjahTV.ae"],
+ "streams":[
+  "https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8",
+  "https://cdn-globecast.akamaized.net/live/eds/sharjah_tv/hls_roku/index.m3u8",
+  "https://svs.itworkscdn.net/smc1live/smc1.smil/playlist.m3u8",
+  "https://svs.itworkscdn.net/smc1live/smc1.smil/chunklist_b1000000.m3u8"
+ ]},
+{"id":"ajman-tv","name":"Ajman TV","ar":"تلفزيون عجمان","cat":"Gulf","flag":"AE","color":"#1a4a5a","logo":"https://i.imgur.com/hVNIwgE.png","web":"https://www.ajmantv.com/","src":["AjmanTV.ae"],
+ "streams":[
+  "https://cdn1.logichost.in/ajmantv/live/playlist.m3u8"
+ ]},
+{"id":"qatar-tv","name":"Qatar TV","ar":"تلفزيون قطر","cat":"Gulf","flag":"QA","color":"#330011","logo":"https://i.imgur.com/N5RB4sp.png","web":"https://www.qatar.tv","src":["QatarTelevision.qa"],
+ "streams":[
+  "https://live.kwikmotion.com/qtv1live/qtv1.smil/playlist.m3u8",
+  "https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8",
+  "https://streamer1.qna.org.qa/148133273_live/148133273_63.sdp/playlist.m3u8",
+  "http://edge01.cdn.omxx.net/live/ar/qa/xx/qatar_1/index.m3u8"
+ ]},
+{"id":"qatar-tv2","name":"Qatar TV 2","ar":"تلفزيون قطر 2","cat":"Gulf","flag":"QA","color":"#5a0a2a","logo":"https://i.imgur.com/iWJxDUm.png","src":["QatarTelevision2.qa"],
+ "streams":[
+  "https://live.kwikmotion.com/qtv2live/qtv2.smil/playlist.m3u8",
+  "https://qatartv.akamaized.net/hls/live/20000611/qtv2/master.m3u8",
+  "https://qatartv.akamaized.net/hls/live/2026574/qtv2/master.m3u8",
+  "https://streamer1.qna.org.qa/148133344_live/148133344_63.sdp/playlist.m3u8",
+  "http://edge01.cdn.omxx.net/live/ar/qa/xx/qatar_2/index.m3u8"
+ ]},
+{"id":"al-rayyan","name":"Al Rayyan","ar":"الريان","cat":"Gulf","flag":"QA","color":"#6a1a3a","logo":"https://i.imgur.com/Ts3RjTV.png","web":"https://www.alrayyan.tv/","src":["AlRayyanTV.qa"],
+ "streams":[
+  "https://alrayyancdn.vidgyor.com/pub-noalrayy3pwz0l/liveabr/playlist_dvr.m3u8",
+  "https://streamer7.qna.org.qa/148136749_live/148136749_296.sdp/playlist.m3u8"
+ ]},
+{"id":"kuwait-tv","name":"Kuwait TV","ar":"تلفزيون الكويت","cat":"Gulf","flag":"KW","color":"#006633","logo":"https://i.imgur.com/kG0d8Ay.png","web":"https://www.media.gov.kw","src":["KTV1.kw"],
+ "streams":[
+  "https://kwtktv1ta.cdn.mangomolo.com/ktv1/smil:ktv1.stream.smil/chunklist.m3u8",
+  "https://cdn-globecast.akamaized.net/live/eds/kuwait_tv1/hls_roku/index.m3u8",
+  "http://edge01.cdn.omxx.net/live/ar/kw/xx/kuwait_1/index.m3u8"
+ ]},
+{"id":"alrai","name":"Alrai TV","ar":"الراي","cat":"Gulf","flag":"KW","color":"#7a1a1a","logo":"https://i.imgur.com/ZohZFuq.png","web":"https://www.alraimedia.com/TV/","src":["AlraiTV.kw"],
+ "streams":[
+  "http://edge01.cdn.omxx.net/live/ar/kw/xx/alrai/index.m3u8"
+ ]},
+{"id":"bahrain-tv","name":"Bahrain TV","ar":"تلفزيون البحرين","cat":"Gulf","flag":"BH","color":"#8a1a2a","logo":"https://i.imgur.com/LTD0jIm.png","web":"https://www.mia.gov.bh/media-center/live-tv-and-radio/?lang=en","src":["BahrainTV.bh"],
+ "streams":[
+  "https://5c7b683162943.streamlock.net/live/ngrp:bahraintvmain_all/playlist.m3u8",
+  "http://edge02.cdn.omxx.net/live/ar/bh/xx/bahrain/index.m3u8"
+ ]},
+{"id":"oman-tv","name":"Oman TV","ar":"تلفزيون عمان","cat":"Gulf","flag":"OM","color":"#003322","logo":"https://i.imgur.com/rBftT9x.png","web":"https://www.omantv.net","src":["OmanTV.om"],
+ "streams":[
+  "https://partneta.cdn.mgmlcdn.com/omantv/smil:omantv.stream.smil/chunklist.m3u8",
+  "https://cdn-globecast.akamaized.net/live/eds/oman_tv/hls_roku/index.m3u8",
+  "https://omantv-i.akamaihd.net/hls/live/omantv/master.m3u8",
+  "http://trn03.bozztv.com/gin-omantv/index.m3u8"
+ ]},
+{"id":"saudi-tv","name":"Al Saudiya","ar":"السعودية","cat":"Saudi","flag":"SA","color":"#003a1a","logo":"https://i.imgur.com/GRQTndk.png","web":"https://www.saudichannel.tv","src":["AlSaudiya.sa"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-saudi-tv/2ad66056b51fd8c1b624854623112e43/index.m3u8",
+  "https://cdn-globecast.akamaized.net/live/eds/saudi_tv/hls_roku/index.m3u8",
+  "https://list.iptvcat.com/my_list/s/c40a8dcdb403912a5a3d6a2a7b6be679.m3u8",
+  "https://streams.comclark.com/pknsd/saudi/playlist.m3u8",
+  "https://aloula-redirect.vercel.app/2/playlist.m3u8",
+  "https://m3u8-byte.alwaysdata.net/live/2.m3u8"
+ ]},
+{"id":"al-ekhbariya","name":"Al Ekhbariya","ar":"الإخبارية","cat":"Saudi","flag":"SA","color":"#006C35","logo":"https://i.imgur.com/WcRlHQm.png","web":"https://www.alekhbariya.net.sa","src":["AlEkhbariya.sa"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8",
+  "https://cdn-globecast.akamaized.net/live/eds/al_ekhbariya/hls_roku/index.m3u8",
+  "https://aloula-redirect.vercel.app/4/playlist.m3u8",
+  "https://m3u8-byte.alwaysdata.net/live/4.m3u8"
+ ]},
+{"id":"saudi-alaan","name":"Al Saudiya Alaan","ar":"السعودية الآن","cat":"Saudi","flag":"SA","color":"#1a4a3a","logo":"https://i.imgur.com/sEOjApe.png","web":"https://www.saudichannel.tv","src":["AlSaudiyaAlaan.sa"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-ksa-now/71ed3aa814c643306c0a8bc4fcc7d17f/index.m3u8",
+  "https://aloula-redirect.vercel.app/17/playlist.m3u8"
+ ]},
+{"id":"sbc","name":"SBC","ar":"إس بي سي","cat":"Saudi","flag":"SA","color":"#1a5a4a","logo":"https://i.imgur.com/9JSQglj.png","web":"https://sbctv.sba.sa/Home","src":["SBC.sa"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-sbc/90e09c0c28db26435799b4a14892a167/index.m3u8",
+  "https://m3u8-byte.alwaysdata.net/live/1.m3u8"
+ ]},
+{"id":"thikrayat","name":"Thikrayat","ar":"ذكريات","cat":"Saudi","flag":"SA","color":"#5a4a2a","logo":"https://i.imgur.com/AKa1X9d.png","web":"https://www.aloula.sa/live/thikrayat-tv","src":["ThikrayatTV.sa"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-thikrayat/8cfa8fe0c96275735745b89c683b27e3/index.m3u8",
+  "https://m3u8-byte.alwaysdata.net/live/3.m3u8"
+ ]},
+{"id":"thaqafiya","name":"Saudi Thaqafiya","ar":"الثقافية","cat":"Saudi","flag":"SA","color":"#3a2a5a","logo":"https://shahid.mbc.net/mediaObject/55f69983-5b4b-47c7-9c25-06ed5ad860a4?height=auto&width=512&croppingPoint=&version=1&type=jpeg","src":["SaudiThaqafiyaTV.sa"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-thaqafeyyah/28c0d2a20dbf1dc049ce15d3973f494b/index.m3u8"
+ ]},
+{"id":"roya","name":"Roya TV","ar":"رؤيا","cat":"Jordan","flag":"JO","color":"#330022","logo":"https://i.imgur.com/WX80rty.png","web":"https://www.roya.tv","src":["RoyaTV.jo"],
+ "streams":[
+  "https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8",
+  "https://royatv-live.daioncdn.net/royatv/royatv.m3u8"
+ ]},
+{"id":"jordan-tv","name":"Jordan TV","ar":"التلفزيون الأردني","cat":"Jordan","flag":"JO","color":"#1a3300","logo":"https://i.imgur.com/0XozB5N.png","web":"https://www.jrtv.gov.jo","src":["JordanTV.jo"],
+ "streams":[
+  "https://jrtv-live.ercdn.net/jordanhd/jordanhd.m3u8",
+  "https://jrtv-live.ercdn.net/jordan/jordan.m3u8"
+ ]},
+{"id":"amman-tv","name":"Amman TV","ar":"عمّان","cat":"Jordan","flag":"JO","color":"#1a4a6a","logo":"https://i.imgur.com/5l7kw0b.png","web":"https://ammantv.net/","src":["AmmanTV.jo"],
+ "streams":[
+  "https://ammantv-live.ercdn.net/ammantvhd/ammantvhd.m3u8",
+  "https://htvnksdtmy.erbvr.com/ammantvhd/ammantvhd.m3u8",
+  "http://edge02.cdn.omxx.net/live/ar/jo/xx/amman/index.m3u8"
+ ]},
+{"id":"jordan-drama","name":"Jordan Drama","ar":"الأردن دراما","cat":"Jordan","flag":"JO","color":"#4a2a1a","logo":"https://i.imgur.com/gvIAEsJ.png","src":["JordanDrama.jo"],
+ "streams":[
+  "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Drama/playlist.m3u8"
+ ]},
+{"id":"jordan-comedy","name":"Jordan Comedy","ar":"الأردن كوميديا","cat":"Jordan","flag":"JO","color":"#6a4a0a","logo":"https://i.imgur.com/DuwwoO2.png","src":["JordanComedy.jo"],
+ "streams":[
+  "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Comedy/playlist.m3u8"
+ ]},
+{"id":"al-iraqiya","name":"Al Iraqiya","ar":"العراقية","cat":"Iraq","flag":"IQ","color":"#006600","logo":"https://i.imgur.com/8qQouTW.jpg","web":"https://www.iraqia.tv","src":["AlIraqia.iq"],
+ "streams":[
+  "https://imn-live.esite-lab.com/hls/iraqia-general.m3u8",
+  "https://edge1.theplatform.eu/a/1234/iraqia/live/iraqia.m3u8",
+  "https://bcovlive-a.akamaihd.net/a8b0e0a0c5e64bc1b31c3e6dfc2b7cd7/eu-central-1/6056594208001/playlist.m3u8",
+  "https://iraqia.cdn.flowplayer.com/live/iraqia/master.m3u8"
+ ]},
+{"id":"al-iraqia-news","name":"Al Iraqia News","ar":"العراقية الإخبارية","cat":"Iraq","flag":"IQ","color":"#0a5a1a","logo":"https://i.imgur.com/feQTXeZ.jpg","src":["AlIraqiaNews.iq"],
+ "streams":[
+  "https://imn-live.esite-lab.com/hls/iraqia-news.m3u8"
+ ]},
+{"id":"alsharqiya","name":"Al Sharqiya","ar":"الشرقية","cat":"Iraq","flag":"IQ","color":"#1a1a00","logo":"https://i.imgur.com/mJIG5IV.png","web":"https://www.alsharqiya.com","src":["AlSharqiya.iq"],
+ "streams":[
+  "https://indexforce.com/tvhighres/mystream/playlist.m3u8",
+  "http://185.9.2.18/chid_144/index.m3u8",
+  "https://5d94523502c2d.streamlock.net/home/mystream/playlist.m3u8",
+  "https://live.alsharqiya.com/alsharqiya/smil:alsharqiya.stream.smil/playlist.m3u8",
+  "https://alsharqiya-i.akamaihd.net/hls/live/alsharqiya/master.m3u8"
+ ]},
+{"id":"alsharqiya-news","name":"Al Sharqiya News","ar":"الشرقية نيوز","cat":"Iraq","flag":"IQ","color":"#2a2a00","logo":"https://i.imgur.com/PeAcXB9.png","src":["AlSharqiyaNews.iq"],
+ "streams":[
+  "https://indexforce.com/newshighres/mystream/playlist.m3u8"
+ ]},
+{"id":"alsumaria","name":"Al Sumaria","ar":"السومرية","cat":"Iraq","flag":"IQ","color":"#1a0a00","logo":"https://i.imgur.com/2eiGt0r.png","web":"https://www.alsumaria.tv","src":["Alsumaria.iq"],
+ "streams":[
+  "https://3ack3cch2j.execute-api.eu-west-1.amazonaws.com/prod/v1/master/f71f8e0e5e4b4cc5b7e6b4fe7b2c8c6a/alsumaria/playlist.m3u8",
+  "https://alsumaria.cdn.flowplayer.com/live/alsumaria/master.m3u8"
+ ]},
+{"id":"dijlah","name":"Dijlah TV","ar":"دجلة","cat":"Iraq","flag":"IQ","color":"#331100","logo":"https://i.imgur.com/kyzH3G5.png","web":"https://www.dijlahtv.com","src":["DijlahTV.iq"],
+ "streams":[
+  "https://ghaasiflu.online/Dijlah/index.m3u8",
+  "https://djtv.mn.mncdn.com/djtv_live/smil:djtv.smil/playlist.m3u8"
+ ]},
+{"id":"utv","name":"UTV","cat":"Iraq","flag":"IQ","color":"#5a0a1a","logo":"https://i.imgur.com/9qFHjnu.png","src":["UTV.iq"],
+ "streams":[
+  "https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8"
+ ]},
+{"id":"inews","name":"I News","cat":"Iraq","flag":"IQ","color":"#0a3a5a","logo":"https://i.imgur.com/9lOuzHQ.png","src":["INews.iq"],
+ "streams":[
+  "https://live.i-news.tv/hls/stream.m3u8"
+ ]},
+{"id":"al-rasheed","name":"Al Rasheed TV","ar":"الرشيد","cat":"Iraq","flag":"IQ","color":"#4a3a0a","logo":"https://i.imgur.com/ltyRjPK.png","web":"https://www.alrasheedmedia.com/","src":["AlRasheedTV.iq"],
+ "streams":[
+  "https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8"
+ ]},
+{"id":"rudaw","name":"Rudaw","ar":"رووداو","cat":"Iraq","flag":"IQ","color":"#002244","logo":"https://i.imgur.com/Zo3IWOn.png","web":"https://www.rudaw.net","src":["RudawTV.iq"],
+ "streams":[
+  "https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8",
+  "https://live.rudaw.net/hls/rudaw-tv/master.m3u8",
+  "https://rudaw.mn.mncdn.com/rudawlive/smil:rudaw.smil/playlist.m3u8",
+  "https://rudaw-i.akamaihd.net/hls/live/rudaw/master.m3u8"
+ ]},
+{"id":"kurdistan24","name":"Kurdistan 24","ar":"كوردستان 24","cat":"Iraq","flag":"IQ","color":"#003366","logo":"https://i.imgur.com/9QWs2ms.png","web":"https://www.kurdistan24.net","src":["Kurdistan24.iq"],
+ "streams":[
+  "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8",
+  "https://d1x82nydcxndze.cloudfront.net/live/index.m3u8",
+  "https://k24stream.cdn.flowplayer.com/live/k24/master.m3u8",
+  "https://mn-nl.mncdn.com/k24live/smil:k24.smil/playlist.m3u8"
+ ]},
+{"id":"palestine-tv","name":"Palestine TV","ar":"تلفزيون فلسطين","cat":"Palestine","flag":"PS","color":"#006600","logo":"https://i.imgur.com/4B5FvmX.png","web":"https://www.pbc.ps","src":["PalestineSatelliteChannel.ps"],
+ "streams":[
+  "https://cdn-globecast.akamaized.net/live/eds/palestinian_satellite_channel/hls_roku/palestinian_satellite_channel.m3u8"
+ ]},
+{"id":"watan-tv","name":"Watan TV","ar":"وطن","cat":"Palestine","flag":"PS","color":"#1a3300","logo":"https://i.imgur.com/sf2A9vT.png","web":"https://www.watannetwork.org","src":["WattanTV.ps"],
+ "streams":[
+  "https://htvmada.mada.ps:4443/wattan/index.m3u8"
+ ]},
+{"id":"maan","name":"Ma'an TV","ar":"معا","cat":"Palestine","flag":"PS","color":"#1a4a1a","logo":"https://i.imgur.com/hRFa03k.png","web":"https://www.maannews.net/","src":["MaanTV.ps"],
+ "streams":[
+  "https://htvmada.mada.ps:4443/maannews/index.m3u8"
+ ]},
+{"id":"palestine-alyawm","name":"Palestine Al Yawm","ar":"فلسطين اليوم","cat":"Palestine","flag":"PS","color":"#0a4a2a","logo":"https://i.imgur.com/n8dSgx4.png","web":"https://paltodaytv.com/","src":["PalestineAlYawm.lb"],
+ "streams":[
+  "https://live.paltodaytv.com/paltv/live/playlist_sfm4s.m3u8"
+ ]},
+{"id":"palestine-today","name":"Palestine Today","cat":"Palestine","flag":"PS","color":"#2a4a0a","logo":"https://i.imgur.com/BS8XXug.png","web":"https://paltoday.tv/","src":["PalestineToday.ps"],
+ "streams":[
+  "https://live.paltodaytv.com/paltv/live/playlist.m3u8"
+ ]},
+{"id":"ajyal","name":"Ajyal TV","ar":"أجيال","cat":"Palestine","flag":"PS","color":"#5a1a1a","logo":"https://i.imgur.com/i6Y7beR.jpg","web":"https://arn.ps/arn-tv","src":["AjyalTV.ps"],
+ "streams":[
+  "http://htvajyal.mada.ps:8888/ajyal/index.m3u8",
+  "http://htvmada.mada.ps:8888/ajyal/index.m3u8"
+ ]},
+{"id":"al-najah","name":"Al Najah News","ar":"النجاح","cat":"Palestine","flag":"PS","color":"#1a3a5a","logo":"https://i.imgur.com/c2bwn4G.png","web":"https://nn.najah.edu","src":["AlNajahNews.ps"],
+ "streams":[
+  "https://streaming.najah.edu:8443/hls/AlNajah.m3u8"
+ ]},
+{"id":"syria-tv","name":"Syria TV","ar":"تلفزيون سوريا","cat":"Syria","flag":"SY","color":"#006633","logo":"https://i.imgur.com/FjuVuXF.jpeg","web":"https://www.rtv.gov.sy","src":["SyriaTV.sy"],
+ "streams":[
+  "https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8",
+  "https://stream.ads.ottera.tv/playlist.m3u8?network_id=6017",
+  "https://svs.itworkscdn.net/syriatvlive/syriatv.smil/playlist_dvr.m3u8",
+  "https://rtv.gov.sy/live/rtv.m3u8",
+  "https://syriamb.mn.mncdn.com/syriatv/smil:syriatv.smil/playlist.m3u8",
+  "https://qmcconnect.qa/api/StreamServices/arabictvsyria1/master.m3u8"
+ ]},
+{"id":"syria-al-ikhbariya","name":"Al Ikhbariya Syria","ar":"الإخبارية السورية","cat":"Syria","flag":"SY","color":"#330011","logo":"https://alikhbariah.com/wp-content/themes/alekhbariah-custom-theme/img/logo.webp","web":"https://www.ikhbariyasyr.net","src":["AlikhbariaSyria.sy"],
+ "streams":[
+  "http://185.9.2.18/chid_423/index.m3u8"
+ ]},
+{"id":"al-souriya","name":"Al Souriya","ar":"السورية","cat":"Syria","flag":"SY","color":"#0a5a3a","logo":"https://upload.wikimedia.org/wikipedia/commons/b/b6/Al-Souriya_TV_logo.svg","src":["AlSouriyaTV.sy"],
+ "streams":[
+  "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8",
+  "http://edge01.cdn.omxx.net/live/ar/sy/xx/syria/index.m3u8"
+ ]},
+{"id":"althania","name":"Althania","ar":"الثانية","cat":"Syria","flag":"SY","color":"#1a3a5a","logo":"https://www.althania.tv/themes/custom/althania/assets/images/logo-slogan-dark.svg","web":"https://www.althania.tv/","src":["Althania.sy"],
+ "streams":[
+  "https://live.kwikmotion.com/syriatv02live/syriatv02.smil/playlist.m3u8",
+  "https://qmcconnect.qa/api/StreamServices/arabictvsyria2/master.m3u8",
+  "http://edge01.cdn.omxx.net/live/ar/sy/xx/syria_2/index.m3u8"
+ ]},
+{"id":"halab-today","name":"Halab Today","ar":"حلب اليوم","cat":"Syria","flag":"SY","color":"#5a2a0a","logo":"https://pbs.twimg.com/profile_images/1779495135841075200/aPINrLwe_400x400.png","web":"https://halabtodaytv.net/","src":["HalabTodayTV.sy"],
+ "streams":[
+  "https://halabtoday-live.lg.mncdn.com/halabtoday/livestream/playlist.m3u8",
+  "https://mn-nl.mncdn.com/halabtoday/livestream/index.m3u8"
+ ]},
+{"id":"orient-news","name":"Orient News","ar":"أورينت","cat":"Syria","flag":"SY","color":"#1a0033","web":"https://www.orientnews.net","src":[],
+ "streams":[
+  "https://orient.cdn.mangomolo.com/orient/smil:orient.smil/playlist.m3u8",
+  "https://orientnews-i.akamaihd.net/hls/live/orientnews/master.m3u8"
+ ]},
+{"id":"ajd","name":"Al Jazeera Documentary","ar":"الجزيرة الوثائقية","cat":"Documentary","flag":"QA","color":"#3a3a00","logo":"https://i.imgur.com/5dNJlLo.png","web":"https://www.aljazeera.net","src":["AlJazeeraDocumentary.qa"],
+ "streams":[
+  "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8",
+  "https://live-hls-v3-aja.getaj.net/AJD/index.m3u8",
+  "https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8",
+  "https://live-hls-apps-ajd-v3-fa.getaj.net/AJD/index.m3u8",
+  "https://live-hls-web-ajd-fa.thehlive.com/AJD/index.m3u8"
+ ]},
+{"id":"asharq-doc","name":"Asharq Documentary","ar":"الشرق الوثائقية","cat":"Documentary","flag":"SA","color":"#2a1a00","logo":"https://i.imgur.com/v6VsFEt.png","web":"https://asharq.com","src":["AsharqDocumentary.sa"],
+ "streams":[
+  "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
+  "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/chunklist_b1000000.m3u8"
+ ]},
+{"id":"asharq-discovery","name":"Asharq Discovery","ar":"الشرق ديسكفري","cat":"Documentary","flag":"SA","color":"#0a4a5a","logo":"https://i.imgur.com/Czxi7yk.png","web":"https://asharqdiscovery.com","src":["AsharqDiscovery.sa"],
+ "streams":[
+  "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8"
+ ]},
+{"id":"alarabiya-programs","name":"Al Arabiya Programs","ar":"العربية برامج","cat":"Documentary","flag":"AE","color":"#1a2a5a","logo":"https://i.imgur.com/Hoc3cfO.png","web":"https://www.alarabiya.net/programs","src":["AlArabiyaPrograms.ae"],
+ "streams":[
+  "https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8"
+ ]},
+{"id":"quran-kareem","name":"Quran Kareem TV","ar":"القرآن الكريم","cat":"Religious","flag":"SA","color":"#0d4d2e","logo":"https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png","web":"https://qurankareem.tv","src":["AlQuranAlKareemTV.sa"],
+ "streams":[
+  "http://m.live.net.sa:1935/live/quran/gmswf.m3u8",
+  "http://m.live.net.sa:1935/live/quran/playlist.m3u8",
+  "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+  "https://aloula-redirect.vercel.app/7/playlist.m3u8",
+  "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/saudi_quran/hls1/saudi_quran.m3u8",
+  "https://m3u8-byte.alwaysdata.net/live/7.m3u8"
+ ]},
+{"id":"sunna-tv","name":"Sunna Nabawiya","ar":"السنة النبوية","cat":"Religious","flag":"SA","color":"#1a5c2e","logo":"https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png","web":"https://qurankareem.tv","src":["AlSunnahAlNabawiyahTV.sa"],
+ "streams":[
+  "http://m.live.net.sa:1935/live/sunnah/gmswf.m3u8",
+  "http://m.live.net.sa:1935/live/sunnah/playlist.m3u8",
+  "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
+  "https://aloula-redirect.vercel.app/6/playlist.m3u8",
+  "https://cdnamd-hls-globecast.akamaized.net/live/ramdisk/saudi_sunnah/hls1/saudi_sunnah.m3u8",
+  "https://m3u8-byte.alwaysdata.net/live/6.m3u8"
+ ]},
+{"id":"makkah","name":"Makkah TV","ar":"مكة","cat":"Religious","flag":"SA","color":"#0a4a2a","logo":"https://i.ibb.co/r2k71w5N/download.png","web":"https://makkahtv.tv/","src":["MakkahTV.sa"],
+ "streams":[
+  "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8"
+ ]},
+{"id":"iqraa","name":"Iqraa TV","ar":"اقرأ","cat":"Religious","flag":"SA","color":"#1a3300","logo":"https://i.imgur.com/HPVsIa4.png","web":"https://www.iqraa.com","src":["IqraaArabic.sa","IqraaAfricaEurope.sa"],
+ "streams":[
+  "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8",
+  "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8",
+  "https://iqraa-i.akamaihd.net/hls/live/iqraa/master.m3u8"
+ ]},
+{"id":"noursat","name":"Noursat","ar":"نورسات - تيلي لوميار","cat":"Christian","flag":"LB","color":"#1a4a8a","logo":"https://i.imgur.com/6Zs5rx4.png","web":"https://noursat.tv/","src":["Noursat.lb"],
+ "streams":[
+  "https://svs.itworkscdn.net/nour4satlive/livestream/playlist.m3u8"
+ ]},
+{"id":"nour-al-sharq","name":"Nour Al Sharq","ar":"نور الشرق","cat":"Christian","flag":"LB","color":"#1a3a7a","logo":"https://i.imgur.com/EEy2dUr.png","src":["NourAlSharq.lb"],
+ "streams":[
+  "https://svs.itworkscdn.net/nour8satlive/livestream/playlist.m3u8"
+ ]},
+{"id":"nour-al-koddass","name":"Nour Al Koddass","ar":"نور القداس","cat":"Christian","flag":"LB","color":"#2a3a7a","logo":"https://i.imgur.com/dF4Mvts.png","web":"https://noursat.tv/","src":["NourAlKoddass.lb"],
+ "streams":[
+  "https://svs.itworkscdn.net/nour1satlive/livestream/playlist.m3u8"
+ ]},
+{"id":"nour-el-shabeb","name":"Nour El Shabeb","ar":"نور الشباب","cat":"Christian","flag":"LB","color":"#1a5a7a","logo":"https://i.imgur.com/cNr0vl1.png","web":"https://noursat.tv/","src":["NourElShabeb.lb"],
+ "streams":[
+  "https://svs.itworkscdn.net/nour3satlive/livestream/playlist.m3u8"
+ ]},
+{"id":"nour-mariam","name":"Nour Mariam","ar":"نور مريم","cat":"Christian","flag":"LB","color":"#2a4a8a","logo":"https://i.imgur.com/Ow5Lqh6.jpg","src":["NourMariam.lb"],
+ "streams":[
+  "https://svs.itworkscdn.net/nour9satlive/livestream/playlist.m3u8"
+ ]},
+{"id":"noursat-en","name":"Noursat English","cat":"Christian","flag":"LB","color":"#1a4a6a","logo":"https://i.imgur.com/RC5Kw82.png","web":"https://noursat.tv/","src":["NoursatEnglish.lb"],
+ "streams":[
+  "https://svs.itworkscdn.net/noursatenglive/noursateng.smil/playlist.m3u8"
+ ]},
+{"id":"charity-tv","name":"Charity TV","ar":"تيلي شاريتي","cat":"Christian","flag":"LB","color":"#6a1a3a","logo":"https://i.imgur.com/U9z8WBY.png","src":["CharityTV.lb"],
+ "streams":[
+  "https://652930de05533.streamlock.net/live/ngrp:livestream_all/playlist.m3u8",
+  "http://185.105.4.236:1935/live/ngrp:livestream_all/live.m3u8"
+ ]},
+{"id":"ctv-coptic","name":"Coptic TV","ar":"سي تي في","cat":"Christian","flag":"EG","color":"#5a3a0a","logo":"https://www.ctvchannel.tv/images/CTV-logo-white.png","web":"https://www.ctvchannel.tv/","src":["CopticTV.eg"],
+ "streams":[
+  "https://ctv.icopts.app/CTV/index.fmp4.m3u8"
+ ]},
+{"id":"aghapy","name":"Aghapy TV","ar":"أغابي","cat":"Christian","flag":"EG","color":"#4a1a5a","logo":"https://upload.wikimedia.org/wikipedia/en/e/eb/AghapyTV.jpg","src":["AghapyTV.eg"],
+ "streams":[
+  "https://5b622f07944df.streamlock.net/aghapy.tv/aghapy.smil/playlist.m3u8"
+ ]},
+{"id":"alkarma","name":"Alkarma TV","ar":"الكرمة","cat":"Christian","flag":"US","color":"#3a1a6a","logo":"https://i.imgur.com/6OmNw5A.png","web":"https://alkarmatv.com/","src":["AlkarmaTVMiddleEast.us"],
+ "streams":[
+  "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame1.smil/playlist.m3u8"
+ ]},
+{"id":"koogi","name":"Koogi TV","ar":"كوجي","cat":"Christian","flag":"EG","color":"#7a4a0a","logo":"https://i.imgur.com/zojMTP9.png","web":"https://www.koogi.tv/","src":["KoogiTV.eg"],
+ "streams":[
+  "https://5d658d7e9f562.streamlock.net/koogi.tv/koogi.smil/playlist.m3u8"
+ ]},
+{"id":"ishtar","name":"Ishtar TV","ar":"عشتار","cat":"Christian","flag":"IQ","color":"#4a2a0a","logo":"https://i.imgur.com/qzApokm.png","web":"https://www.ishtartv.com/en/about.html","src":["IshtarTV.iq"],
+ "streams":[
+  "https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8"
+ ]}
 ];
+/* CHANNELS:END */
+</script>
+<script>
 // ═══════════════════════════════════════════════════════════
 // LIBNAN TV — APPLICATION ENGINE
-// Rebuilt to drive the existing markup: home rows, hero carousel,
-// channel grid + search/filters, and the HLS player with
-// multi-CDN automatic failover. All handlers are global so the
-// inline onclick="" attributes in the HTML resolve correctly.
+// Home rows, hero carousel, channel grid + search/filters, and
+// the HLS player with automatic source failover. Handlers are
+// global so the inline onclick="" attributes resolve.
 // ═══════════════════════════════════════════════════════════
 'use strict';
 
 var $ = function (id) { return document.getElementById(id); };
 
-var LIST        = Array.isArray(window.CH) ? CH.slice() : [];
-var curCat      = 'all';
-var curScreen   = 'home';
+var LIST         = Array.isArray(window.CH) ? CH.slice() : [];
+var curCat       = 'all';
+var curScreen    = 'home';
 var returnScreen = 'home';
-var playIdx     = -1;
-var hls         = null;
-var streamIdx   = 0;
-var loadTimer   = null;
-var ctlTimer    = null;
-var progT       = null;
-var suppressTap = false;
+var playIdx      = -1;
+var hls          = null;
+var loadTimer    = null;
+var ctlTimer     = null;
+var progT        = null;
+var watchT       = null;
+var suppressTap  = false;
+var skipPop      = 0;
 
-var HERO_IDS = ['aljadeed', 'aljazeera', 'mbc1', 'alarabiya', 'lbc', 'mayadeen'];
+// One playback attempt on one channel: the ordered sources and where we are in them.
+var session = null;   // {id, order:[url], pos, played, cycles, gen, started}
+var gen = 0;          // bumps on every (re)start so stale callbacks can be ignored
+var surfIds = [];     // the list ⏮ / ⏭ and the remote's up/down move through
+var gridIds = [];     // what the channel grid currently shows
+
+var LOAD_TIMEOUT = 10000;   // a source gets this long to answer with a playlist ...
+var START_TIMEOUT = 16000;  // ... and this long again to show its first picture
+var STALL_SECS   = 12;      // a frozen picture for this long switches source
+
+var HERO_IDS = ['aljadeed', 'lbc', 'mtv-lb', 'aljazeera', 'mbc1', 'fairuz'];
 var heroIdx = 0, heroCount = 0, heroTimer = null;
+
+// Filter pills: [category id, label]. Pills with no channels are skipped.
+var CATS = [
+  ['Lebanon', 'Lebanon'], ['News', 'News'], ['Drama', 'Drama'], ['Music', 'Music'],
+  ['Kids', 'Kids'], ['Sports', 'Sports'], ['Egypt', 'Egypt'], ['Gulf', 'Gulf'],
+  ['Saudi', 'Saudi'], ['Jordan', 'Jordan'], ['Iraq', 'Iraq'], ['Palestine', 'Palestine'],
+  ['Syria', 'Syria'], ['Documentary', 'Docs'], ['Religious', 'Islamic'], ['Christian', 'Christian']
+];
+// Home rows: [title, bar colour class, categories shown, "view all" category]
+var HOME_ROWS = [
+  ['Lebanese TV', '', ['Lebanon'], 'Lebanon'],
+  ['News', 'red', ['News'], 'News'],
+  ['Drama &amp; Entertainment', '', ['Drama'], 'Drama'],
+  ['Music', 'gold', ['Music'], 'Music'],
+  ['Kids', '', ['Kids'], 'Kids'],
+  ['Sports', 'gold', ['Sports'], 'Sports'],
+  ['Iraq', '', ['Iraq'], 'Iraq'],
+  ['Palestine &amp; Syria', 'gold', ['Palestine', 'Syria'], 'Palestine']
+];
 
 // ─── helpers ───────────────────────────────────────────────
 function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) {
-    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m];
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
   });
 }
 function byId(id) { for (var i = 0; i < LIST.length; i++) { if (LIST[i].id === id) return LIST[i]; } return null; }
-function byCat(cat) { return LIST.filter(function (c) { return c.cat === cat; }); }
+function idxOf(id) { for (var i = 0; i < LIST.length; i++) { if (LIST[i].id === id) return i; } return -1; }
+function catLabel(cat) { for (var i = 0; i < CATS.length; i++) { if (CATS[i][0] === cat) return CATS[i][1]; } return cat; }
+function inCat(c, cat) {
+  if (cat === 'all') return true;
+  if (cat === 'fav') return isFav(c.id);
+  if (cat === 'Lebanon') return c.cat === 'Lebanon' || c.flag === 'LB';   // every Lebanese channel, whatever its genre
+  return c.cat === cat;
+}
+// "ok" is written by the nightly check. Missing = not checked yet, so assume fine.
+function isLive(c) { return typeof c.ok !== 'number' || c.ok > 0; }
+function dotCls(c) { return typeof c.ok !== 'number' ? ' ok' : (c.ok > 0 ? ' ok' : ' warn'); }
+// Verified channels first, otherwise keep the curated order.
+function liveFirst(arr) {
+  return arr.map(function (c, i) { return [c, i]; }).sort(function (a, b) {
+    return (isLive(b[0]) - isLive(a[0])) || (a[1] - b[1]);
+  }).map(function (x) { return x[0]; });
+}
+function catList(cat) {
+  var arr = LIST.filter(function (c) { return inCat(c, cat); });
+  if (cat === 'Lebanon') {      // the main Lebanese channels lead, then Lebanese music, kids, faith
+    arr = arr.filter(function (c) { return c.cat === 'Lebanon'; })
+      .concat(arr.filter(function (c) { return c.cat !== 'Lebanon'; }));
+  }
+  return arr;
+}
 function flagEmoji(cc) {
   if (!cc || cc.length !== 2) return '';
   return cc.toUpperCase().replace(/./g, function (ch) { return String.fromCodePoint(127397 + ch.charCodeAt(0)); });
@@ -1557,111 +1925,153 @@ function timeAgo(ts) {
   var h = Math.floor(m / 60); if (h < 24) return h + 'h ago';
   return Math.floor(h / 24) + 'd ago';
 }
+// Search text: lower-case, and forgiving about Arabic spelling variants.
+function norm(s) {
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0640\u200e\u200f]/g, '')
+    .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\s+/g, ' ').trim();
+}
+function logoImg(c, cls) {
+  if (!c.logo) return '';
+  return '<img class="' + cls + '" src="' + esc(c.logo) + '" alt="" loading="lazy" decoding="async" ' +
+    'referrerpolicy="no-referrer" onerror="logoFail(this)">';
+}
+// A logo that will not load falls back to the channel's name.
+function logoFail(img) {
+  var p = img.parentNode;
+  if (p && p.classList) p.classList.remove('has-logo');
+  if (p) p.removeChild(img);
+}
+function subLine(c) {
+  return flagEmoji(c.flag) + ' ' + (c.ar ? '<span class="ar">' + esc(c.ar) + '</span>' : esc(catLabel(c.cat)));
+}
 
-// ─── local storage: favourites + history ───────────────────
-function favs() { try { return JSON.parse(localStorage.getItem('lt_favs') || '[]'); } catch (e) { return []; } }
-function setFavs(a) { try { localStorage.setItem('lt_favs', JSON.stringify(a)); } catch (e) {} }
+// ─── local storage: favourites, history, last working source ───
+function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function favs() { var a = lsGet('lt_favs', []); return Array.isArray(a) ? a : []; }
 function isFav(id) { return favs().indexOf(id) >= 0; }
 function favToggle(ev, id) {
   if (ev) { ev.preventDefault(); ev.stopPropagation(); }
   var a = favs(), i = a.indexOf(id);
   if (i >= 0) { a.splice(i, 1); toast('Removed from favourites'); }
-  else { a.push(id); toast('Added to favourites'); }
-  setFavs(a); renderFavs(); renderGrid();
+  else { a.push(id); toast('★ Added to favourites'); }
+  lsSet('lt_favs', a);
+  renderFavs(); renderPills(); renderGrid(); syncFavBtn();
   return false;
 }
-function hist() { try { return JSON.parse(localStorage.getItem('lt_hist') || '[]'); } catch (e) { return []; } }
+function favCurrent() { var c = LIST[playIdx]; if (c) favToggle(null, c.id); }
+function syncFavBtn() {
+  var b = $('pbtn-fav'), c = LIST[playIdx]; if (!b || !c) return;
+  var on = isFav(c.id);
+  b.textContent = on ? '★' : '☆';
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-label', on ? 'Remove from favourites' : 'Add to favourites');
+}
+function hist() { var h = lsGet('lt_hist', []); return Array.isArray(h) ? h : []; }
 function recordHist(id) {
-  var h = hist().filter(function (x) { return x.id !== id; });
+  var h = hist().filter(function (x) { return x && x.id !== id; });
   h.unshift({ id: id, ts: Date.now() });
-  h = h.slice(0, 12);
-  try { localStorage.setItem('lt_hist', JSON.stringify(h)); } catch (e) {}
+  lsSet('lt_hist', h.slice(0, 12));
   renderRecent();
 }
 function clearHist() { try { localStorage.removeItem('lt_hist'); } catch (e) {} renderRecent(); toast('Continue Watching cleared'); }
+// Which source last played on this device, per channel — the next tune-in starts there.
+function lastGood(id) { var m = lsGet('lt_src', {}); return (m && typeof m === 'object') ? m[id] : null; }
+function setLastGood(id, url) {
+  var m = lsGet('lt_src', {}); if (!m || typeof m !== 'object') m = {};
+  if (m[id] === url) return;
+  m[id] = url; lsSet('lt_src', m);
+}
 
 // ─── card templates ────────────────────────────────────────
-function rowCard(c) {
-  return '<div class="row-card" tabindex="0" onclick="play(\'' + c.id + '\')">' +
-    '<div class="rc-art"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
-    '<div class="rc-live-dot ok"></div>' +
+function rowCard(c, listKey) {
+  return '<div class="row-card' + (isLive(c) ? '' : ' dim') + '" tabindex="0" data-id="' + c.id + '" onclick="play(\'' + c.id + '\',\'' + listKey + '\')">' +
+    '<div class="rc-art' + (c.logo ? ' has-logo' : '') + '"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
+    '<div class="rc-live-dot' + dotCls(c) + '"></div>' + logoImg(c, 'rc-logo') +
     '<div class="rc-logo-ph">' + esc(c.name) + '</div></div>' +
     '<div class="rc-info"><div class="rc-name">' + esc(c.name) + '</div>' +
-    '<div class="rc-cat">' + flagEmoji(c.flag) + ' ' + esc(c.cat) + '</div></div></div>';
+    '<div class="rc-cat">' + subLine(c) + '</div></div></div>';
 }
 function rwCard(c, ts) {
-  return '<div class="rw-card" tabindex="0" onclick="play(\'' + c.id + '\')">' +
-    '<div class="rw-art"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
-    '<div class="rw-logo-ph">' + esc(c.name) + '</div>' +
+  return '<div class="rw-card" tabindex="0" data-id="' + c.id + '" onclick="play(\'' + c.id + '\',\'recent\')">' +
+    '<div class="rw-art' + (c.logo ? ' has-logo' : '') + '"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
+    logoImg(c, 'rw-logo') + '<div class="rw-logo-ph">' + esc(c.name) + '</div>' +
     '<div class="rw-resume"><div class="rw-resume-fill" style="width:100%"></div></div></div>' +
     '<div class="rw-info"><div class="rw-name">' + esc(c.name) + '</div>' +
     '<div class="rw-time">' + timeAgo(ts) + '</div></div></div>';
 }
 function gridCard(c) {
-  return '<div class="ch-card" tabindex="0" data-id="' + c.id + '" onclick="cardTap(\'' + c.id + '\')" oncontextmenu="return favToggle(event,\'' + c.id + '\')">' +
-    '<div class="card-art"><div class="card-art-bg" style="' + artBg(c) + '"></div>' +
-    '<div class="card-hdot' + (isFav(c.id) ? ' ok' : '') + '"></div>' +
+  return '<div class="ch-card' + (isLive(c) ? '' : ' dim') + '" tabindex="0" data-id="' + c.id + '" onclick="cardTap(\'' + c.id + '\')" oncontextmenu="return favToggle(event,\'' + c.id + '\')">' +
+    '<div class="card-art' + (c.logo ? ' has-logo' : '') + '"><div class="card-art-bg" style="' + artBg(c) + '"></div>' +
+    '<div class="card-hdot' + dotCls(c) + '"></div>' +
+    (isFav(c.id) ? '<div class="card-fav">★</div>' : '') + logoImg(c, 'card-logo') +
     '<div class="card-label">' + flagEmoji(c.flag) + '<br>' + esc(c.name) + '</div></div>' +
     '<div class="card-body"><div class="card-name">' + esc(c.name) + '</div>' +
-    '<div class="card-cat">' + esc(c.cat) + '</div></div></div>';
+    '<div class="card-cat">' + subLine(c) + '</div></div></div>';
 }
 function sideItem(c) {
   return '<div class="side-ch-item" tabindex="0" onclick="play(\'' + c.id + '\')">' +
-    '<div class="side-ch-logo"><span>' + esc(abbr(c.name)) + '</span></div>' +
+    '<div class="side-ch-logo' + (c.logo ? ' has-logo' : '') + '">' + logoImg(c, '') + '<span>' + esc(abbr(c.name)) + '</span></div>' +
     '<div class="side-ch-name">' + esc(c.name) + '</div>' +
-    '<div class="side-ch-dot ok"></div></div>';
+    '<div class="side-ch-dot' + dotCls(c) + '"></div></div>';
 }
 
 // ─── home ──────────────────────────────────────────────────
-function fill(id, arr) {
-  var el = $(id); if (!el) return;
-  el.innerHTML = arr.length ? arr.map(rowCard).join('') : '<div class="empty-msg">No channels available</div>';
-}
 function renderHome() {
   renderHero();
-  fill('lb-row', byCat('Lebanon'));
-  fill('news-row', byCat('News'));
-  fill('sports-row', byCat('Sports'));
-  fill('iraq-row', byCat('Iraq'));
-  fill('ps-row', LIST.filter(function (c) { return c.cat === 'Palestine' || c.cat === 'Syria'; }));
-  fill('drama-row', byCat('Drama'));
+  var html = '';
+  HOME_ROWS.forEach(function (r, i) {
+    // the Lebanese row shows the main Lebanese channels; "View all" opens every Lebanese channel
+    var arr = liveFirst(LIST.filter(function (c) { return r[2].indexOf(c.cat) >= 0; }));
+    if (!arr.length) return;
+    html += '<div class="home-section"><div class="sec-head">' +
+      '<div class="sec-title"><div class="sec-bar' + (r[1] ? ' ' + r[1] : '') + '"></div>' + r[0] + '</div>' +
+      '<button class="sec-more" onclick="filterAndGo(\'' + r[3] + '\')">View all</button></div>' +
+      '<div class="ch-row">' + arr.map(function (c) { return rowCard(c, 'row:' + i); }).join('') + '</div></div>';
+  });
+  $('home-rows').innerHTML = html;
   renderRecent();
   renderFavs();
 }
 function renderRecent() {
-  var h = hist(), sec = $('sec-recent');
+  var h = hist().filter(function (x) { return x && byId(x.id); }), sec = $('sec-recent');
   if (!sec) return;
   if (!h.length) { sec.style.display = 'none'; return; }
   sec.style.display = '';
-  $('rw-row').innerHTML = h.map(function (x) { var c = byId(x.id); return c ? rwCard(c, x.ts) : ''; }).join('');
+  $('rw-row').innerHTML = h.map(function (x) { return rwCard(byId(x.id), x.ts); }).join('');
 }
 function renderFavs() {
   var arr = favs().map(byId).filter(Boolean), sec = $('sec-favs');
   if (!sec) return;
   if (!arr.length) { sec.style.display = 'none'; return; }
   sec.style.display = '';
-  $('fav-row').innerHTML = arr.map(rowCard).join('');
+  $('fav-row').innerHTML = arr.map(function (c) { return rowCard(c, 'fav'); }).join('');
 }
 
 // ─── hero carousel ─────────────────────────────────────────
 function renderHero() {
   var hero = $('hero'); if (!hero) return;
-  var slides = HERO_IDS.map(byId).filter(Boolean);
-  if (!slides.length) slides = LIST.slice(0, 5);
+  var slides = HERO_IDS.map(byId).filter(Boolean).filter(isLive);
+  if (slides.length < 3) slides = liveFirst(LIST).slice(0, 5);
   heroCount = slides.length;
   var s = '', dots = '';
   slides.forEach(function (c, i) {
     s += '<div class="hero-slide' + (i === 0 ? ' active' : '') + '" data-i="' + i + '">' +
       '<div class="hero-bg" style="background:radial-gradient(circle at 28% 30%,' + (c.color || '#00d97e') + '99,#080a0d 68%)"></div>' +
       '<div class="hero-grad"></div>' +
-      '<div class="hero-logo-badge"><div class="hero-logo-text">' + esc(shortName(c.name)) + '</div></div>' +
+      '<div class="hero-logo-badge' + (c.logo ? ' has-logo' : '') + '">' + logoImg(c, '') +
+      '<div class="hero-logo-text">' + esc(shortName(c.name)) + '</div></div>' +
       '<div class="hero-content">' +
-      '<div class="hero-cat">' + flagEmoji(c.flag) + ' ' + esc(c.cat) + ' &middot; Live</div>' +
-      '<div class="hero-title">' + esc(c.name) + '</div>' +
+      '<div class="hero-cat">' + flagEmoji(c.flag) + ' ' + esc(catLabel(c.cat)) + ' &middot; Live</div>' +
+      '<div class="hero-title">' + esc(c.name) + (c.ar ? ' <span class="ar" style="font-size:0.7em;opacity:0.8">' + esc(c.ar) + '</span>' : '') + '</div>' +
       '<div class="hero-sub">Streaming live now &mdash; tap watch to tune in, with automatic backup sources if a stream drops.</div>' +
       '<div class="hero-btns">' +
       '<button class="btn-watch" onclick="play(\'' + c.id + '\')"><span class="play-icon"></span> Watch Live</button>' +
-      '<button class="btn-info" onclick="filterAndGo(\'' + c.cat + '\')">More ' + esc(c.cat) + '</button>' +
+      '<button class="btn-info" onclick="filterAndGo(\'' + c.cat + '\')">More ' + esc(catLabel(c.cat)) + '</button>' +
       '</div></div></div>';
     dots += '<div class="hdot' + (i === 0 ? ' on' : '') + '" onclick="heroGo(' + i + ')"></div>';
   });
@@ -1678,54 +2088,63 @@ function heroGo(i) {
   dt.forEach(function (e, j) { e.classList.toggle('on', j === heroIdx); });
   startHeroRotate();
 }
-function startHeroRotate() { stopHeroRotate(); if (heroCount > 1) heroTimer = setInterval(function () { heroGo(heroIdx + 1); }, 6000); }
+function startHeroRotate() {
+  stopHeroRotate();
+  if (heroCount > 1) heroTimer = setInterval(function () {
+    // don't pull the slide out from under someone using a remote on it
+    var a = document.activeElement;
+    if (curScreen !== 'home' || (a && a.closest && a.closest('#hero'))) return;
+    heroGo(heroIdx + 1);
+  }, 6000);
+}
 function stopHeroRotate() { if (heroTimer) clearInterval(heroTimer); heroTimer = null; }
 
 // ─── channels screen ───────────────────────────────────────
+function renderPills() {
+  var box = $('cat-pills'); if (!box) return;
+  var h = '<button class="pill' + (curCat === 'all' ? ' on' : '') + '" data-cat="all" onclick="setCat(\'all\')">All</button>';
+  if (favs().some(byId)) {
+    h += '<button class="pill fav' + (curCat === 'fav' ? ' on' : '') + '" data-cat="fav" onclick="setCat(\'fav\')">★ Favourites</button>';
+  } else if (curCat === 'fav') { curCat = 'all'; h = h.replace('class="pill"', 'class="pill on"'); }
+  CATS.forEach(function (ct) {
+    if (!LIST.some(function (c) { return inCat(c, ct[0]); })) return;
+    h += '<button class="pill' + (curCat === ct[0] ? ' on' : '') + '" data-cat="' + ct[0] + '" onclick="setCat(\'' + ct[0] + '\')">' + ct[1] + '</button>';
+  });
+  // keep keyboard/remote focus on the same pill across a re-render
+  var a = document.activeElement, keep = a && a.classList && a.classList.contains('pill') ? a.getAttribute('data-cat') : null;
+  box.innerHTML = h;
+  if (keep) { var el = box.querySelector('.pill[data-cat="' + keep + '"]'); if (el) el.focus(); }
+}
 function renderGrid() {
   var g = $('ch-grid'); if (!g) return;
-  var q = (($('sq') && $('sq').value) || '').trim().toLowerCase();
-  var arr = LIST.filter(function (c) {
-    var okCat = curCat === 'all' || c.cat === curCat;
-    var okQ = !q || c.name.toLowerCase().indexOf(q) >= 0 || c.cat.toLowerCase().indexOf(q) >= 0;
-    return okCat && okQ;
+  var q = norm($('sq') && $('sq').value);
+  var arr = catList(curCat).filter(function (c) {
+    return !q || norm(c.name + ' ' + (c.ar || '') + ' ' + c.cat + ' ' + catLabel(c.cat)).indexOf(q) >= 0;
   });
+  if (curCat === 'fav') arr = favs().map(byId).filter(Boolean).filter(function (c) { return arr.indexOf(c) >= 0; });
+  gridIds = arr.map(function (c) { return c.id; });
   g.innerHTML = arr.length ? arr.map(gridCard).join('') : '<div class="empty-msg">No channels match your search.</div>';
   attachLongPress(g);
 }
 function filterCh() { renderGrid(); }
-function setCat(cat, el) {
+function setCat(cat) {
   curCat = cat;
-  document.querySelectorAll('#cat-pills .pill').forEach(function (p) { p.classList.remove('on'); });
-  if (el) el.classList.add('on');
+  renderPills();
   renderGrid();
-}
-function setCatByName(cat) {
-  curCat = cat;
-  document.querySelectorAll('#cat-pills .pill').forEach(function (p) {
-    var m = /setCat\('([^']+)'/.exec(p.getAttribute('onclick') || '');
-    p.classList.toggle('on', !!m && m[1] === cat);
-  });
-  renderGrid();
+  var gw = document.querySelector('.grid-wrap'); if (gw) gw.scrollTop = 0;
 }
 function filterAndGo(cat) {
-  go('ch');
   if ($('sq')) $('sq').value = '';
-  setCatByName(cat);
-}
-function prunePills() {
-  document.querySelectorAll('#cat-pills .pill').forEach(function (p) {
-    var m = /setCat\('([^']+)'/.exec(p.getAttribute('onclick') || '');
-    if (!m) return;
-    var cat = m[1];
-    if (cat === 'all') return;
-    if (!LIST.some(function (c) { return c.cat === cat; })) p.style.display = 'none';
-  });
+  curCat = cat;
+  renderPills();
+  renderGrid();
+  go('ch');
+  var on = document.querySelector('#cat-pills .pill.on');
+  if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 
-// ─── navigation ────────────────────────────────────────────
-function go(screen, el) {
-  if (curScreen !== 'player') returnScreen = curScreen;
+// ─── navigation + browser/remote Back ──────────────────────
+function show(screen) {
   curScreen = screen;
   var map = { home: 'sc-home', ch: 'sc-ch', player: 'sc-player' };
   ['sc-home', 'sc-ch', 'sc-player'].forEach(function (s) { var n = $(s); if (n) n.classList.remove('on'); });
@@ -1736,9 +2155,32 @@ function go(screen, el) {
   else if (screen === 'ch' && nts[1]) nts[1].classList.add('on');
   else if (screen === 'player') { var np = $('nav-play'); if (np) { np.style.display = ''; np.classList.add('on'); } }
 }
+function hstate() { try { return (history.state && history.state.s) || null; } catch (e) { return null; } }
+function pushS(s) { try { history.pushState({ s: s }, ''); } catch (e) {} }
+// We already painted the screen; quietly drop the matching history entry.
+function popQuietly() {
+  skipPop++;
+  try { history.back(); } catch (e) { skipPop = 0; }
+  setTimeout(function () { skipPop = 0; }, 600);
+}
+function go(screen) {
+  if (screen === 'player' || screen === curScreen) return;
+  if (curScreen === 'player') { closePlayer(); if (curScreen === screen) return; }
+  if (screen === 'ch') { show('ch'); if (hstate() !== 'ch') pushS('ch'); }
+  else { show('home'); if (hstate() === 'ch') popQuietly(); }
+}
+// Back button (browser, Android, Fire TV remote): player → list → home → leave.
+function onPop(e) {
+  if (skipPop > 0) { skipPop--; return; }
+  var target = (e.state && e.state.s) || 'home';
+  if (curScreen === 'player') stopPlayback();
+  if (target === 'player') target = returnScreen || 'home';
+  show(target);
+  restoreFocus();
+}
 
 // ─── cards → play ──────────────────────────────────────────
-function cardTap(id) { if (suppressTap) { suppressTap = false; return; } play(id); }
+function cardTap(id) { if (suppressTap) { suppressTap = false; return; } play(id, 'grid'); }
 function attachLongPress(container) {
   container.querySelectorAll('.ch-card').forEach(function (card) {
     var tm;
@@ -1750,35 +2192,69 @@ function attachLongPress(container) {
     });
   });
 }
+// The list ⏮ ⏭ step through: wherever the channel was picked from.
+function resolveSurf(id, key) {
+  var ids = null, c = byId(id);
+  if (key === 'grid') ids = gridIds.slice();
+  else if (key === 'fav') ids = favs().filter(byId);
+  else if (key === 'recent') ids = hist().map(function (x) { return x && x.id; }).filter(byId);
+  else if (key && key.indexOf('row:') === 0) {
+    var r = HOME_ROWS[+key.slice(4)];
+    if (r) ids = liveFirst(LIST.filter(function (x) { return r[2].indexOf(x.cat) >= 0; })).map(function (x) { return x.id; });
+  }
+  if (!ids && surfIds.indexOf(id) >= 0) return surfIds;            // channel change inside the player
+  if (!ids || ids.indexOf(id) < 0) ids = liveFirst(catList(c.cat)).map(function (x) { return x.id; });
+  if (ids.indexOf(id) < 0) ids.unshift(id);
+  // a one-channel list would leave ⏮ ⏭ with nowhere to go: widen to everything
+  if (ids.length < 2) ids = [id].concat(liveFirst(LIST).map(function (x) { return x.id; }).filter(function (x) { return x !== id; }));
+  return ids;
+}
 
 // ─── player ────────────────────────────────────────────────
-function play(id) {
-  var idx = -1;
-  for (var i = 0; i < LIST.length; i++) { if (LIST[i].id === id) { idx = i; break; } }
+function play(id, listKey) {
+  var idx = idxOf(id);
   if (idx < 0) return;
+  surfIds = resolveSurf(id, listKey);
   playIdx = idx;
   var c = LIST[idx];
-  go('player');
-  if ($('p-ch-name')) $('p-ch-name').textContent = c.name;
-  if ($('p-ch-prog')) $('p-ch-prog').textContent = 'Live broadcast';
+  if (curScreen !== 'player') { returnScreen = curScreen; show('player'); pushS('player'); }
+  if ($('p-ch-en')) $('p-ch-en').textContent = c.name;
+  if ($('p-ch-ar')) $('p-ch-ar').textContent = c.ar || '';
   if ($('pside-ch')) $('pside-ch').textContent = c.name;
-  if ($('pside-cat')) $('pside-cat').textContent = c.cat;
-  if ($('pside-now-t')) $('pside-now-t').textContent = 'Live Stream';
-  if ($('pside-now-s')) $('pside-now-s').textContent = c.name + ' · ' + c.cat;
+  if ($('pside-cat')) $('pside-cat').textContent = catLabel(c.cat);
+  if ($('pside-now-t')) $('pside-now-t').textContent = c.ar || 'Live Stream';
+  if ($('pside-now-s')) $('pside-now-s').textContent = c.name + ' · ' + catLabel(c.cat);
   renderSidebar(c);
   buildErrLinks(c);
+  syncFavBtn();
   recordHist(id);
-  streamIdx = 0;
+  togQualityMenu(true);
+  session = { id: id, order: sourcesFor(c), pos: 0, played: false, cycles: 0 };
   startStream();
   showControls();
   startProg();
+  startWatchdog();
+}
+// Order the sources for this device: https before http when the page itself is
+// https (browsers block the http ones there), and the source that last worked first.
+function sourcesFor(c) {
+  var urls = (c.streams || []).filter(function (u) { return typeof u === 'string' && /^https?:\/\//i.test(u); });
+  if (location.protocol === 'https:') {
+    urls = urls.filter(function (u) { return /^https:/i.test(u); })
+      .concat(urls.filter(function (u) { return !/^https:/i.test(u); }));
+  }
+  var last = lastGood(c.id), i = last ? urls.indexOf(last) : -1;
+  if (i > 0) { urls.splice(i, 1); urls.unshift(last); }
+  return urls;
 }
 function renderSidebar(c) {
-  var others = LIST.filter(function (x) { return x.cat === c.cat && x.id !== c.id; });
+  var at = surfIds.indexOf(c.id);
+  var ring = at < 0 ? surfIds : surfIds.slice(at + 1).concat(surfIds.slice(0, at));
+  var others = ring.map(byId).filter(function (x) { return x && x.id !== c.id; });
   if (others.length < 4) {
-    others = others.concat(LIST.filter(function (x) { return x.cat !== c.cat && x.id !== c.id; }));
+    others = others.concat(liveFirst(LIST.filter(function (x) { return x.id !== c.id && others.indexOf(x) < 0; })));
   }
-  $('pup-slots').innerHTML = others.slice(0, 12).map(sideItem).join('');
+  $('pup-slots').innerHTML = others.slice(0, 14).map(sideItem).join('');
 }
 function buildErrLinks(c) {
   var box = $('err-links'); if (!box) return;
@@ -1786,74 +2262,117 @@ function buildErrLinks(c) {
     ? '<a class="erl" href="' + esc(c.web) + '" target="_blank" rel="noopener">Open ' + esc(c.name) + ' official site <span>&#8599;</span></a>'
     : '';
 }
+function sourceLabel() {
+  if (!session || session.order.length < 2) return 'Live broadcast';
+  return 'Live broadcast · Source ' + (session.pos + 1) + ' of ' + session.order.length;
+}
 function startStream() {
-  var c = LIST[playIdx]; if (!c) return;
+  var c = LIST[playIdx]; if (!c || !session) return;
   clearTimeout(loadTimer);
+  var my = ++gen;
   if ($('perr')) $('perr').classList.remove('on');
-  setLoading(true, streamIdx > 0 ? 'Trying backup source ' + (streamIdx + 1) + '…' : 'Connecting…');
-  var url = c.streams && c.streams[streamIdx];
+  var url = session.order[session.pos];
   if (!url) { showError(); return; }
+  setLoading(true, session.pos > 0 || session.cycles > 0 ? 'Trying source ' + (session.pos + 1) + ' of ' + session.order.length + '…' : 'Connecting…');
+  if ($('p-ch-prog')) $('p-ch-prog').textContent = sourceLabel();
+  session.started = false;
+  session.recovered = false;
+  session.stall = 0;
   var vid = $('vid');
   destroyHls();
-  loadTimer = setTimeout(function () { nextSource(); }, 13000);
+  vid.onloadedmetadata = null; vid.onerror = null;
+  loadTimer = setTimeout(function () { if (my === gen) nextSource(); }, LOAD_TIMEOUT);
 
   if (window.Hls && Hls.isSupported()) {
-    hls = new Hls({ maxBufferLength: 24, manifestLoadingMaxRetry: 1, levelLoadingMaxRetry: 2, fragLoadingMaxRetry: 3, lowLatencyMode: false });
+    hls = new Hls({
+      maxBufferLength: 24, lowLatencyMode: false,
+      manifestLoadingTimeOut: 8000, manifestLoadingMaxRetry: 1,
+      levelLoadingTimeOut: 8000, levelLoadingMaxRetry: 2,
+      fragLoadingTimeOut: 15000, fragLoadingMaxRetry: 3
+    });
     hls.loadSource(url);
     hls.attachMedia(vid);
-    hls.on(Hls.Events.MANIFEST_PARSED, function () { buildQuality(); tryPlay(); });
+    hls.on(Hls.Events.MANIFEST_PARSED, function () {
+      if (my !== gen) return;
+      // the source answered: allow extra time for the first picture (slow Wi-Fi, TV sticks)
+      clearTimeout(loadTimer);
+      loadTimer = setTimeout(function () { if (my === gen) nextSource(); }, START_TIMEOUT);
+      buildQuality(); tryPlay(my);
+    });
     hls.on(Hls.Events.ERROR, function (evt, data) {
-      if (!data || !data.fatal) return;
-      if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-        try { hls.recoverMediaError(); } catch (e) { nextSource(); }
-      } else {
-        nextSource();
+      if (my !== gen || !data || !data.fatal) return;
+      // one in-place recovery for decoder hiccups, then move to the next source
+      if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !session.recovered) {
+        session.recovered = true;
+        try { hls.recoverMediaError(); return; } catch (e) {}
       }
+      nextSource();
     });
   } else if (vid.canPlayType('application/vnd.apple.mpegurl')) {
+    // iPhone / iPad: the system player handles HLS itself
     if ($('pbtn-quality')) $('pbtn-quality').style.display = 'none';
+    clearTimeout(loadTimer);
+    loadTimer = setTimeout(function () { if (my === gen) nextSource(); }, LOAD_TIMEOUT + START_TIMEOUT);
+    vid.onloadedmetadata = function () { if (my === gen) tryPlay(my); };
+    vid.onerror = function () { if (my === gen) nextSource(); };
     vid.src = url;
-    vid.addEventListener('loadedmetadata', tryPlay, { once: true });
-    vid.addEventListener('error', function () { nextSource(); }, { once: true });
   } else {
     showError();
   }
 }
-function tryPlay() {
+function tryPlay(my) {
   var vid = $('vid');
-  var p = vid.play();
+  var p;
+  try { p = vid.play(); } catch (e) { p = null; }
   if (p && p.catch) {
-    p.then(onPlaying).catch(function () {
+    p.catch(function (err) {
+      if (my !== gen || vid.muted || !err || err.name !== 'NotAllowedError') return;
+      // browsers refuse sound without a tap: start muted rather than not at all
       vid.muted = true; syncMute();
-      var p2 = vid.play();
-      if (p2 && p2.catch) { p2.then(onPlaying).catch(function () { onPlaying(); }); } else { onPlaying(); }
+      var p2; try { p2 = vid.play(); } catch (e) { p2 = null; }
+      if (p2 && p2.catch) p2.catch(function () {});
       toast('Muted — tap 🔊 to enable sound');
     });
-  } else { onPlaying(); }
+  }
 }
+// Called from the video's own "playing" event: this source really works.
 function onPlaying() {
   clearTimeout(loadTimer);
   setLoading(false);
   if ($('pbtn-play')) $('pbtn-play').textContent = '⏸';
+  if (!session) return;
+  session.stall = 0;
+  if (!session.started) {
+    session.started = true;
+    session.played = true;
+    var url = session.order[session.pos];
+    if (url) setLastGood(session.id, url);
+  }
 }
 function nextSource() {
   clearTimeout(loadTimer);
-  streamIdx++;
-  var c = LIST[playIdx];
-  if (c && c.streams && streamIdx < c.streams.length) startStream();
-  else showError();
+  if (!session) return;
+  session.pos++;
+  if (session.pos < session.order.length) { startStream(); return; }
+  // Every source has had a turn. If one of them did play earlier in this
+  // sitting, the drop is probably temporary: go round once more.
+  if (session.played && session.cycles < 1) { session.cycles++; session.pos = 0; startStream(); return; }
+  showError();
 }
 function showError() {
   clearTimeout(loadTimer);
+  gen++;
   setLoading(false);
   destroyHls();
-  var c = LIST[playIdx];
+  var c = LIST[playIdx], n = session ? session.order.length : 0;
   if ($('err-body')) {
-    $('err-body').textContent = 'All ' + (c && c.streams ? c.streams.length : 0) +
-      ' sources were tried for ' + (c ? c.name : 'this channel') +
-      '. It may be geo-blocked or temporarily offline.';
+    $('err-body').textContent = (n > 1 ? 'None of the ' + n + ' sources' : 'The source') +
+      ' for ' + (c ? c.name : 'this channel') + ' answered. It may be off air right now or blocked in your region.';
   }
+  if ($('p-ch-prog')) $('p-ch-prog').textContent = 'Unavailable';
   if ($('perr')) $('perr').classList.add('on');
+  // a remote needs somewhere to land
+  if (lastInputKey && $('err-next')) { try { $('err-next').focus(); } catch (e) {} }
 }
 function setLoading(on, txt) {
   var l = $('pld'); if (!l) return;
@@ -1862,14 +2381,34 @@ function setLoading(on, txt) {
 }
 function destroyHls() { if (hls) { try { hls.destroy(); } catch (e) {} hls = null; } }
 
+// A picture that freezes without any error is the most common way a live
+// stream dies. If playback has not advanced for STALL_SECS, switch source.
+function startWatchdog() {
+  stopWatchdog();
+  var lastT = -1;
+  watchT = setInterval(function () {
+    var v = $('vid');
+    if (!session || !session.started || curScreen !== 'player' || !v || v.paused || document.hidden) { lastT = v ? v.currentTime : -1; return; }
+    if ($('perr') && $('perr').classList.contains('on')) return;
+    if (v.currentTime !== lastT) { lastT = v.currentTime; session.stall = 0; return; }
+    session.stall += 2;
+    if (session.stall >= STALL_SECS) {
+      session.stall = 0;
+      if (session.order.length > 1) toast('Stream stalled — switching source');
+      nextSource();
+    }
+  }, 2000);
+}
+function stopWatchdog() { if (watchT) clearInterval(watchT); watchT = null; }
+
 // ─── quality menu ──────────────────────────────────────────
 function buildQuality() {
   var box = $('quality-items'); if (!box) return;
-  if (!hls || !hls.levels || !hls.levels.length) { box.innerHTML = '<div class="qm-item active" onclick="togQualityMenu(true)">Auto</div>'; if ($('pbtn-quality')) $('pbtn-quality').textContent = 'HD'; return; }
-  var html = '<div class="qm-item active" onclick="setQuality(-1)">Auto</div>';
+  if (!hls || !hls.levels || !hls.levels.length) { box.innerHTML = '<div class="qm-item active" tabindex="0" onclick="togQualityMenu(true)">Auto</div>'; if ($('pbtn-quality')) $('pbtn-quality').textContent = 'HD'; return; }
+  var html = '<div class="qm-item active" tabindex="0" onclick="setQuality(-1)">Auto</div>';
   hls.levels.forEach(function (l, i) {
     var lbl = l.height ? l.height + 'p' : (Math.round(l.bitrate / 1000) + 'k');
-    html += '<div class="qm-item" onclick="setQuality(' + i + ')">' + lbl + '</div>';
+    html += '<div class="qm-item" tabindex="0" onclick="setQuality(' + i + ')">' + lbl + '</div>';
   });
   box.innerHTML = html;
   if ($('pbtn-quality')) { $('pbtn-quality').style.display = ''; $('pbtn-quality').textContent = 'AUTO'; }
@@ -1885,23 +2424,50 @@ function setQuality(i) {
 }
 function togQualityMenu(forceClose) {
   var m = $('quality-menu'); if (!m) return;
-  if (forceClose) { m.classList.remove('on'); return; }
-  m.classList.toggle('on');
+  var wasOpen = m.classList.contains('on');
+  if (forceClose === true) m.classList.remove('on'); else m.classList.toggle('on');
+  if (lastInputKey && wasOpen !== m.classList.contains('on')) {
+    var el = m.classList.contains('on') ? m.querySelector('.qm-item.active') || m.querySelector('.qm-item') : $('pbtn-quality');
+    if (el) { try { el.focus(); } catch (e) {} }
+  }
 }
 
 // ─── transport controls ────────────────────────────────────
 function togPause() {
   var v = $('vid');
-  if (v.paused) { v.play(); if ($('pbtn-play')) $('pbtn-play').textContent = '⏸'; }
-  else { v.pause(); if ($('pbtn-play')) $('pbtn-play').textContent = '▶'; }
+  if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  else { v.pause(); }
+  showControls();
 }
 function syncMute() { if ($('pbtn-mute')) $('pbtn-mute').textContent = $('vid').muted ? '🔇' : '🔊'; }
 function togMute() { var v = $('vid'); v.muted = !v.muted; syncMute(); }
-function retryStream() { streamIdx = 0; startStream(); }
-function jumpTo(i) { var n = LIST.length; if (!n) return; i = ((i % n) + n) % n; play(LIST[i].id); }
-function prevCh() { jumpTo(playIdx - 1); }
-function nextCh() { jumpTo(playIdx + 1); }
-function jumpCh(d) { jumpTo(playIdx + d); }
+// "Try again" on the error screen: start over from the best source.
+function retryStream() {
+  var c = LIST[playIdx]; if (!c) return;
+  session = { id: c.id, order: sourcesFor(c), pos: 0, played: false, cycles: 0 };
+  startStream();
+}
+// ↺ in the player: this source is poor — move to the next one.
+function switchSource() {
+  if (!session) return;
+  var n = session.order.length;
+  if (n < 2) { toast('This channel has only one source — reloading it'); retryStream(); return; }
+  session.pos = (session.pos + 1) % n;
+  session.cycles = 0;
+  toast('Source ' + (session.pos + 1) + ' of ' + n);
+  startStream();
+}
+function jumpCh(d) {
+  var cur = LIST[playIdx]; if (!cur) return;
+  var ids = surfIds.length ? surfIds : LIST.map(function (c) { return c.id; });
+  var i = ids.indexOf(cur.id), n = ids.length;
+  if (!n) return;
+  if (n === 1 && i === 0) { toast('No other channel in this list'); return; }
+  var next = ids[(((i < 0 ? 0 : i + d) % n) + n) % n];
+  play(next);
+}
+function prevCh() { jumpCh(-1); }
+function nextCh() { jumpCh(1); }
 function goFullscreen() {
   var el = $('sc-player');
   if (!document.fullscreenElement && !document.webkitFullscreenElement) {
@@ -1910,23 +2476,48 @@ function goFullscreen() {
     (document.exitFullscreen || document.webkitExitFullscreen || function () {}).call(document);
   }
 }
-function closePlayer() {
+function stopPlayback() {
+  gen++;
+  session = null;
   destroyHls();
   var v = $('vid');
+  v.onloadedmetadata = null; v.onerror = null;
   try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {}
   clearTimeout(loadTimer);
   stopProg();
+  stopWatchdog();
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
+  }
   if ($('quality-menu')) $('quality-menu').classList.remove('on');
+  if ($('perr')) $('perr').classList.remove('on');
   if ($('nav-play')) { $('nav-play').style.display = 'none'; $('nav-play').classList.remove('on'); }
-  go(returnScreen || 'home');
+}
+function closePlayer() {
+  if (curScreen !== 'player') return;
+  stopPlayback();
+  show(returnScreen || 'home');
+  if (hstate() === 'player') popQuietly();
+  restoreFocus();
+}
+// After leaving the player with a remote, put focus back on the channel that was playing.
+function restoreFocus() {
+  if (!lastInputKey || curScreen === 'player') return;
+  var c = LIST[playIdx], root = $(curScreen === 'ch' ? 'sc-ch' : 'sc-home'), el = null;
+  if (c && root) el = root.querySelector('[data-id="' + c.id + '"]');
+  if (el) focusEl(el);
 }
 
 // ─── controls auto-hide + live progress ────────────────────
+function controlsShown() { var pv = $('pv'); return !!pv && !pv.classList.contains('controls-hidden'); }
 function showControls() {
   var pv = $('pv'); if (!pv) return;
   pv.classList.remove('controls-hidden');
   clearTimeout(ctlTimer);
-  ctlTimer = setTimeout(function () { if (!$('vid').paused) pv.classList.add('controls-hidden'); }, 4000);
+  ctlTimer = setTimeout(function () {
+    if ($('vid').paused || ($('quality-menu') && $('quality-menu').classList.contains('on'))) return;
+    pv.classList.add('controls-hidden');
+  }, 5000);
 }
 function startProg() { stopProg(); updateProg(); progT = setInterval(updateProg, 1000); }
 function stopProg() { if (progT) clearInterval(progT); progT = null; }
@@ -1944,7 +2535,7 @@ function toast(m) {
   var t = $('toast'); if (!t) return;
   t.textContent = m; t.classList.add('on');
   clearTimeout(toastT);
-  toastT = setTimeout(function () { t.classList.remove('on'); }, 2000);
+  toastT = setTimeout(function () { t.classList.remove('on'); }, 2200);
 }
 function startClock() {
   function u() {
@@ -1956,14 +2547,147 @@ function startClock() {
 }
 
 // ─── keyboard / TV remote ──────────────────────────────────
-function onKey(e) {
-  if (curScreen !== 'player') return;
-  if (e.key === 'Escape') { closePlayer(); }
-  else if (e.key === 'ArrowRight' || e.key === 'MediaTrackNext') { nextCh(); }
-  else if (e.key === 'ArrowLeft' || e.key === 'MediaTrackPrevious') { prevCh(); }
-  else if (e.key === ' ' || e.key === 'MediaPlayPause') {
-    if (e.target === document.body) { e.preventDefault(); togPause(); }
+// Arrow keys move a visible focus ring around the screen (what a Fire TV or
+// Android TV remote sends), OK/Enter opens, Back closes.
+var lastInputKey = false;     // true once a key has been used: we then manage focus
+function visible(el) { return !!(el && el.getClientRects && el.getClientRects().length); }
+function navCandidates() {
+  var sel;
+  if (curScreen === 'player') {
+    if ($('quality-menu').classList.contains('on')) sel = '#quality-items .qm-item';
+    else if ($('perr').classList.contains('on')) sel = '#perr button, #perr a';
+    else sel = '#pbot .pbtn, #pside .side-ch-item';
+  } else if (curScreen === 'ch') {
+    sel = '#nav .nt, #sq, #cat-pills .pill, #ch-grid .ch-card';
+  } else {
+    sel = '#nav .nt, #hero .hero-slide.active button, #sc-home .sec-more, #sc-home .row-card, #sc-home .rw-card';
   }
+  var out = [];
+  document.querySelectorAll(sel).forEach(function (el) { if (visible(el)) out.push(el); });
+  return out;
+}
+function focusEl(el) {
+  if (!el) return;
+  try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+  scrollToEl(el);
+}
+// Keep the focused item centred. Done by hand (not scrollIntoView) so only the
+// real scrollers move — never the hero or the page body.
+function scrollToEl(el) {
+  if (!el.closest) return;
+  var h = el.closest('.ch-row, .pills, #nav');
+  if (h) {
+    var er = el.getBoundingClientRect(), hr = h.getBoundingClientRect();
+    h.scrollLeft += (er.left + er.width / 2) - (hr.left + hr.width / 2);
+  }
+  var v = el.closest('#sc-home, .grid-wrap, #pside-up');
+  if (!v) return;
+  if (el.closest('#hero')) { v.scrollTop = 0; return; }
+  var e2 = el.getBoundingClientRect(), vr = v.getBoundingClientRect();
+  v.scrollTop += (e2.top + e2.height / 2) - (vr.top + vr.height / 2);
+}
+function defaultFocus(list) {
+  var pick = null;
+  if (curScreen === 'player') pick = $('perr').classList.contains('on') ? $('err-next') : $('pbtn-play');
+  else if (curScreen === 'ch') pick = document.querySelector('#ch-grid .ch-card');
+  else pick = document.querySelector('#hero .hero-slide.active .btn-watch') || document.querySelector('#sc-home .row-card');
+  return (pick && list.indexOf(pick) >= 0) ? pick : list[0];
+}
+function gap(a1, a2, b1, b2) { return Math.max(0, Math.max(a1, b1) - Math.min(a2, b2)); }
+function moveFocus(dir) {
+  var list = navCandidates(); if (!list.length) return false;
+  var cur = document.activeElement;
+  if (!cur || list.indexOf(cur) < 0) { focusEl(defaultFocus(list)); return true; }
+  var a = cur.getBoundingClientRect(), best = null, bestScore = Infinity;
+  var ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+  var horiz = dir === 'left' || dir === 'right';
+  list.forEach(function (el) {
+    if (el === cur) return;
+    var b = el.getBoundingClientRect();
+    var dx = (b.left + b.width / 2) - ax, dy = (b.top + b.height / 2) - ay;
+    var main, cross;
+    if (dir === 'left') main = -dx; else if (dir === 'right') main = dx;
+    else if (dir === 'up') main = -dy; else main = dy;
+    if (main < 4) return;
+    if (horiz) {
+      cross = gap(a.top, a.bottom, b.top, b.bottom);
+      if (cross > 0) return;                       // left/right stays in the same row
+      cross = Math.abs(dy);
+    } else {
+      cross = gap(a.left, a.right, b.left, b.right) * 3 + Math.abs(dx) * 0.3;
+    }
+    var score = main + cross;
+    if (score < bestScore) { bestScore = score; best = el; }
+  });
+  if (best) { focusEl(best); return true; }
+  return false;
+}
+function activate(el) {
+  if (!el) return;
+  var tag = el.tagName;
+  if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT') return false;   // the browser clicks these itself
+  el.click();
+  return true;
+}
+var ARROWS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+function onKey(e) {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  var k = e.key, t = e.target, inInput = t && t.tagName === 'INPUT';
+  var dir = ARROWS[k];
+  if (dir || k === 'Enter' || k === 'Tab') lastInputKey = true;
+
+  if (curScreen === 'player') {
+    var errOn = $('perr').classList.contains('on'), menuOn = $('quality-menu').classList.contains('on');
+    if (k === 'Escape' || k === 'Backspace' || k === 'BrowserBack' || k === 'GoBack') {
+      e.preventDefault();
+      if (menuOn) togQualityMenu(true); else closePlayer();
+      return;
+    }
+    if (k === 'MediaTrackNext' || k === 'ChannelUp' || k === 'PageUp' || k === 'MediaFastForward') { e.preventDefault(); nextCh(); return; }
+    if (k === 'MediaTrackPrevious' || k === 'ChannelDown' || k === 'PageDown' || k === 'MediaRewind') { e.preventDefault(); prevCh(); return; }
+    if (k === 'MediaPlayPause' || k === 'MediaPlay' || k === 'MediaPause') { e.preventDefault(); togPause(); return; }
+    var a = document.activeElement;
+    var onCtl = !!(a && a.closest && a.closest('#pbot, #perr, #quality-menu, #pside'));
+    if (k === ' ' || k === 'Spacebar') {
+      if (!onCtl || a.tagName !== 'BUTTON') { e.preventDefault(); togPause(); }
+      return;
+    }
+    if (k === 'Enter') {
+      if (!errOn && !menuOn && !controlsShown()) { e.preventDefault(); showControls(); focusEl($('pbtn-play')); return; }
+      showControls();
+      if (onCtl) { if (activate(a)) e.preventDefault(); }
+      else { e.preventDefault(); focusEl(defaultFocus(navCandidates())); }
+      return;
+    }
+    if (!dir) return;
+    e.preventDefault();
+    if (menuOn || errOn) { moveFocus(dir); return; }
+    var inSide = !!(a && a.closest && a.closest('#pside'));
+    if (inSide) { showControls(); moveFocus(dir); return; }
+    if (dir === 'up') { nextCh(); return; }          // up / down = channel up / down
+    if (dir === 'down') { prevCh(); return; }
+    var wasShown = controlsShown();
+    showControls();
+    if (!wasShown || !onCtl) { focusEl($('pbtn-play')); return; }   // first press just brings the controls up
+    moveFocus(dir);
+    return;
+  }
+
+  // home + channel list
+  if (k === 'Escape' || k === 'BrowserBack' || k === 'GoBack' || (k === 'Backspace' && !inInput)) {
+    if (inInput) { t.blur(); return; }
+    if (curScreen === 'ch') { e.preventDefault(); go('home'); }
+    return;
+  }
+  if (k === 'Enter') {
+    if (inInput) { t.blur(); moveFocus('down'); e.preventDefault(); return; }
+    if (activate(document.activeElement)) e.preventDefault();
+    return;
+  }
+  if (!dir) return;
+  if (inInput && (dir === 'left' || dir === 'right')) return;       // let the caret move
+  e.preventDefault();
+  moveFocus(dir);
 }
 
 // ─── player wiring ─────────────────────────────────────────
@@ -1971,8 +2695,8 @@ function setupPlayerEvents() {
   var v = $('vid');
   if (v) {
     v.playsInline = true;
-    v.addEventListener('playing', function () { clearTimeout(loadTimer); setLoading(false); if ($('pbtn-play')) $('pbtn-play').textContent = '⏸'; });
-    v.addEventListener('waiting', function () { setLoading(true, 'Buffering…'); });
+    v.addEventListener('playing', onPlaying);
+    v.addEventListener('waiting', function () { if (session) setLoading(true, 'Buffering…'); });
     v.addEventListener('pause', function () { if ($('pbtn-play')) $('pbtn-play').textContent = '▶'; });
     v.addEventListener('play', function () { if ($('pbtn-play')) $('pbtn-play').textContent = '⏸'; });
   }
@@ -1980,9 +2704,11 @@ function setupPlayerEvents() {
   if (pv) {
     pv.addEventListener('click', function (e) {
       if (e.target.closest && (e.target.closest('#pbot') || e.target.closest('#ptop') || e.target.closest('#quality-menu') || e.target.closest('#perr'))) return;
+      if ($('quality-menu').classList.contains('on')) { togQualityMenu(true); return; }
       if (pv.classList.contains('controls-hidden')) showControls();
       else pv.classList.add('controls-hidden');
     });
+    pv.addEventListener('mousemove', function () { if (curScreen === 'player') showControls(); });
     if (window.ResizeObserver && $('pbot')) {
       var ro = new ResizeObserver(function (entries) {
         for (var i = 0; i < entries.length; i++) {
@@ -1993,12 +2719,16 @@ function setupPlayerEvents() {
     }
   }
   document.addEventListener('keydown', onKey);
+  // a tap or click means the big focus ring is no longer wanted
+  document.addEventListener('pointerdown', function () { lastInputKey = false; }, true);
+  window.addEventListener('popstate', onPop);
 }
 
 // ─── init ──────────────────────────────────────────────────
 function init() {
+  try { if (history.state) history.replaceState(null, ''); } catch (e) {}
   if ($('nb-ch')) $('nb-ch').textContent = LIST.length;
-  prunePills();
+  renderPills();
   renderHome();
   renderGrid();
   startClock();
