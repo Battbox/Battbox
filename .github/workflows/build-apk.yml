@@ -9,7 +9,10 @@ on:
   push:
     paths:
       - 'android-app/**'
+      - 'libnan-tv.html'
+      - 'apk/**'
       - 'scripts/tv_smoke_test.sh'
+      - 'scripts/check_compat.py'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -25,6 +28,10 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+
+      # Older TV boxes run older browser engines; this catches page styling they would drop.
+      - name: Check the page against older TV browsers
+        run: python3 scripts/check_compat.py libnan-tv.html
 
       - uses: actions/setup-java@v4
         with:
@@ -91,7 +98,7 @@ jobs:
           **Install on a Fire TV Stick or Google TV**
           1. Install the *Downloader* app from the store on the TV.
           2. Allow Downloader to install unknown apps (Settings > My Fire TV > Developer options, or Settings > Apps > Security on Google TV).
-          3. In Downloader, enter: `github.com/Battbox/Battbox/releases/latest/download/LibnanTV.apk`
+          3. In Downloader, enter: `battbox.github.io/Battbox/apk` (or the full address `github.com/Battbox/Battbox/releases/latest/download/LibnanTV.apk`)
           4. Choose Install, then open Libnan TV.
 
           The app shows the live Libnan TV page, so new channels and fixes arrive by themselves. A newer APK installs over this one without uninstalling.

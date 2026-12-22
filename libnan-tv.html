@@ -38,8 +38,9 @@
   --font:'Outfit',sans-serif;
 }
 html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--font);overflow:hidden}
-/* FIX: Use 100dvh so Android Chrome address bar doesn't cover UI */
-#app{display:flex;flex-direction:column;height:100dvh}
+/* 100dvh keeps the phone address bar off the page; the 100vh before it is for
+   older TV browser engines (before Chrome 108) that do not know dvh at all */
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
 ::-webkit-scrollbar{width:3px;height:3px}
 ::-webkit-scrollbar-thumb{background:#1e2d3d;border-radius:2px}
 
@@ -104,9 +105,9 @@ html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--
 
 /* ─── BODY ─── */
 #body{flex:1;overflow:hidden;position:relative}
-.sc{display:none;position:absolute;inset:0;overflow-y:auto}
+.sc{display:none;position:absolute;top:0;right:0;bottom:0;left:0;overflow-y:auto}
 .sc.on{display:block}
-.sc-flex{display:none;position:absolute;inset:0}
+.sc-flex{display:none;position:absolute;top:0;right:0;bottom:0;left:0}
 .sc-flex.on{display:flex}
 
 /* ─── HOME ─── */
@@ -119,7 +120,7 @@ html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--
   flex-shrink:0;
 }
 .hero-slide{
-  position:absolute;inset:0;
+  position:absolute;top:0;right:0;bottom:0;left:0;
   display:flex;align-items:flex-end;
   padding:30px 28px;
   opacity:0;transition:opacity 0.7s ease;
@@ -127,14 +128,14 @@ html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--
 }
 .hero-slide.active{opacity:1;pointer-events:all}
 .hero-bg{
-  position:absolute;inset:0;
+  position:absolute;top:0;right:0;bottom:0;left:0;
   background-size:cover;background-position:center;
   filter:blur(0px);
   transition:transform 8s ease;
 }
 .hero-slide.active .hero-bg{transform:scale(1.04)}
 .hero-grad{
-  position:absolute;inset:0;
+  position:absolute;top:0;right:0;bottom:0;left:0;
   background:linear-gradient(
     to right,
     rgba(8,10,13,0.97) 0%,
@@ -253,7 +254,7 @@ html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--
   height:72px;display:flex;align-items:center;
   justify-content:center;position:relative;overflow:hidden
 }
-.rc-art-bg{position:absolute;inset:0;opacity:0.25}
+.rc-art-bg{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0.25}
 .rc-logo{
   width:86px;height:44px;object-fit:contain;
   position:relative;z-index:1;
@@ -369,7 +370,7 @@ html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--
   justify-content:center;position:relative;flex-direction:column;gap:4px;
   overflow:hidden
 }
-.card-art-bg{position:absolute;inset:0;opacity:0.2}
+.card-art-bg{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0.2}
 .card-logo{
   width:108px;height:54px;object-fit:contain;
   position:relative;z-index:1;
@@ -409,7 +410,7 @@ html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--
 #sc-player{
   display:none !important;
   position:fixed;
-  top:0;left:0;width:100vw;height:100dvh;
+  top:0;left:0;width:100vw;height:100vh;height:100dvh;
   z-index:2147483647; /* FIX: Max z-index — stays above mobile browser UI bars */
   background:#000;
   flex-direction:row;
@@ -492,7 +493,7 @@ video{
 
 
 #pld{
-  display:none;position:absolute;inset:0;
+  display:none;position:absolute;top:0;right:0;bottom:0;left:0;
   background:rgba(8,10,13,0.85);
   align-items:center;justify-content:center;
   flex-direction:column;gap:12px;z-index:20;
@@ -510,7 +511,7 @@ video{
 .spt{font-size:11px;color:var(--green);font-weight:600;letter-spacing:0.5px}
 
 #perr{
-  display:none;position:absolute;inset:0;
+  display:none;position:absolute;top:0;right:0;bottom:0;left:0;
   background:var(--bg);
   flex-direction:column;align-items:center;
   justify-content:center;gap:12px;padding:28px;
@@ -1892,6 +1893,20 @@ if (IS_APP) document.documentElement.classList.add('app');
 // ?diag=1 writes a line to the console at each step (the app's automated test reads them)
 var DIAG = /[?&]diag=1\b/.test(QS);
 function diag(msg) { if (DIAG) { try { console.log('LTV: ' + msg); } catch (e) {} } }
+// Diagnostics only: is the first channel tile of a screen really drawn where a viewer can see it?
+// (Catches a screen that is "there" for the remote but collapsed or covered on an older TV browser.)
+function diagLayout(screen) {
+  if (curScreen !== screen) return;
+  var el = document.querySelector(screen === 'ch' ? '#ch-grid .ch-card' : '#home-rows .rw-card, #home-rows .row-card');
+  var r = el ? el.getBoundingClientRect() : null;
+  var ok = !!r && r.width > 40 && r.height > 40 && r.left >= 0 && r.top >= 0 &&
+    r.right <= window.innerWidth + 1 && r.bottom <= window.innerHeight + 1;
+  var hit = ok ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+  var m = /Chrome\/(\d+)/.exec(UA);
+  diag('layout ' + screen + ' engine=' + (m ? m[1] : '?') +
+    ' tile=' + (r ? Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) : 'none') +
+    ' onscreen=' + (ok && !!hit && el.contains(hit)));
+}
 
 var LIST         = Array.isArray(window.CH) ? CH.slice() : [];
 var curCat       = 'all';
@@ -2261,6 +2276,7 @@ function show(screen) {
   if (screen === 'home' && nts[0]) nts[0].classList.add('on');
   else if (screen === 'ch' && nts[1]) nts[1].classList.add('on');
   else if (screen === 'player') { var np = $('nav-play'); if (np) { np.style.display = ''; np.classList.add('on'); } }
+  if (DIAG && screen !== 'player') setTimeout(function () { diagLayout(screen); }, 700);
 }
 function hstate() { try { return (history.state && history.state.s) || null; } catch (e) { return null; } }
 function pushS(s) { try { history.pushState({ s: s }, ''); } catch (e) {} }
@@ -2948,6 +2964,7 @@ function init() {
   }
   diag('ready channels=' + LIST.length + ' tv=' + IS_TV + ' app=' + IS_APP + ' hls=' + !!(window.Hls && Hls.isSupported()) +
     ' native=' + canNative() + ' view=' + window.innerWidth + 'x' + window.innerHeight);
+  if (DIAG) setTimeout(function () { diagLayout('home'); }, 1500);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();

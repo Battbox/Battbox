@@ -41,7 +41,19 @@ else
 fi
 lines | grep -F "ready channels=" | grep -qF "tv=true" || bad "TV layout was not switched on"
 lines | grep -F "ready channels=" | grep -qF "app=true" || bad "page did not recognise the app"
-sleep 4
+# the page reports where its first channel tile really is; a screen that is laid out
+# for the remote but collapsed or covered (older browser engines) fails here
+check_layout() {   # check_layout <screen> <seconds> <what to say>
+  if wait_for_line "layout $1 " "$2"; then
+    l=$(lines | grep -F "layout $1 " | tail -1 | sed 's/.*LTV: //')
+    note "$3: $l"
+    echo "$l" | grep -qF "onscreen=true" || bad "$3: the channel tiles are not visible ($l)"
+  else
+    bad "$3: no layout report from the page"
+  fi
+}
+check_layout home 20 "home screen"
+sleep 3
 shot 01-home
 
 # remote: move around the home screen
@@ -83,7 +95,9 @@ adb shell pidof "$PKG" >/dev/null || bad "the app is no longer running after Bac
 
 # Channels tab + grid
 key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP
-key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_CENTER 2; key KEYCODE_DPAD_DOWN; key KEYCODE_DPAD_DOWN 2
+key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_CENTER 2
+check_layout ch 15 "channels screen"
+key KEYCODE_DPAD_DOWN; key KEYCODE_DPAD_DOWN 2
 shot 06-channels
 
 if adb logcat -d | grep -E "FATAL EXCEPTION|E AndroidRuntime.*$PKG" | head -5 | grep -q .; then
