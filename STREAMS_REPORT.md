@@ -1,14 +1,14 @@
 # Stream Sync Report
 
-**Generated:** 2026-12-22 21:27 UTC
+**Generated:** 2026-12-22 21:40 UTC
 **Validation:** playlist + segment + CORS check, as the app loads them
-**Run time:** 27s
+**Run time:** 31s
 
 - **Channels with a verified source:** 135 of 154
 - **Verified sources in total:** 203
 - **Channels with nothing verified:** 19
 
-- **Channels whose source list changed:** 1
+- **Channels whose source list changed:** 0
 
 ## Channels with nothing verified
 
@@ -48,8 +48,8 @@ Live, but not loadable by the web player — the app switches to the native HLS 
 
 | Channel | Verified | Kept | Best | New | Sources |
 |---|---|---|---|---|---|
-| `aljadeed` | 2 | 4 | ✅ plays everywhere · 540p | 0 | ✅ 📺 ❌ ❌ |
-| `lbc` | 1 | 3 | 📺 TV app only (http) · 1080p | 0 | 📺 ❌ ❌ |
+| `aljadeed` | 2 | 4 | ✅ plays everywhere · 540p | 0 | 📌❌ ✅ 📺 ❌ |
+| `lbc` | 1 | 3 | 📺 TV app only (http) · 1080p | 0 | 📌❌ 📺 ❌ |
 | `mtv-lb` | 2 | 4 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ ❌ ❌ |
 | `otv-lb` | 1 | 2 | ⚠️ native player only · 1080p | 0 | ⚠️ ❌ |
 | `nbn` | 0 | 1 | ❌ no answer | 0 | ❌ |
@@ -209,5 +209,6 @@ Live, but not loadable by the web player — the app switches to the native HLS 
 - 📺 TV app only — plain-HTTP source: fine in the Android/Fire TV app, blocked on the https website
 - ⚠️ native player only — the stream is live but the server sends no CORS headers (or refuses our Origin), so hls.js cannot load it. The app falls back to the device's own HLS player (Android / Fire TV app, iPhone, recent Chrome)
 - ❌ no answer — kept as a last resort; may be geo-blocked for the GitHub runner yet fine at home
+- 📌 pinned — listed under `pin` for that channel in libnan-tv.html: always tried first, never removed
 
 Sources are tried by the app in the order listed. The app also remembers which source last worked on each device and starts there.
