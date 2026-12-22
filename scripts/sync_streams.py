@@ -17,6 +17,11 @@ out of step with the app:
     "src": ["AlJadeed.lb"]            any feed of that channel
     "src": ["France24.fr@Arabic"]     only the Arabic feed
 
+A channel may also carry "pin": [url, ...] — sources known to work where the
+family actually watches. Pinned sources always stay first, in the order given,
+whatever the test result here: the test runs on a GitHub server in another
+country, and some streams are only reachable from particular regions.
+
 What a run does, per channel
 ----------------------------
 1. Collect candidates: the streams iptv-org lists for exactly those IDs, plus
@@ -303,11 +308,17 @@ def plan_channel(ch, cat):
         for e in cat.by_key.get(s, []):
             listed.setdefault(e["url"], e)
 
+    pins = [u for u in (ch.get("pin") or []) if isinstance(u, str) and url_is_safe(u)]
     candidates, purged, seen = [], [], set()
-    for u in ch.get("streams") or []:
+    for u in pins + list(ch.get("streams") or []):
         if u in seen:
             continue
         seen.add(u)
+        if u in pins:
+            e = listed.get(u)
+            candidates.append({"url": u, "listed": bool(e), "new": False, "pinned": True,
+                               "geo": bool(e and e["geo"]), "height": e["height"] if e else 0})
+            continue
         if not url_is_safe(u):
             purged.append((u, "unsafe URL"))
             continue
@@ -320,13 +331,13 @@ def plan_channel(ch, cat):
             purged.append((u, "catalogue lists it under " + ", ".join(names)))
             continue
         e = listed.get(u)
-        candidates.append({"url": u, "listed": bool(e), "new": False,
+        candidates.append({"url": u, "listed": bool(e), "new": False, "pinned": False,
                            "geo": bool(e and e["geo"]), "height": e["height"] if e else 0})
     for u, e in listed.items():
         if u in seen:
             continue
         seen.add(u)
-        candidates.append({"url": u, "listed": True, "new": True,
+        candidates.append({"url": u, "listed": True, "new": True, "pinned": False,
                            "geo": e["geo"], "height": e["height"]})
     return candidates, purged, unknown_src
 
@@ -548,9 +559,14 @@ def choose(candidates, probes):
         h = (p["height"] if p and p["height"] else c["height"])
         rows.append({"c": c, "p": p, "tier": t, "h": h, "i": i})
 
+    # pinned sources lead, in the order they were pinned, whatever the probe says
+    pinned = [r for r in rows if r["c"].get("pinned")]
+    rows = [r for r in rows if not r["c"].get("pinned")]
+    room_left = max(0, MAX_SOURCES - len(pinned))
+
     if probes is None:
         # no validation: keep what we have, then catalogue additions
-        picked = rows[:MAX_SOURCES]
+        picked = pinned + rows[:room_left]
         return picked, None
 
     # best tier first; then picture quality; then adaptive (multi-bitrate)
@@ -559,7 +575,7 @@ def choose(candidates, probes):
                       key=lambda r: (r["tier"], -_bucket(r["h"]), not r["p"]["abr"], r["i"]))
     picked, no_cors = [], 0
     for r in playable:
-        if len(picked) >= MAX_SOURCES - 1:
+        if len(picked) >= max(0, room_left - 1):
             break
         if r["tier"] == 2:
             if no_cors >= MAX_NO_CORS:
@@ -570,8 +586,11 @@ def choose(candidates, probes):
     # last-resort sources: catalogue-listed first, known geo-blocked last
     dead = sorted((r for r in rows if r["tier"] == 3),
                   key=lambda r: (r["c"]["geo"], not r["c"]["listed"], r["i"]))
-    room = MAX_UNVERIFIED_ONLY if not picked else min(MAX_UNVERIFIED, MAX_SOURCES - len(picked))
-    picked += dead[:max(0, room)]
+    if not picked and not pinned:
+        room = MAX_UNVERIFIED_ONLY
+    else:
+        room = min(MAX_UNVERIFIED, room_left - len(picked))
+    picked = pinned + picked + dead[:max(0, room)]
     verified = sum(1 for r in picked if r["tier"] <= 2)
     return picked, verified
 
@@ -638,8 +657,10 @@ def write_report(path, channels, results, validated, started):
             lines += [""]
 
     if validated:
-        native = [c for c in channels
-                  if results[c["id"]]["rows"] and results[c["id"]]["rows"][0]["tier"] == 2]
+        def best_row(c):
+            rs = results[c["id"]]["rows"]
+            return min(rs, key=lambda r: r["tier"]) if rs else None
+        native = [c for c in channels if best_row(c) and best_row(c)["tier"] == 2]
         if native:
             lines += ["## Channels that only play through the device's own player", "",
                       "Live, but not loadable by the web player — the app switches to the "
@@ -647,7 +668,7 @@ def write_report(path, channels, results, validated, started):
                       "| Channel | Reason |", "|---|---|"]
             for c in native:
                 lines.append("| %s (`%s`) | %s |" % (
-                    c["name"], c["id"], results[c["id"]]["rows"][0]["p"]["why"] or "no CORS headers"))
+                    c["name"], c["id"], best_row(c)["p"]["why"] or "no CORS headers"))
             lines += [""]
 
     purged = [(c, results[c["id"]]["purged"]) for c in channels if results[c["id"]]["purged"]]
@@ -665,11 +686,12 @@ def write_report(path, channels, results, validated, started):
         rs = res["rows"]
         best = ""
         if rs:
-            r0 = rs[0]
+            r0 = min(rs, key=lambda r: r["tier"])     # the best source, wherever it sits in the order
             best = TIER_LABEL[r0["tier"]] if validated else "not checked"
             if r0["h"]:
                 best += " · %dp" % r0["h"]
-        marks = " ".join({0: "✅", 1: "📺", 2: "⚠️", 3: "❌"}[r["tier"]] if validated else "·" for r in rs)
+        marks = " ".join(("📌" if r["c"].get("pinned") else "") +
+                         ({0: "✅", 1: "📺", 2: "⚠️", 3: "❌"}[r["tier"]] if validated else "·") for r in rs)
         lines.append("| `%s` | %s | %d | %s | %d | %s |" % (
             c["id"], res["verified"] if validated else "–", res["count"], best,
             sum(1 for r in rs if r["c"]["new"]), marks))
@@ -682,6 +704,7 @@ def write_report(path, channels, results, validated, started):
         "- ⚠️ native player only — the stream is live but the server sends no CORS headers (or refuses our Origin), "
         "so hls.js cannot load it. The app falls back to the device's own HLS player (Android / Fire TV app, iPhone, recent Chrome)",
         "- ❌ no answer — kept as a last resort; may be geo-blocked for the GitHub runner yet fine at home",
+        "- 📌 pinned — listed under `pin` for that channel in libnan-tv.html: always tried first, never removed",
         "",
         "Sources are tried by the app in the order listed. The app also remembers which "
         "source last worked on each device and starts there.",

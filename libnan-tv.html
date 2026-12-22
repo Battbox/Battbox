@@ -933,6 +933,9 @@ img.logo-wait{position:absolute!important;opacity:0;pointer-events:none}
 //            ("Id" = any feed, "Id@Feed" = that feed only)
 //   streams  sources in the order the player tries them (best first)
 //   ok       how many sources last night's check verified (0 = amber dot)
+//   pin      optional: sources known to work at home. Always kept first, in
+//            this order, even if the nightly check (run on a server overseas)
+//            cannot reach them.
 //
 // To add a channel: copy a block, give it a new id/name/src and leave
 // "streams":[] — the nightly sync fills it in. Keep the two CHANNELS
@@ -940,17 +943,17 @@ img.logo-wait{position:absolute!important;opacity:0;pointer-events:none}
 // ═══════════════════════════════════════════════════════════
 /* CHANNELS:BEGIN — managed by scripts/sync_streams.py (it rewrites "streams" and "ok" only) */
 var CH = [
-{"id":"aljadeed","name":"Al Jadeed","ar":"الجديد","cat":"Lebanon","flag":"LB","color":"#8B0000","logo":"https://i.imgur.com/CfxR8o3.png","web":"https://www.aljadeed.tv","src":["AlJadeed.lb"],"ok":2,
+{"id":"aljadeed","name":"Al Jadeed","ar":"الجديد","cat":"Lebanon","flag":"LB","color":"#8B0000","logo":"https://i.imgur.com/CfxR8o3.png","web":"https://www.aljadeed.tv","src":["AlJadeed.lb"],"pin":["https://p-mysat-live.ercdn.net/aljadeed/aljadeed.m3u8"],"ok":2,
  "streams":[
+  "https://p-mysat-live.ercdn.net/aljadeed/aljadeed.m3u8",
   "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/al_jadeed/live.livx/playlist.m3u8",
   "http://185.9.2.18/chid_391/mono.m3u8",
-  "https://p-mysat-live.ercdn.net/aljadeed/aljadeed.m3u8",
   "https://mysat-live.ercdn.net/aljadeed/aljadeed.m3u8"
  ]},
-{"id":"lbc","name":"LBC International","ar":"إل بي سي","cat":"Lebanon","flag":"LB","color":"#003399","logo":"https://i.imgur.com/h26xtUv.png","web":"https://www.lbcgroup.tv","src":["LBCInternational.lb"],"ok":1,
+{"id":"lbc","name":"LBC International","ar":"إل بي سي","cat":"Lebanon","flag":"LB","color":"#003399","logo":"https://i.imgur.com/h26xtUv.png","web":"https://www.lbcgroup.tv","src":["LBCInternational.lb"],"pin":["https://mysat-live.ercdn.net/lbcinternational/lbcinternational.m3u8"],"ok":1,
  "streams":[
-  "http://185.9.2.18/chid_521/index.m3u8",
   "https://mysat-live.ercdn.net/lbcinternational/lbcinternational.m3u8",
+  "http://185.9.2.18/chid_521/index.m3u8",
   "https://p-mysat-live.ercdn.net/lbcinternational/lbcinternational.m3u8"
  ]},
 {"id":"mtv-lb","name":"MTV Lebanon","ar":"إم تي في","cat":"Lebanon","flag":"LB","color":"#CC0000","logo":"https://upload.wikimedia.org/wikipedia/commons/7/75/Murr_tv.png","web":"https://www.mtv.com.lb","src":["MTVLebanon.lb"],"ok":2,
