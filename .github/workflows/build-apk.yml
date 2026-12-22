@@ -47,7 +47,13 @@ jobs:
       - name: Build test APK
         working-directory: android-app
         run: |
-          gradle assembleDebug --no-daemon --stacktrace "-PappUrl=http://10.0.2.2:8080/libnan-tv.html?diag=1"
+          # The download servers for build parts sometimes answer "too many requests"; try again before giving up.
+          for attempt in 1 2 3 4; do
+            if gradle assembleDebug --no-daemon --stacktrace "-PappUrl=http://10.0.2.2:8080/libnan-tv.html?diag=1"; then break; fi
+            if [ "$attempt" = 4 ]; then echo "::error::the build failed 4 times"; exit 1; fi
+            echo "::warning::build attempt $attempt failed; trying again in 90 seconds"
+            sleep 90
+          done
           cp app/build/outputs/apk/debug/app-debug.apk ../LibnanTV-test.apk
 
       - name: Build APK
