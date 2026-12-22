@@ -106,6 +106,24 @@ fi
 
 echo "---- page log ----"; adb logcat -d -s LibnanTV:I | grep -F "LTV:" | sed 's/.*LTV: /  /' | tail -40
 
+# The APK that is actually published (release build, loads the live site): it must
+# install over the test build, start, and still be running a little later.
+if [ -f LibnanTV.apk ]; then
+  adb logcat -c
+  if adb install -r LibnanTV.apk; then
+    adb shell am start -W -n "$PKG/.MainActivity" >/dev/null || bad "the published APK did not start"
+    sleep 25
+    if adb shell pidof "$PKG" >/dev/null; then note "published APK: installs over the test build, starts and stays running"
+    else bad "the published APK is not running 25s after starting"; fi
+    if adb logcat -d | grep -E "FATAL EXCEPTION" | head -3 | grep -q .; then
+      bad "the published APK crashed"; adb logcat -d | grep -A12 "FATAL EXCEPTION" | head -40
+    fi
+    shot 07-published-app
+  else
+    bad "the published APK did not install over the test build"
+  fi
+fi
+
 # Small copies of the screenshots go into the job log so they can be read back
 # without downloading artifacts.
 if command -v convert >/dev/null 2>&1; then

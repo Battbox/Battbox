@@ -35,9 +35,12 @@ android {
         }
     }
 
+    // The APK that is published is the release build (not debuggable), signed with
+    // the same sideload key. The debug build is only used for the emulator test.
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -47,6 +50,12 @@ android {
 
     buildFeatures {
         buildConfig = true
+    }
+
+    // Lint is advice for store submissions; it must not stop the sideload build.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 
     compileOptions {

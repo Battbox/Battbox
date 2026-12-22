@@ -59,8 +59,8 @@ jobs:
       - name: Build APK
         working-directory: android-app
         run: |
-          gradle assembleDebug --no-daemon --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk ../LibnanTV.apk
+          gradle assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk ../LibnanTV.apk
           ls -la ../LibnanTV.apk
 
       - name: Enable KVM for the emulator
