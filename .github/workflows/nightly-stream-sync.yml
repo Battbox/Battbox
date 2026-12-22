@@ -22,6 +22,8 @@ env:
   HTML_FILE: libnan-tv.html
   STREAMS_API: https://iptv-org.github.io/api/streams.json
   CHANNELS_API: https://iptv-org.github.io/api/channels.json
+  # Second catalogue. Optional: if it cannot be fetched the run carries on with iptv-org alone.
+  FREETV_M3U_URL: https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
   MIN_STREAM_BYTES: "10000"
   REPORT_FILE: STREAMS_REPORT.md
   # The address the app is served from. Streams are tested with this Origin so
@@ -56,6 +58,14 @@ jobs:
           CHANNELS_SIZE=$(wc -c < channels.json)
           echo "channels.json: ${CHANNELS_SIZE} bytes"
           [ "$CHANNELS_SIZE" -lt "${{ env.MIN_STREAM_BYTES }}" ] && { echo "ERROR: channels.json too small"; exit 1; } || true
+          echo "::endgroup::"
+          echo "::group::Fetching the Free-TV playlist (optional)"
+          if curl -fsSL --max-time 60 --retry 2 --retry-delay 5 "${{ env.FREETV_M3U_URL }}" -o freetv.m3u8; then
+            echo "freetv.m3u8: $(wc -c < freetv.m3u8) bytes"
+          else
+            echo "::warning::Free-TV playlist could not be fetched - continuing with iptv-org only"
+            rm -f freetv.m3u8
+          fi
           echo "::endgroup::"
 
       # ─────────────────────────────────────────
@@ -121,7 +131,7 @@ jobs:
       # ─────────────────────────────────────────
       - name: Clean up temp files
         if: always()
-        run: rm -rf streams.json channels.json inline_check_*.js "${{ env.HTML_FILE }}.tmp" scripts/__pycache__
+        run: rm -rf streams.json channels.json freetv.m3u8 inline_check_*.js "${{ env.HTML_FILE }}.tmp" scripts/__pycache__
 
       # ─────────────────────────────────────────
       - name: Commit and push

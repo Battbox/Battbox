@@ -11,8 +11,12 @@ two marker comments:
     /* CHANNELS:END */
 
 That block is the single source of truth. Each channel carries its own
-iptv-org catalogue IDs in "src", so there is no second mapping table to drift
-out of step with the app:
+catalogue IDs in "src", so there is no second mapping table to drift out of
+step with the app. Two public catalogues are read, and an ID is looked up in
+both (they mostly share IDs; where they differ, list both in "src"):
+
+    iptv-org   https://github.com/iptv-org/iptv        (streams.json)
+    Free-TV    https://github.com/Free-TV/IPTV         (playlist.m3u8)
 
     "src": ["AlJadeed.lb"]            any feed of that channel
     "src": ["France24.fr@Arabic"]     only the Arabic feed
@@ -24,8 +28,8 @@ country, and some streams are only reachable from particular regions.
 
 What a run does, per channel
 ----------------------------
-1. Collect candidates: the streams iptv-org lists for exactly those IDs, plus
-   whatever URLs the channel already has.
+1. Collect candidates: the streams either catalogue lists for exactly those
+   IDs, plus whatever URLs the channel already has.
 2. Throw out anything that cannot belong here:
      - URLs the catalogue lists under a DIFFERENT channel (wrong content)
      - URLs that need a custom Referer / User-Agent (a browser cannot send them)
@@ -74,6 +78,7 @@ HTML_FILE = os.environ.get("HTML_FILE", "libnan-tv.html")
 REPORT_FILE = os.environ.get("REPORT_FILE", "STREAMS_REPORT.md")
 STREAMS_JSON = os.environ.get("STREAMS_JSON", "streams.json")
 CHANNELS_JSON = os.environ.get("CHANNELS_JSON", "channels.json")
+FREETV_M3U = os.environ.get("FREETV_M3U", "freetv.m3u8")      # optional second catalogue
 VALIDATE = os.environ.get("VALIDATE_STREAMS", "true").lower() == "true"
 DRY_RUN = os.environ.get("DRY_RUN", "false").lower() == "true"
 
@@ -288,6 +293,38 @@ class Catalogue:
             except Exception:
                 self.channel_ids = None
         return self
+
+    def load_m3u(self, path):
+        """Second catalogue: an M3U playlist whose entries carry tvg-id
+        (Free-TV/IPTV). Returns how many usable entries it added."""
+        if not path or not os.path.exists(path):
+            return 0
+        with open(path, encoding="utf-8", errors="replace") as f:
+            lines = [x.strip() for x in f]
+        added, info = 0, None
+        for line in lines:
+            if line.startswith("#EXTINF"):
+                m = re.search(r'tvg-id="([^"]*)"', line)
+                info = (m.group(1).strip() if m else "", line.rsplit(",", 1)[-1])
+            elif line and not line.startswith("#") and info is not None:
+                cid, name = info
+                info = None
+                if not cid:
+                    continue
+                self.owner.setdefault(line, set()).add(cid)
+                if self.channel_ids is not None:
+                    self.channel_ids.add(cid)
+                if not url_is_safe(line):
+                    continue                          # YouTube links, DASH, ad-tagged URLs
+                known = self.by_key.setdefault(cid, [])
+                if any(e["url"] == line for e in known):
+                    continue
+                known.append({"url": line, "height": 0,
+                              "geo": "\u24bc" in name,      # Free-TV marks geo-blocked entries with a circled G
+                              "part_time": False})
+                added += 1
+        self.total += added
+        return added
 
 
 def plan_channel(ch, cat):
@@ -717,8 +754,9 @@ def write_report(path, channels, results, validated, started):
 def main():
     started = time.time()
     cat = Catalogue().load(STREAMS_JSON, CHANNELS_JSON)
-    print("Catalogue: %d stream entries, %d channel keys with usable streams"
-          % (cat.total, len(cat.by_key)))
+    extra = cat.load_m3u(FREETV_M3U)
+    print("Catalogues: %d stream entries (%d from the second catalogue), "
+          "%d channel keys with usable streams" % (cat.total, extra, len(cat.by_key)))
 
     with open(HTML_FILE, encoding="utf-8") as f:
         original_html = f.read()
