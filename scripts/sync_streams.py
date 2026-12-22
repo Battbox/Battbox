@@ -31,10 +31,14 @@ What a run does, per channel
 4. Order the sources best-first and write them back:
      tier 0  plays everywhere      (https + CORS)
      tier 1  plays in the TV app   (http + CORS — blocked on the https site)
-     tier 2  answers, but no CORS  (only native players, e.g. iPhone Safari)
+     tier 2  native player only    (no CORS headers, or the server refuses our
+                                    Origin: hls.js cannot load it, but the
+                                    device's own HLS player can — Android /
+                                    Fire TV, iPhone, recent Chrome. The app
+                                    falls back to it automatically.)
      tier 3  did not answer        (kept as a last resort: may be geo-blocked
                                     from the GitHub runner but fine at home)
-   "ok" on each channel = how many sources were verified (tier 0 + 1).
+   "ok" on each channel = how many sources answered (tiers 0-2).
 
 There is deliberately NO fuzzy title matching. The previous version guessed
 by title and quietly put other broadcasters' feeds on our tiles (TVRI
@@ -54,9 +58,11 @@ import os
 import re
 import sys
 import time
+import http.client
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 
 HTML_FILE = os.environ.get("HTML_FILE", "libnan-tv.html")
@@ -328,19 +334,40 @@ def plan_channel(ch, cat):
 # ════════════════════════════════════════════════════════════════════
 # Probing
 # ════════════════════════════════════════════════════════════════════
-def _get(url, byte_range=None, limit=262144):
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Origin": APP_ORIGIN,
-        "Referer": APP_ORIGIN + "/",
-        "Accept": "*/*",
-    }
+def _get_once(url, byte_range, limit, with_origin):
+    headers = {"User-Agent": USER_AGENT, "Accept": "*/*"}
+    if with_origin:
+        # What hls.js sends from the app. No Referer: the page sets
+        # <meta name="referrer" content="no-referrer">.
+        headers["Origin"] = APP_ORIGIN
     if byte_range:
         headers["Range"] = "bytes=%d-%d" % byte_range
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=PROBE_TIMEOUT) as resp:
         body = resp.read(limit)
+        if body[:2] == b"\x1f\x8b":                 # some servers gzip regardless
+            try:                                     # (tolerates a truncated read)
+                body = zlib.decompressobj(16 + zlib.MAX_WBITS).decompress(body)
+            except Exception:
+                pass
         return resp.status, resp.headers, body, resp.geturl()
+
+
+def _transient(ex):
+    if isinstance(ex, urllib.error.HTTPError):
+        return ex.code in (429, 500, 502, 503, 504)
+    return isinstance(ex, (TimeoutError, http.client.HTTPException, ConnectionError, urllib.error.URLError, OSError))
+
+
+def _get(url, byte_range=None, limit=262144, with_origin=True):
+    """GET with one retry on hiccups (timeouts, resets, 5xx)."""
+    try:
+        return _get_once(url, byte_range, limit, with_origin)
+    except Exception as ex:
+        if not _transient(ex):
+            raise
+        time.sleep(0.5)
+        return _get_once(url, byte_range, limit, with_origin)
 
 
 def _cors_ok(headers):
@@ -378,15 +405,18 @@ def _variants(text):
     return out
 
 
-def _last_segment(text):
-    seg, expect = None, False
+def _test_segment(text):
+    """A segment from the middle of the playlist: the newest one is sometimes
+    announced before it exists, the oldest may have just expired."""
+    segs, expect = [], False
     for raw in text.splitlines():
         line = raw.strip()
         if line.startswith("#EXTINF"):
             expect = True
         elif expect and line and not line.startswith("#"):
-            seg, expect = line, False
-    return seg
+            segs.append(line)
+            expect = False
+    return segs[len(segs) // 2] if segs else None
 
 
 def _short(ex):
@@ -399,21 +429,35 @@ def _short(ex):
 
 
 def probe(url):
-    """Load a stream the way hls.js would: playlist -> media playlist -> segment."""
+    """Load a stream the way the app would: playlist -> rendition -> segment.
+
+    First as hls.js does (with our Origin). If the server refuses that with
+    401/403, once more as a native player does (no Origin): such a source is
+    "origin-locked" — unusable for hls.js, fine for the device's own player.
+    """
     r = {"ok": False, "why": "", "https": url.lower().startswith("https://"),
-         "cors": False, "height": 0, "abr": False, "ms": 0}
+         "cors": False, "height": 0, "abr": False, "ms": 0, "locked": False}
     t0 = time.time()
+    origin = True
     try:
         _, hdrs, body, final = _get(url)
     except Exception as ex:
-        r["why"] = _short(ex)
-        return r
+        if isinstance(ex, urllib.error.HTTPError) and ex.code in (401, 403):
+            try:
+                _, hdrs, body, final = _get(url, with_origin=False)
+                origin = False
+            except Exception as ex2:
+                r["why"] = _short(ex2) + " (with and without our Origin)"
+                return r
+        else:
+            r["why"] = _short(ex)
+            return r
     r["ms"] = int((time.time() - t0) * 1000)
     text = _playlist_text(body)
     if text is None:
         r["why"] = "not an HLS playlist"
         return r
-    cors = _cors_ok(hdrs)
+    cors = origin and _cors_ok(hdrs)
     https = r["https"] and final.lower().startswith("https://")
     if _has_drm(text):
         r["why"] = "DRM protected"
@@ -432,7 +476,7 @@ def probe(url):
         pick = variants[len(variants) // 2]
         vurl = urllib.parse.urljoin(final, pick[2])
         try:
-            _, hdrs2, body2, final2 = _get(vurl)
+            _, hdrs2, body2, final2 = _get(vurl, with_origin=origin)
         except Exception as ex:
             r["why"] = "rendition: " + _short(ex)
             return r
@@ -447,13 +491,13 @@ def probe(url):
             r["why"] = "DRM protected"
             return r
 
-    seg = _last_segment(media_text)
+    seg = _test_segment(media_text)
     if not seg:
         r["why"] = "playlist has no segments"
         return r
     seg_url = urllib.parse.urljoin(media_base, seg)
     try:
-        status, hdrs3, chunk, final3 = _get(seg_url, byte_range=(0, 2047), limit=2048)
+        status, hdrs3, chunk, final3 = _get(seg_url, byte_range=(0, 2047), limit=2048, with_origin=origin)
     except Exception as ex:
         r["why"] = "segment: " + _short(ex)
         return r
@@ -467,7 +511,11 @@ def probe(url):
     cors = cors and _cors_ok(hdrs3)
     https = https and final3.lower().startswith("https://")
 
-    r.update(ok=True, cors=cors, https=https)
+    r.update(ok=True, cors=cors, https=https, locked=not origin)
+    if not origin:
+        r["why"] = "refuses the web player's Origin"
+    elif not cors:
+        r["why"] = "no CORS headers"
     return r
 
 
@@ -524,7 +572,7 @@ def choose(candidates, probes):
                   key=lambda r: (r["c"]["geo"], not r["c"]["listed"], r["i"]))
     room = MAX_UNVERIFIED_ONLY if not picked else min(MAX_UNVERIFIED, MAX_SOURCES - len(picked))
     picked += dead[:max(0, room)]
-    verified = sum(1 for r in picked if r["tier"] <= 1)
+    verified = sum(1 for r in picked if r["tier"] <= 2)
     return picked, verified
 
 
@@ -532,7 +580,7 @@ def choose(candidates, probes):
 # Report
 # ════════════════════════════════════════════════════════════════════
 TIER_LABEL = {0: "✅ plays everywhere", 1: "📺 TV app only (http)",
-              2: "⚠️ no CORS", 3: "❌ no answer"}
+              2: "⚠️ native player only", 3: "❌ no answer"}
 
 
 def write_report(path, channels, results, validated, started):
@@ -585,10 +633,21 @@ def write_report(path, channels, results, validated, started):
             for c in dead:
                 rs = results[c["id"]]["rows"]
                 why = next((r["p"]["why"] for r in rs if r["p"] and r["p"]["why"]), "no candidates")
-                if any(r["tier"] == 2 for r in rs):
-                    why = "answers, but without CORS headers"
                 lines.append("| %s (`%s`) | %d | %s |" % (
                     c["name"], c["id"], results[c["id"]]["count"], why))
+            lines += [""]
+
+    if validated:
+        native = [c for c in channels
+                  if results[c["id"]]["rows"] and results[c["id"]]["rows"][0]["tier"] == 2]
+        if native:
+            lines += ["## Channels that only play through the device's own player", "",
+                      "Live, but not loadable by the web player — the app switches to the "
+                      "native HLS player for these (Android / Fire TV app, iPhone, recent Chrome).", "",
+                      "| Channel | Reason |", "|---|---|"]
+            for c in native:
+                lines.append("| %s (`%s`) | %s |" % (
+                    c["name"], c["id"], results[c["id"]]["rows"][0]["p"]["why"] or "no CORS headers"))
             lines += [""]
 
     purged = [(c, results[c["id"]]["purged"]) for c in channels if results[c["id"]]["purged"]]
@@ -620,7 +679,8 @@ def write_report(path, channels, results, validated, started):
         "",
         "- ✅ plays everywhere — HTTPS, CORS headers present, playlist and video segment both load",
         "- 📺 TV app only — plain-HTTP source: fine in the Android/Fire TV app, blocked on the https website",
-        "- ⚠️ no CORS — the server answers but browsers will refuse it (only native players such as iPhone Safari)",
+        "- ⚠️ native player only — the stream is live but the server sends no CORS headers (or refuses our Origin), "
+        "so hls.js cannot load it. The app falls back to the device's own HLS player (Android / Fire TV app, iPhone, recent Chrome)",
         "- ❌ no answer — kept as a last resort; may be geo-blocked for the GitHub runner yet fine at home",
         "",
         "Sources are tried by the app in the order listed. The app also remembers which "
@@ -693,6 +753,10 @@ def main():
         print("  %s %-22s verified=%s kept=%d new=%d purged=%d" % (
             mark, c["id"], "-" if verified is None else verified, len(new_urls),
             sum(1 for r in picked if r["c"]["new"]), len(purged)))
+        if probes is not None:
+            for r in picked:
+                print("        tier %d  %-34s %s" % (
+                    r["tier"], (r["p"]["why"] if r["p"] else "")[:34], r["c"]["url"][:90]))
 
     new_html = write_channels(original_html, new_channels)
     problems = integrity_problems(new_html, new_channels, original_html)
