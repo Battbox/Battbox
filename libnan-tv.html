@@ -166,6 +166,9 @@ button,.row-card,.rw-card,.ch-card,.side-ch-item{-webkit-tap-highlight-color:tra
 .has-logo .arch-ph,.side-ch-logo.has-logo span{display:none}
 /* a logo still on its way: kept in the layout (so lazy-loading sees it) but invisible */
 img.logo-wait{position:absolute!important;opacity:0!important;pointer-events:none}
+/* nearly-black logos: light plate, but only once the logo is there (until then the name is light) */
+.has-logo .lite,.side-ch-logo.lite.has-logo{background:#e9dfca !important}
+.dim .has-logo .lite{opacity:0.25}
 .rc-info,.rw-info,.card-body{padding:8px 2px 0}
 .rc-name,.rw-name,.card-name{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* tall lines: Arabic hangs its dots well below the baseline and overflow:hidden would cut them off */
@@ -1626,6 +1629,9 @@ function abbr(name) {
   if (w.length === 1) return w[0].slice(0, 3).toUpperCase();
   return (w[0][0] + w[1][0] + (w[2] ? w[2][0] : '')).toUpperCase();
 }
+// Logos that are nearly black on a clear background: these get a light plate.
+var LIGHT_PLATE = ['otv-lb', 'dw-ar', 'cnbc-arabiya', 'almashhad', 'cbc-egy', 'al-rayyan', 'al-ekhbariya', 'alsharqiya'];
+function lite(c) { return LIGHT_PLATE.indexOf(c.id) >= 0 ? ' lite' : ''; }
 // each logo plate carries a little of the channel's own colour
 function artBg(c) { return 'background:' + (c.color || '#1b372e') + '38'; }
 function timeAgo(ts) {
@@ -1724,7 +1730,7 @@ function refreshLists() {
 // ─── card templates ────────────────────────────────────────
 function rowCard(c, listKey) {
   return '<div class="row-card' + (isLive(c) ? '' : ' dim') + '" tabindex="0" data-id="' + c.id + '" onclick="play(\'' + c.id + '\',\'' + listKey + '\')">' +
-    '<div class="rc-art"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
+    '<div class="rc-art"><div class="rc-art-bg' + lite(c) + '" style="' + artBg(c) + '"></div>' +
     '<div class="rc-live-dot' + dotCls(c) + '"></div>' + logoImg(c, 'rc-logo') +
     '<div class="rc-logo-ph">' + esc(c.name) + '</div></div>' +
     '<div class="rc-info"><div class="rc-name">' + esc(c.name) + '</div>' +
@@ -1732,14 +1738,14 @@ function rowCard(c, listKey) {
 }
 function rwCard(c, ts) {
   return '<div class="rw-card" tabindex="0" data-id="' + c.id + '" onclick="play(\'' + c.id + '\',\'recent\')">' +
-    '<div class="rw-art"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
+    '<div class="rw-art"><div class="rc-art-bg' + lite(c) + '" style="' + artBg(c) + '"></div>' +
     logoImg(c, 'rw-logo') + '<div class="rw-logo-ph">' + esc(c.name) + '</div></div>' +
     '<div class="rw-info"><div class="rw-name">' + esc(c.name) + '</div>' +
     '<div class="rw-time">' + timeAgo(ts) + '</div></div></div>';
 }
 function gridCard(c) {
   return '<div class="ch-card' + (isLive(c) ? '' : ' dim') + '" tabindex="0" data-id="' + c.id + '" onclick="cardTap(\'' + c.id + '\')" oncontextmenu="return favToggle(event,\'' + c.id + '\')">' +
-    '<div class="card-art"><div class="card-art-bg" style="' + artBg(c) + '"></div>' +
+    '<div class="card-art"><div class="card-art-bg' + lite(c) + '" style="' + artBg(c) + '"></div>' +
     '<div class="card-hdot' + dotCls(c) + '"></div>' +
     (isFav(c.id) ? '<div class="card-fav">★</div>' : '') + logoImg(c, 'card-logo') +
     '<div class="card-label">' + esc(c.name) + '</div></div>' +
@@ -1748,7 +1754,7 @@ function gridCard(c) {
 }
 function sideItem(c) {
   return '<div class="side-ch-item" tabindex="0" onclick="play(\'' + c.id + '\')">' +
-    '<div class="side-ch-logo">' + logoImg(c, '') + '<span>' + esc(abbr(c.name)) + '</span></div>' +
+    '<div class="side-ch-logo' + lite(c) + '">' + logoImg(c, '') + '<span>' + esc(abbr(c.name)) + '</span></div>' +
     '<div class="side-ch-name">' + esc(c.name) + '</div>' +
     '<div class="side-ch-dot' + dotCls(c) + '"></div></div>';
 }
@@ -2234,7 +2240,7 @@ function onPlaying() {
     if (session.rescue && !nat.on && ++nat.misses >= 3) { lsSet('lt_native_off', Date.now()); nat.misses = 0; }
     diag('playing ' + session.id + ' source ' + (session.pos + 1) + '/' + session.order.length + ' ' +
       (nat.on ? 'app-player ' + nat.w + 'x' + nat.h : (hls ? 'hls.js' : 'native') + ' ' + $('vid').videoWidth + 'x' + $('vid').videoHeight));
-  }
+  } else diag('picture back ' + session.id);
 }
 function nextSource() {
   clearTimeout(loadTimer);

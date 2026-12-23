@@ -74,6 +74,20 @@ shot 03-player
 sleep 4
 shot 03b-player-no-controls
 
+# Home button in the middle of a channel, then back into the app: it must carry on playing
+back0=$(lines | grep -cF "LTV: picture back")
+key KEYCODE_HOME 5
+adb shell am start -W -n "$PKG/.MainActivity" >/dev/null || bad "the app did not come back from Home"
+ok=0
+for _ in $(seq 1 30); do
+  if [ "$(lines | grep -cF 'LTV: picture back')" -gt "$back0" ]; then ok=1; break; fi
+  sleep 1
+done
+if [ "$ok" = 1 ]; then note "left with Home and came back: the channel carried on"
+else bad "after Home and back the channel did not carry on"; fi
+sleep 3
+shot 03c-after-home
+
 # Up = next channel
 before=$(lines | grep -cF "LTV: playing")
 key KEYCODE_DPAD_UP 1
