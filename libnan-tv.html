@@ -1630,7 +1630,7 @@ function abbr(name) {
   return (w[0][0] + w[1][0] + (w[2] ? w[2][0] : '')).toUpperCase();
 }
 // Logos that are nearly black on a clear background: these get a light plate.
-var LIGHT_PLATE = ['otv-lb', 'dw-ar', 'cnbc-arabiya', 'almashhad', 'cbc-egy', 'al-rayyan', 'al-ekhbariya', 'alsharqiya'];
+var LIGHT_PLATE = ['otv-lb', 'dw-ar', 'trt-ar', 'cnbc-arabiya', 'almashhad', 'cbc-egy', 'al-rayyan', 'al-ekhbariya', 'alsharqiya'];
 function lite(c) { return LIGHT_PLATE.indexOf(c.id) >= 0 ? ' lite' : ''; }
 // each logo plate carries a little of the channel's own colour
 function artBg(c) { return 'background:' + (c.color || '#1b372e') + '38'; }
