@@ -1,0 +1,44 @@
+name: Square Eyes TV guide
+
+# Rebuilds the TV guide for square-eyes/ every two hours.
+# The guide lives on its own branch (square-eyes-guide), always as a single commit,
+# so this never touches main or gets in the way of the nightly stream sync.
+
+"on":
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'square-eyes/build_guide.py'
+      - '.github/workflows/square-eyes-guide.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: square-eyes-guide
+  cancel-in-progress: true
+
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the guide
+        run: |
+          mkdir -p "$RUNNER_TEMP/guide"
+          python3 square-eyes/build_guide.py "$RUNNER_TEMP/guide/guide.json"
+
+      - name: Publish the guide
+        run: |
+          cd "$RUNNER_TEMP/guide"
+          git init -q -b square-eyes-guide
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guide.json
+          git commit -q -m "TV guide $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" square-eyes-guide
