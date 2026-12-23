@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-      <color name="brand_green">#FF00D97E</color>
-      <color name="brand_green_dark">#FF007A45</color>
-      <color name="black">#FF000000</color>
-      <color name="ic_launcher_background">#FF00D97E</color>
+    <color name="cedar">#FF0F231D</color>
+    <color name="cedar_deep">#FF0A1914</color>
+    <color name="saffron">#FFFFC33C</color>
+    <color name="black">#FF000000</color>
 </resources>

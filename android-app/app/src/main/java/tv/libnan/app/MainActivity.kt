@@ -37,9 +37,9 @@ import androidx.core.view.WindowInsetsControllerCompat
  *
  * Everything the family sees (channels, player, layout) is the web page, so
  * new channels and fixes arrive without reinstalling this app. The shell adds
- * what a browser cannot: full screen, screen kept on, plain-http streams
- * allowed, remote-control Back handling, and a retry screen when the TV has
- * no internet yet.
+ * what a browser cannot: Android's own video player (see NativePlayer), full
+ * screen, screen kept on, plain-http streams allowed, remote-control Back
+ * handling, and a retry screen when the TV has no internet yet.
  */
 class MainActivity : ComponentActivity() {
 
@@ -50,6 +50,7 @@ class MainActivity : ComponentActivity() {
 
     private lateinit var rootView: FrameLayout
     private lateinit var webView: WebView
+    private var nativePlayer: NativePlayer? = null
     private var customView: View? = null
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
 
@@ -83,7 +84,9 @@ class MainActivity : ComponentActivity() {
         setContentView(rootView)
 
         webView = WebView(this).apply {
-            setBackgroundColor(Color.BLACK)
+            // see-through, so the native player's picture can show underneath;
+            // the page paints its own background whenever it is not playing
+            setBackgroundColor(Color.TRANSPARENT)
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -93,7 +96,15 @@ class MainActivity : ComponentActivity() {
             isFocusableInTouchMode = true
         }
         rootView.addView(webView)
+        val browserAgent = webView.settings.userAgentString      // before our own tag is added
         configureWebView(webView)
+        try {
+            nativePlayer = NativePlayer(this, rootView, webView, browserAgent).also {
+                webView.addJavascriptInterface(it.Bridge(), "LibnanNative")
+            }
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "native player unavailable, the web player will be used: ${e.message}")
+        }
         webView.requestFocus()
         webView.loadUrl(BuildConfig.APP_URL)
 
@@ -247,11 +258,11 @@ class MainActivity : ComponentActivity() {
                 <!DOCTYPE html><html><head><meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
                 <style>
-                  html,body{height:100%;margin:0;background:#080a0d;color:#f0f4f8;
+                  html,body{height:100%;margin:0;background:#0f231d;color:#f5eddd;
                     font-family:sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
-                  h1{font-size:26px;margin:0 0 10px} p{font-size:17px;color:#6b7f96;margin:6px 0}
-                  .ar{font-size:22px;color:#cdd9e5;direction:rtl}
-                  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#00d97e;
+                  h1{font-size:26px;margin:0 0 10px} p{font-size:17px;color:#a3baae;margin:6px 0}
+                  .ar{font-size:22px;color:#f5eddd;direction:rtl}
+                  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffc33c;
                     margin-top:22px;animation:b 1.2s infinite}
                   @keyframes b{50%{opacity:.2}}
                 </style></head><body><div>
@@ -280,18 +291,21 @@ class MainActivity : ComponentActivity() {
 
     override fun onPause() {
         super.onPause()
+        nativePlayer?.onAppPaused()
         webView.onPause()
     }
 
     override fun onResume() {
         super.onResume()
         webView.onResume()
+        nativePlayer?.onAppResumed()
         webView.requestFocus()
         hideSystemBars()
     }
 
     override fun onDestroy() {
         handler.removeCallbacks(retry)
+        nativePlayer?.destroy()
         if (::webView.isInitialized) {
             (webView.parent as? ViewGroup)?.removeView(webView)
             webView.destroy()

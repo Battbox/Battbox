@@ -68,8 +68,11 @@ if wait_for_line "playing " 75; then
 else
   bad "no channel started playing within 75s ($(lines | grep -F 'LTV: error' | tail -1 | sed 's/.*LTV: //'))"
 fi
+lines | grep -F "LTV: playing" | tail -1 | grep -qF "app-player" || bad "the native player was not the one that played ($(lines | grep -F 'native failed' | tail -2 | sed 's/.*LTV: //' | tr '\n' ';'))"
 sleep 6
 shot 03-player
+sleep 4
+shot 03b-player-no-controls
 
 # Up = next channel
 before=$(lines | grep -cF "LTV: playing")
@@ -87,9 +90,35 @@ fi
 sleep 4
 shot 04-channel-up
 
+# the channel list over the picture: open it, Back closes it, still in the player.
+# Right walks the control bar from Play: next, mute, list, ...
+key KEYCODE_DPAD_RIGHT 2; key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_RIGHT
+lines | grep -F "LTV: key" | tail -1 | grep -qF "focus=pbtn-list" || bad "the remote did not reach the channel list button ($(lines | grep -F 'LTV: key' | tail -1 | sed 's/.*LTV: //'))"
+key KEYCODE_DPAD_CENTER 2; key KEYCODE_DPAD_DOWN 1
+shot 04b-channel-list
+key KEYCODE_BACK 2
+lines | grep -qF "back -> overlay closed" || bad "Back did not close the channel list"
+
+# the menu's "standard player" switch: the web player must still work inside the app
+key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_RIGHT
+lines | grep -F "LTV: key" | tail -1 | grep -qF "focus=pbtn-quality" || bad "the remote did not reach the quality button ($(lines | grep -F 'LTV: key' | tail -1 | sed 's/.*LTV: //'))"
+key KEYCODE_DPAD_CENTER 1
+for _ in 1 2 3 4 5 6 7 8 9; do key KEYCODE_DPAD_DOWN 0.4; done
+shot 04c-quality-menu
+key KEYCODE_DPAD_CENTER 1
+ok=0
+for _ in $(seq 1 60); do
+  if lines | grep -F "LTV: playing" | grep -qE "hls.js|native [0-9]"; then ok=1; break; fi
+  sleep 1
+done
+if [ "$ok" = 1 ]; then note "standard player: $(lines | grep -F 'LTV: playing' | tail -1 | sed 's/.*LTV: //')"
+else bad "the standard (web) player did not take over"; fi
+sleep 3
+shot 04d-standard-player
+
 # Back closes the player, the app stays open
 key KEYCODE_BACK 3
-lines | grep -qF "back -> " || lines | grep -qF "closed -> " || bad "Back did not close the player"
+lines | grep -E "back -> (home|ch)|closed -> " | grep -q . || bad "Back did not close the player"
 shot 05-back
 adb shell pidof "$PKG" >/dev/null || bad "the app is no longer running after Back"
 
