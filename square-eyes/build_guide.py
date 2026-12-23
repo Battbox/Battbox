@@ -3,7 +3,8 @@
 
 Each channel lists where its schedule comes from, best source first:
   S = Samsung TV Plus, R = Roku, P = Plex (all public XMLTV files).
-Every match was checked by comparing the listing with the picture on screen.
+Most matches were checked by comparing the listing with the picture on screen; the rest
+are the same broadcaster's own channel. If a listing looks wrong, change its source here.
 Channels with no entry here had no listing that matched, so the app shows a plain
 "back to back episodes" block for them instead of guessing.
 
