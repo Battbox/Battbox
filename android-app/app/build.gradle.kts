@@ -16,8 +16,8 @@ android {
         applicationId = "tv.libnan.app"
         minSdk = 21
         targetSdk = 34
-        versionCode = 3
-        versionName = "3.0"
+        versionCode = 4
+        versionName = "3.1"
         buildConfigField("String", "APP_URL", "\"$appUrl\"")
     }
 

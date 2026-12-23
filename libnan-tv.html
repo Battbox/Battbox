@@ -24,7 +24,7 @@
    Cedar at night: a deep green room, limestone lettering, and one
    warm colour (saffron) that always means "you are here" or "press this".
    Roof-tile red is only ever used for "live" and for closing.
-   The arched window is the one flourish; everything else stays plain.
+   The mountain picture is the one flourish; everything else stays plain.
    Old TV browsers: no inset / aspect-ratio / :has() / color-mix() —
    scripts/check_compat.py checks this file in the build.
    ═══════════════════════════════════════════════════════════ */
@@ -73,12 +73,7 @@ button,.row-card,.rw-card,.ch-card,.side-ch-item{-webkit-tap-highlight-color:tra
   height:calc(64px + env(safe-area-inset-top,0px));
 }
 .nav-brand{display:flex;align-items:center;gap:11px;margin-right:24px;flex-shrink:0}
-.logo-icon{
-  width:32px;height:40px;border-radius:16px 16px 4px 4px;flex-shrink:0;
-  background:var(--saffron);color:var(--ink);
-  display:flex;align-items:center;justify-content:center;
-  font-size:21px;font-weight:700;line-height:1;padding-bottom:3px;
-}
+.logo-icon{width:42px;height:42px;flex-shrink:0;fill:var(--stone)}
 .logo-text{font-size:20px;font-weight:600;letter-spacing:-0.3px;white-space:nowrap}
 .nt{
   flex-shrink:0;padding:3px 16px 0;background:none;border:none;
@@ -98,37 +93,16 @@ button,.row-card,.rw-card,.ch-card,.side-ch-item{-webkit-tap-highlight-color:tra
 .sc-flex{display:none;position:absolute;top:0;right:0;bottom:0;left:0}
 .sc-flex.on{display:flex}
 
-/* ─── HOME: the arcade ───
-   Five windows on the same evening sea; each one is a channel. The horizon
-   lines up across all of them, so they read as one view through five arches. */
+/* ─── HOME ───
+   Mount Lebanon under snow, at dusk, with cedars. The picture fades into the
+   page and the first row of channels stands on its foothills. */
 .home-wrap{padding-bottom:44px}
 #hero{
-  display:flex;align-items:flex-end;gap:14px;
-  padding:26px var(--edge) 0;height:330px;
+  height:330px;margin-bottom:-112px;
+  background:url(assets/mount-lebanon.svg) 50% 100%/cover no-repeat;
 }
-.arch{
-  flex:1 1 0;min-width:0;height:214px;position:relative;overflow:hidden;
-  border:none;border-radius:500px 500px 0 0;cursor:pointer;color:var(--stone);
-  background-color:#183f49;
-  background-image:linear-gradient(to top,
-    #0c2c33 0,#154550 61px,
-    #ffd98a 62px,#f59a45 72px,#c96b4a 104px,#5d5a66 150px,#24505d 200px,#123640 300px);
-  background-repeat:no-repeat;
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-}
-.arch:nth-child(2),.arch:nth-child(4){height:258px}
-.arch:nth-child(3){height:304px}
-.arch-logo{
-  position:absolute;left:12%;right:12%;top:26%;bottom:74px;
-  display:flex;align-items:center;justify-content:center
-}
-.arch-logo img{max-width:100%;max-height:100%;width:78%;height:78%;object-fit:contain}
-.arch-ph{font-size:18px;font-weight:600;text-align:center;line-height:1.2}
-.arch-name{height:61px;display:flex;flex-direction:column;justify-content:center;font-size:15px;font-weight:600;line-height:1.3;max-width:100%;padding:0 8px;text-align:center}
-.arch-name>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.arch-name .ar{font-size:13px;line-height:1.7;font-weight:400;opacity:0.85}
-.arch-sill{height:9px;margin:0 calc(var(--edge) - 8px);background:var(--stone);border-radius:2px}
-.arch:hover{filter:brightness(1.12)}
+.home-sections{position:relative}
+.home-sections .sec-title{text-shadow:0 1px 6px rgba(10,25,20,0.7)}
 
 /* ─── ROWS ─── */
 .home-section{margin-top:26px}
@@ -157,13 +131,13 @@ button,.row-card,.rw-card,.ch-card,.side-ch-item{-webkit-tap-highlight-color:tra
 .rc-art-bg,.card-art-bg{position:absolute;top:0;right:0;bottom:0;left:0}
 .rc-logo,.rw-logo,.card-logo{width:72%;height:62%;object-fit:contain;position:relative;z-index:1}
 /* a hairline of light so dark logos stay readable on the dark plate */
-.rc-logo,.card-logo,.rw-logo,.arch-logo img,.side-ch-logo img{filter:drop-shadow(0 0 1px rgba(255,255,255,0.75))}
+.rc-logo,.card-logo,.rw-logo,.side-ch-logo img{filter:drop-shadow(0 0 1px rgba(255,255,255,0.75))}
 .rc-logo-ph,.rw-logo-ph,.card-label{
   font-size:15px;font-weight:600;line-height:1.25;color:var(--stone);
   position:relative;z-index:1;text-align:center;padding:0 10px
 }
 .has-logo .rc-logo-ph,.has-logo .rw-logo-ph,.has-logo .card-label,
-.has-logo .arch-ph,.side-ch-logo.has-logo span{display:none}
+.side-ch-logo.has-logo span{display:none}
 /* a logo still on its way: kept in the layout (so lazy-loading sees it) but invisible */
 img.logo-wait{position:absolute!important;opacity:0!important;pointer-events:none}
 /* nearly-black logos: light plate, but only once the logo is there (until then the name is light) */
@@ -335,11 +309,10 @@ video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;b
 .qm-item.alt{color:var(--sage);font-size:14px}
 
 /* ─── WHERE YOU ARE ─── one ring, one colour, everywhere */
-.nt:focus,.pill:focus,.sec-more:focus,.pbtn:focus,.err-nav-btn:focus,.erl:focus,#perr-close:focus,.arch:focus{outline:3px solid var(--saffron);outline-offset:3px}
+.nt:focus,.pill:focus,.sec-more:focus,.pbtn:focus,.err-nav-btn:focus,.erl:focus,#perr-close:focus{outline:3px solid var(--saffron);outline-offset:3px}
 .nt:focus,.pill:focus{outline-offset:-4px}
 .pill.on:focus{outline-color:var(--ink)}
 .pbtn.big:focus,.err-nav-btn.next:focus{outline-color:var(--stone)}
-.arch:focus{outline:none;box-shadow:inset 0 0 0 5px var(--saffron)}
 #sq:focus{border-color:var(--saffron);box-shadow:0 0 0 1px var(--saffron)}
 .row-card:focus .rc-art,.rw-card:focus .rw-art,.ch-card:focus .card-art{box-shadow:0 0 0 4px var(--saffron)}
 .row-card:focus .rc-name,.rw-card:focus .rw-name,.ch-card:focus .card-name{color:var(--saffron)}
@@ -347,7 +320,7 @@ video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;b
 /* mouse and touch users did not ask for the ring */
 .nt:focus:not(:focus-visible),.pill:focus:not(:focus-visible),.sec-more:focus:not(:focus-visible),
 .pbtn:focus:not(:focus-visible),.err-nav-btn:focus:not(:focus-visible){outline:none}
-.arch:focus:not(:focus-visible),.row-card:focus:not(:focus-visible) .rc-art,
+.row-card:focus:not(:focus-visible) .rc-art,
 .rw-card:focus:not(:focus-visible) .rw-art,.ch-card:focus:not(:focus-visible) .card-art{box-shadow:none}
 .row-card:focus:not(:focus-visible) .rc-name,.rw-card:focus:not(:focus-visible) .rw-name,
 .ch-card:focus:not(:focus-visible) .card-name{color:inherit}
@@ -371,30 +344,18 @@ video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;b
 }
 /* ─── SHORT WINDOWS (landscape phones, small laptops) ─── */
 @media(max-height:600px){
-  #hero{height:236px;padding-top:16px}
-  .arch{height:158px}
-  .arch:nth-child(2),.arch:nth-child(4){height:190px}
-  .arch:nth-child(3){height:220px}
-  .arch-logo{top:24%;bottom:68px}
+  #hero{height:200px;margin-bottom:-74px}
 }
 /* ─── PHONES ─── */
 @media(max-width:700px){
   :root{--edge:16px}
   #nav{height:56px;height:calc(56px + env(safe-area-inset-top,0px));gap:0}
   .nav-brand{margin-right:auto;gap:9px}
-  .logo-icon{width:27px;height:34px;font-size:18px}
+  .logo-icon{width:36px;height:36px}
   .logo-text{font-size:17px}
   .nav-clock,#nav-play{display:none !important}
   .nt{padding:3px 11px 0;font-size:15px}
-  #hero{height:234px;gap:9px;padding-top:18px}
-  .arch{height:172px}
-  .arch:nth-child(1),.arch:nth-child(5){display:none}
-  .arch:nth-child(2),.arch:nth-child(4){height:182px}
-  .arch:nth-child(3){height:216px}
-  .arch-logo{left:8%;right:8%;top:28%}
-  .arch-name{font-size:13px;padding:0 4px}
-  .arch-name .ar{font-size:12px}
-  .arch-ph{font-size:15px}
+  #hero{height:228px;margin-bottom:-80px}
   .home-section{margin-top:22px}
   .sec-title{font-size:18px;gap:9px}
   .sec-title .ar{font-size:16px}
@@ -447,10 +408,10 @@ video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;b
    ═══════════════════════════════════════════════════════════ */
 html.tv{--edge:38px}
 html.tv #nav{height:58px}
-html.tv .logo-icon{width:29px;height:36px;font-size:19px}
+html.tv .logo-icon{width:40px;height:40px}
 html.tv .nt{font-size:17px;padding-left:18px;padding-right:18px}
 html.tv .nav-clock{font-size:18px}
-html.tv #hero,html.tv .arch-sill{display:none}      /* nothing between the viewer and the channels */
+html.tv #hero{display:none}      /* nothing between the viewer and the channels */
 html.tv .home-wrap{padding:0 0 50px}
 html.tv .home-section{margin-top:15px}
 html.tv .sec-title{font-size:20px}
@@ -507,6 +468,7 @@ html.exo #vid{visibility:hidden}
 <body>
 <!-- Icons, drawn once and reused with <svg class="ic"><use href="#i-..."/></svg> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cedar" viewBox="0 0 100 100"><path d="M47.1 91C50 83 49.8 59 51.6 16.6L53.4 16.6C55.2 59 55 83 57.9 91ZM14.9 65.3C22.4 57.7 39.3 54.6 52.5 52.8C67.9 52 87.7 55.1 96.5 65.3C85.5 67 70.1 64.8 54.7 69.3C37.5 64.8 24.3 67 14.9 65.3ZM4.5 51C14.1 42.4 35.7 38.8 52.5 37.5C66.2 38.6 83.9 40.7 91.7 51C81.9 52.9 68.2 50.5 54.7 55.3C33.3 50.5 16.5 52.9 4.5 51ZM19.7 37.3C26.3 28.6 41 25.6 52.5 24.8C67.1 25.5 85.8 27.3 94.1 37.3C83.7 39 69.1 36.8 54.7 41.3C39.4 36.8 27.9 39 19.7 37.3ZM22.9 25.6C28.8 17.1 42.1 14.2 52.5 14.1C60.9 15.2 71.7 18.7 76.5 25.6C70.5 27.1 62.1 25.1 54.7 29.3C40.7 25.1 30.3 27.1 22.9 25.6ZM37.3 16.1C40.3 10.6 47.2 7.5 52.5 7.1C59.5 7.3 68.5 9.1 72.5 16.1C67.5 17.3 60.5 15.7 54.7 19C46.4 15.7 41.1 17.3 37.3 16.1Z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.2v15.6c0 .8.9 1.3 1.6.8l11.6-7.8c.6-.4.6-1.2 0-1.6L8.6 3.4C7.9 2.9 7 3.4 7 4.2z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.6" height="16" rx="1.3"/><rect x="13.9" y="4" width="4.6" height="16" rx="1.3"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><rect x="4" y="5" width="3" height="14" rx="1.2"/><path d="M20 6.1v11.8c0 .8-.9 1.3-1.6.8L9.6 12.8a1 1 0 0 1 0-1.6l8.8-5.9c.7-.5 1.6 0 1.6.8z"/></symbol>
@@ -525,7 +487,7 @@ html.exo #vid{visibility:hidden}
 
 <!-- TOP BAR -->
 <div id="nav">
-  <div class="nav-brand"><div class="logo-icon">ل</div><div class="logo-text">Libnan TV</div></div>
+  <div class="nav-brand"><svg class="logo-icon" aria-hidden="true"><use href="#i-cedar"/></svg><div class="logo-text">Libnan TV</div></div>
   <button class="nt on" onclick="go('home')">Home</button>
   <button class="nt" onclick="go('ch')">Channels <span class="nb" id="nb-ch">0</span></button>
   <button class="nt" id="nav-play" onclick="go('player')" style="display:none">Now playing</button>
@@ -538,9 +500,8 @@ html.exo #vid{visibility:hidden}
 <div class="sc on" id="sc-home">
   <div class="home-wrap">
 
-    <!-- The arcade: five arched windows, one channel in each. Built by renderHero() from HERO_IDS. -->
-    <div id="hero"></div>
-    <div class="arch-sill"></div>
+    <!-- Mount Lebanon at dusk (assets/mount-lebanon.svg); the first row of channels stands on its foothills -->
+    <div id="hero" aria-hidden="true"></div>
 
     <div class="home-sections">
 
@@ -1486,7 +1447,7 @@ var CH = [
 <script>
 // ═══════════════════════════════════════════════════════════
 // LIBNAN TV — APPLICATION ENGINE
-// Home rows, the arcade, channel grid + search/filters, and the
+// Home rows, channel grid + search/filters, and the
 // player with automatic source failover. Handlers are
 // global so the inline onclick="" attributes resolve.
 // ═══════════════════════════════════════════════════════════
@@ -1548,9 +1509,6 @@ var LOAD_TIMEOUT = 10000;   // a source gets this long to answer with a playlist
 var START_TIMEOUT = 16000;  // ... and this long again to show its first picture
 var STALL_SECS   = 12;      // a frozen picture for this long switches source
 
-// The five arched windows on the home page, left to right. The middle one is the
-// tallest; phones show the middle three.
-var HERO_IDS = ['otv-lb', 'lbc', 'aljadeed', 'mtv-lb', 'teleliban'];
 
 // Filter pills: [category id, label]. Pills with no channels are skipped.
 var CATS = [
@@ -1763,7 +1721,6 @@ function sideItem(c) {
 
 // ─── home ──────────────────────────────────────────────────
 function renderHome() {
-  renderHero();
   var html = '';
   HOME_ROWS.forEach(function (r, i) {
     // The home rows only carry channels expected to play; ones with no working source
@@ -1793,19 +1750,6 @@ function renderFavs() {
   if (!arr.length) { sec.style.display = 'none'; return; }
   sec.style.display = '';
   $('fav-row').innerHTML = arr.map(function (c) { return rowCard(c, 'fav'); }).join('');
-}
-
-// ─── the arcade: five windows, one channel in each ─────────
-function renderHero() {
-  var hero = $('hero'); if (!hero) return;
-  var picks = HERO_IDS.map(byId).filter(Boolean).filter(isLive);
-  // a window never opens onto a channel that is down: fill the gap with the next one that works
-  liveFirst(LIST).forEach(function (c) { if (picks.length < 5 && picks.indexOf(c) < 0) picks.push(c); });
-  hero.innerHTML = picks.slice(0, 5).map(function (c) {
-    return '<button class="arch" data-id="' + c.id + '" onclick="play(\'' + c.id + '\')" aria-label="Watch ' + esc(c.name) + '">' +
-      '<span class="arch-logo">' + logoImg(c, '') + '<span class="arch-ph">' + esc(shortName(c.name)) + '</span></span>' +
-      '<span class="arch-name"><span>' + esc(c.name) + '</span>' + (c.ar ? '<span class="ar">' + esc(c.ar) + '</span>' : '') + '</span></button>';
-  }).join('');
 }
 
 // ─── channels screen ───────────────────────────────────────
@@ -2445,7 +2389,7 @@ function restoreFocus() {
   if (!lastInputKey || curScreen === 'player') return;
   var c = LIST[playIdx], root = $(curScreen === 'ch' ? 'sc-ch' : 'sc-home'), el = null;
   if (c && root) root.querySelectorAll('[data-id="' + c.id + '"]').forEach(function (x) {
-    if (visible(x) && (!el || el.classList.contains('arch'))) el = x;
+    if (!el && visible(x)) el = x;
   });
   if (el) focusEl(el);
 }
@@ -2493,7 +2437,7 @@ function navCandidates() {
   } else if (curScreen === 'ch') {
     sel = '#nav .nt, #sq, #cat-pills .pill, #ch-grid .ch-card';
   } else {
-    sel = '#nav .nt, #hero .arch, #sc-home .sec-more, #sc-home .row-card, #sc-home .rw-card';
+    sel = '#nav .nt, #sc-home .sec-more, #sc-home .row-card, #sc-home .rw-card';
   }
   var out = [];
   document.querySelectorAll(sel).forEach(function (el) { if (visible(el)) out.push(el); });
@@ -2524,8 +2468,7 @@ function defaultFocus(list) {
   if (curScreen === 'player') pick = $('perr').classList.contains('on') ? $('err-next') : $('pbtn-play');
   else if (curScreen === 'ch') pick = document.querySelector('#ch-grid .ch-card');
   else {
-    pick = document.querySelector('#hero .arch:nth-child(3)');
-    if (!pick || !visible(pick)) pick = document.querySelector('#sc-home .rw-card, #sc-home .row-card');
+    pick = document.querySelector('#sc-home .rw-card, #sc-home .row-card');
   }
   return (pick && list.indexOf(pick) >= 0) ? pick : list[0];
 }
