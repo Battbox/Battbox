@@ -11,6 +11,7 @@ on:
       - 'android-app/**'
       - 'libnan-tv.html'
       - 'apk/**'
+      - 'assets/**'
       - 'scripts/tv_smoke_test.sh'
       - 'scripts/check_compat.py'
       - '.github/workflows/build-apk.yml'

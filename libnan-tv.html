@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="Libnan TV — Free live Arabic television. Lebanon, Iraq, Palestine, Syria, Gulf, News and more. No subscription required.">
-<meta name="theme-color" content="#00d97e">
+<meta name="theme-color" content="#0f231d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,897 +12,524 @@
 <!-- Stream servers often reject requests that name another website as the referrer. Send none. -->
 <meta name="referrer" content="no-referrer">
 <title>Libnan TV — Live Arabic Television</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="assets/libnan-tv.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/readex-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://i.imgur.com">
 <style>
+/* ═══════════════════════════════════════════════════════════
+   LIBNAN TV — LOOK
+   Cedar at night: a deep green room, limestone lettering, and one
+   warm colour (saffron) that always means "you are here" or "press this".
+   Roof-tile red is only ever used for "live" and for closing.
+   The arched window is the one flourish; everything else stays plain.
+   Old TV browsers: no inset / aspect-ratio / :has() / color-mix() —
+   scripts/check_compat.py checks this file in the build.
+   ═══════════════════════════════════════════════════════════ */
+@font-face{
+  font-family:'Readex Pro';font-weight:160 700;font-display:swap;
+  src:url(assets/readex-pro-latin-wght-normal.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD
+}
+@font-face{
+  font-family:'Readex Pro';font-weight:160 700;font-display:swap;
+  src:url(assets/readex-pro-arabic-wght-normal.woff2) format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC
+}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#080a0d;
-  --bg2:#0d1117;
-  --bg3:#111820;
-  --surface:#141c26;
-  --surface2:#1a2535;
-  --border:#1e2d3d;
-  --green:#00d97e;
-  --green2:#00b869;
-  --green-glow:rgba(0,217,126,0.15);
-  --red:#e63946;
-  --red-glow:rgba(230,57,70,0.2);
-  --gold:#f4b942;
-  --white:#f0f4f8;
-  --muted:#6b7f96;
-  --text:#cdd9e5;
-  --font:'Outfit',sans-serif;
+  --cedar:#0f231d;          /* the room */
+  --cedar-deep:#0a1914;     /* bars and panels */
+  --plate:#1b372e;          /* what a logo sits on */
+  --plate-up:#27493d;       /* buttons, raised things */
+  --line:#2c4d41;
+  --stone:#f5eddd;          /* lettering */
+  --sage:#a3baae;           /* quiet lettering */
+  --saffron:#ffc33c;
+  --saffron-deep:#f0ab16;
+  --ink:#1d1603;            /* lettering on saffron */
+  --tile:#e8583a;           /* live, close */
+  --edge:32px;              /* left/right margin of every screen */
+  --font:'Readex Pro','Segoe UI',Roboto,'Noto Sans Arabic',Tahoma,sans-serif;
 }
-html,body{height:100%;background:var(--bg);color:var(--white);font-family:var(--font);overflow:hidden}
+html,body{height:100%;background:var(--cedar);color:var(--stone);font-family:var(--font);font-size:15px;line-height:1.35;overflow:hidden}
+button,input{font-family:inherit}
+button,.row-card,.rw-card,.ch-card,.side-ch-item{-webkit-tap-highlight-color:transparent}
 /* 100dvh keeps the phone address bar off the page; the 100vh before it is for
    older TV browser engines (before Chrome 108) that do not know dvh at all */
 #app{display:flex;flex-direction:column;height:100vh;height:100dvh}
-::-webkit-scrollbar{width:3px;height:3px}
-::-webkit-scrollbar-thumb{background:#1e2d3d;border-radius:2px}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.ar{font-family:var(--font);direction:rtl;unicode-bidi:isolate}
+.ic{width:1.5em;height:1.5em;display:block;fill:currentColor;pointer-events:none}
 
-/* ─── HEADER ─── */
-#hdr{
-  height:58px;flex-shrink:0;display:flex;align-items:center;
-  justify-content:space-between;padding:0 20px;
-  background:linear-gradient(to bottom,rgba(8,10,13,0.98),rgba(8,10,13,0.7));
-  border-bottom:1px solid var(--border);
-  position:relative;z-index:100;
-  backdrop-filter:blur(12px);
-}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-icon{
-  width:34px;height:34px;border-radius:9px;
-  background:linear-gradient(135deg,var(--green),#007a45);
-  display:flex;align-items:center;justify-content:center;
-  font-size:15px;font-weight:900;color:#000;
-  box-shadow:0 0 18px var(--green-glow);
-  letter-spacing:-0.5px;
-  font-family:'Cairo',sans-serif;
-}
-.logo-text{font-size:19px;font-weight:900;letter-spacing:-0.5px;color:var(--white)}
-.logo-text span{color:var(--green)}
-.logo-sub{font-size:8px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-top:1px}
-.hdr-right{display:flex;align-items:center;gap:12px}
-.clock{font-size:14px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:1px}
-.live-pill{
-  display:flex;align-items:center;gap:5px;
-  background:var(--red-glow);border:1px solid rgba(230,57,70,0.3);
-  border-radius:20px;padding:4px 10px;
-  font-size:9px;font-weight:700;color:var(--red);letter-spacing:1.5px
-}
-.dot{width:5px;height:5px;border-radius:50%;animation:blink 1.4s infinite}
-.dot-red{background:var(--red);box-shadow:0 0 6px var(--red)}
-.dot-green{background:var(--green);box-shadow:0 0 6px var(--green)}
-.dot-amber{background:var(--gold)}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
-
-/* ─── NAV ─── */
+/* ─── TOP BAR ─── */
 #nav{
-  height:44px;flex-shrink:0;display:flex;align-items:stretch;
-  padding:0 20px;background:var(--bg2);
-  border-bottom:1px solid var(--border);overflow-x:auto;gap:2px
+  height:64px;flex-shrink:0;display:flex;align-items:stretch;gap:4px;
+  padding:0 var(--edge);background:var(--cedar-deep);
+  padding-top:env(safe-area-inset-top,0px);
+  height:calc(64px + env(safe-area-inset-top,0px));
 }
-#nav::-webkit-scrollbar{display:none}
+.nav-brand{display:flex;align-items:center;gap:11px;margin-right:24px;flex-shrink:0}
+.logo-icon{
+  width:32px;height:40px;border-radius:16px 16px 4px 4px;flex-shrink:0;
+  background:var(--saffron);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-size:21px;font-weight:700;line-height:1;padding-bottom:3px;
+}
+.logo-text{font-size:20px;font-weight:600;letter-spacing:-0.3px;white-space:nowrap}
 .nt{
-  flex-shrink:0;padding:0 16px;background:none;border:none;
-  border-bottom:2px solid transparent;
-  color:var(--muted);font-size:12px;font-weight:600;
-  cursor:pointer;white-space:nowrap;
-  transition:color 0.2s,border-color 0.2s;
-  font-family:var(--font);letter-spacing:0.3px
+  flex-shrink:0;padding:3px 16px 0;background:none;border:none;
+  border-bottom:3px solid transparent;border-radius:0;
+  color:var(--sage);font-size:16px;font-weight:500;
+  cursor:pointer;white-space:nowrap
 }
-.nt:hover{color:var(--text)}
-.nt.on{color:var(--green);border-bottom-color:var(--green)}
-.nb{
-  background:var(--surface);border-radius:4px;
-  padding:1px 5px;font-size:10px;margin-left:4px;color:var(--muted)
-}
-.nt.on .nb{background:rgba(0,217,126,0.12);color:var(--green)}
+.nt:hover{color:var(--stone)}
+.nt.on{color:var(--stone);border-bottom-color:var(--saffron)}
+.nb{color:var(--sage);font-weight:400;font-size:14px;margin-left:5px;font-variant-numeric:tabular-nums}
+.nav-clock{margin-left:auto;align-self:center;font-size:16px;color:var(--sage);font-variant-numeric:tabular-nums;flex-shrink:0}
 
-/* ─── BODY ─── */
+/* ─── SCREENS ─── */
 #body{flex:1;overflow:hidden;position:relative}
 .sc{display:none;position:absolute;top:0;right:0;bottom:0;left:0;overflow-y:auto}
 .sc.on{display:block}
 .sc-flex{display:none;position:absolute;top:0;right:0;bottom:0;left:0}
 .sc-flex.on{display:flex}
 
-/* ─── HOME ─── */
-.home-wrap{padding-bottom:30px}
-
-/* Hero Carousel */
+/* ─── HOME: the arcade ───
+   Five windows on the same evening sea; each one is a channel. The horizon
+   lines up across all of them, so they read as one view through five arches. */
+.home-wrap{padding-bottom:44px}
 #hero{
-  position:relative;height:320px;overflow:hidden;
-  background:var(--bg);
-  flex-shrink:0;
+  display:flex;align-items:flex-end;gap:14px;
+  padding:26px var(--edge) 0;height:330px;
 }
-.hero-slide{
-  position:absolute;top:0;right:0;bottom:0;left:0;
-  display:flex;align-items:flex-end;
-  padding:30px 28px;
-  opacity:0;transition:opacity 0.7s ease;
-  pointer-events:none;
+.arch{
+  flex:1 1 0;min-width:0;height:214px;position:relative;overflow:hidden;
+  border:none;border-radius:500px 500px 0 0;cursor:pointer;color:var(--stone);
+  background-color:#183f49;
+  background-image:linear-gradient(to top,
+    #0c2c33 0,#154550 61px,
+    #ffd98a 62px,#f59a45 72px,#c96b4a 104px,#5d5a66 150px,#24505d 200px,#123640 300px);
+  background-repeat:no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
 }
-.hero-slide.active{opacity:1;pointer-events:all}
-.hero-bg{
-  position:absolute;top:0;right:0;bottom:0;left:0;
-  background-size:cover;background-position:center;
-  filter:blur(0px);
-  transition:transform 8s ease;
+.arch:nth-child(2),.arch:nth-child(4){height:258px}
+.arch:nth-child(3){height:304px}
+.arch-logo{
+  position:absolute;left:12%;right:12%;top:26%;bottom:74px;
+  display:flex;align-items:center;justify-content:center
 }
-.hero-slide.active .hero-bg{transform:scale(1.04)}
-.hero-grad{
-  position:absolute;top:0;right:0;bottom:0;left:0;
-  background:linear-gradient(
-    to right,
-    rgba(8,10,13,0.97) 0%,
-    rgba(8,10,13,0.8) 40%,
-    rgba(8,10,13,0.3) 70%,
-    rgba(8,10,13,0.1) 100%
-  ),linear-gradient(to top,rgba(8,10,13,0.95) 0%,transparent 50%)
-}
-.hero-content{position:relative;z-index:2;max-width:420px}
-.hero-cat{
-  font-size:9px;font-weight:700;letter-spacing:2px;
-  text-transform:uppercase;color:var(--green);
-  margin-bottom:8px;display:flex;align-items:center;gap:6px
-}
-.hero-cat::before{content:'';width:18px;height:2px;background:var(--green);border-radius:1px}
-.hero-title{
-  font-size:28px;font-weight:900;line-height:1.1;
-  color:var(--white);margin-bottom:6px;
-  letter-spacing:-0.5px
-}
-.hero-sub{font-size:12px;color:rgba(205,217,229,0.7);margin-bottom:16px;line-height:1.5}
-.hero-btns{display:flex;gap:10px;align-items:center}
-.btn-watch{
-  display:flex;align-items:center;gap:7px;
-  background:var(--green);color:#000;
-  border:none;border-radius:8px;padding:9px 18px;
-  font-size:12px;font-weight:800;cursor:pointer;
-  font-family:var(--font);letter-spacing:0.3px;
-  transition:background 0.2s,transform 0.1s;
-  box-shadow:0 0 20px var(--green-glow)
-}
-.btn-watch:hover{background:var(--green2);transform:translateY(-1px)}
-.btn-watch:active{transform:translateY(0)}
-.btn-info{
-  background:rgba(240,244,248,0.08);border:1px solid rgba(240,244,248,0.15);
-  color:var(--text);border-radius:8px;padding:9px 16px;
-  font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font);
-  transition:background 0.2s
-}
-.btn-info:hover{background:rgba(240,244,248,0.14)}
-.play-icon{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:9px solid #000}
+.arch-logo img{max-width:100%;max-height:100%;width:78%;height:78%;object-fit:contain}
+.arch-ph{font-size:18px;font-weight:600;text-align:center;line-height:1.2}
+.arch-name{height:61px;display:flex;flex-direction:column;justify-content:center;font-size:15px;font-weight:600;line-height:1.3;max-width:100%;padding:0 8px;text-align:center}
+.arch-name>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.arch-name .ar{font-size:13px;line-height:1.7;font-weight:400;opacity:0.85}
+.arch-sill{height:9px;margin:0 calc(var(--edge) - 8px);background:var(--stone);border-radius:2px}
+.arch:hover{filter:brightness(1.12)}
 
-/* Carousel dots */
-#hero-dots{
-  position:absolute;bottom:14px;right:20px;
-  display:flex;gap:5px;z-index:10
-}
-.hdot{
-  width:6px;height:6px;border-radius:3px;
-  background:rgba(240,244,248,0.25);
-  cursor:pointer;transition:all 0.3s
-}
-.hdot.on{width:20px;background:var(--green)}
-
-/* Hero logo badge */
-.hero-logo-badge{
-  position:absolute;top:20px;right:20px;z-index:10;
-  width:64px;height:64px;border-radius:12px;
-  background:rgba(13,17,23,0.85);
-  border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  backdrop-filter:blur(8px);overflow:hidden
-}
-.hero-logo-badge img{width:52px;height:52px;object-fit:contain}
-.hero-logo-badge .hero-logo-text{
-  font-size:11px;font-weight:800;color:var(--white);
-  text-align:center;padding:4px;line-height:1.2
-}
-
-/* ─── SECTION ROWS ─── */
-.home-sections{padding:0 0 20px}
-.home-section{margin-bottom:6px}
-.sec-head{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:18px 20px 10px
-}
-.sec-title{
-  font-size:13px;font-weight:700;
-  display:flex;align-items:center;gap:8px;
-  color:var(--white);letter-spacing:0.2px
-}
-.sec-bar{width:3px;height:14px;background:var(--green);border-radius:2px;flex-shrink:0}
-.sec-bar.red{background:var(--red)}
-.sec-bar.gold{background:var(--gold)}
+/* ─── ROWS ─── */
+.home-section{margin-top:26px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 var(--edge)}
+.sec-title{font-size:20px;font-weight:600;display:flex;align-items:baseline;gap:12px;letter-spacing:-0.2px}
+.sec-title .ar{font-size:18px;font-weight:400;color:var(--sage);letter-spacing:0}
 .sec-more{
-  font-size:11px;color:var(--green);cursor:pointer;
-  background:none;border:none;font-family:var(--font);
-  font-weight:600;opacity:0.8;
-  transition:opacity 0.2s
+  flex-shrink:0;white-space:nowrap;
+  font-size:14px;font-weight:500;color:var(--saffron);cursor:pointer;
+  background:none;border:none;padding:6px 8px;margin-right:-8px;border-radius:6px
 }
-.sec-more:hover{opacity:1}
-.ch-row{
-  display:flex;gap:10px;overflow-x:auto;
-  padding:0 20px 8px;
-}
-.ch-row::-webkit-scrollbar{display:none}
-.empty-msg{color:var(--muted);font-size:12px;padding:8px 20px}
+.sec-more:hover{text-decoration:underline}
+.ch-row{display:flex;gap:16px;overflow-x:auto;padding:12px var(--edge) 6px}
+.ch-row::-webkit-scrollbar,.pills::-webkit-scrollbar,#nav::-webkit-scrollbar{display:none}
+.empty-msg{color:var(--sage);font-size:15px;padding:8px 0}
 
-/* ─── CHANNEL CARDS (row) ─── */
-.row-card{
-  flex-shrink:0;width:130px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;overflow:hidden;
-  cursor:pointer;
-  transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s;
-  position:relative
+/* ─── CHANNEL TILES ─── one plate for the logo, the names under it */
+.row-card,.rw-card{flex-shrink:0;width:164px;cursor:pointer;outline:none}
+.ch-card{cursor:pointer;outline:none;min-width:0}
+.rc-art,.rw-art,.card-art{
+  height:98px;border-radius:10px;background:var(--plate);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden
 }
-.row-card:hover{
-  transform:translateY(-4px) scale(1.02);
-  border-color:var(--green);
-  box-shadow:0 8px 30px rgba(0,0,0,0.5),0 0 20px var(--green-glow)
+.card-art{height:104px}
+.rc-art-bg,.card-art-bg{position:absolute;top:0;right:0;bottom:0;left:0}
+.rc-logo,.rw-logo,.card-logo{width:72%;height:62%;object-fit:contain;position:relative;z-index:1}
+/* a hairline of light so dark logos stay readable on the dark plate */
+.rc-logo,.card-logo,.rw-logo,.arch-logo img,.side-ch-logo img{filter:drop-shadow(0 0 1px rgba(255,255,255,0.75))}
+.rc-logo-ph,.rw-logo-ph,.card-label{
+  font-size:15px;font-weight:600;line-height:1.25;color:var(--stone);
+  position:relative;z-index:1;text-align:center;padding:0 10px
 }
-.row-card:active{transform:scale(0.97)}
-.rc-art{
-  height:72px;display:flex;align-items:center;
-  justify-content:center;position:relative;overflow:hidden
-}
-.rc-art-bg{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0.25}
-.rc-logo{
-  width:86px;height:44px;object-fit:contain;
-  position:relative;z-index:1;
-  filter:drop-shadow(0 2px 8px rgba(0,0,0,0.6))
-}
-.rc-logo-ph{
-  font-size:11px;font-weight:800;
-  color:rgba(255,255,255,0.85);
-  position:relative;z-index:1;
-  letter-spacing:0.5px;text-align:center;padding:0 6px
-}
-.rc-live-dot{
-  position:absolute;top:6px;left:6px;z-index:3;
-  width:7px;height:7px;border-radius:50%;
-  background:#333;
-}
-.rc-live-dot.ok{background:var(--green);box-shadow:0 0 6px var(--green)}
-.rc-live-dot.bad{background:var(--red);box-shadow:0 0 4px var(--red)}
-.rc-info{padding:7px 9px 8px}
-.rc-name{font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--white)}
-.rc-cat{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-top:1px}
+.has-logo .rc-logo-ph,.has-logo .rw-logo-ph,.has-logo .card-label,
+.has-logo .arch-ph,.side-ch-logo.has-logo span{display:none}
+/* a logo still on its way: kept in the layout (so lazy-loading sees it) but invisible */
+img.logo-wait{position:absolute!important;opacity:0!important;pointer-events:none}
+/* nearly-black logos: light plate, but only once the logo is there (until then the name is light) */
+.has-logo .lite,.side-ch-logo.lite.has-logo{background:#e9dfca !important}
+.dim .has-logo .lite{opacity:0.25}
+.rc-info,.rw-info,.card-body{padding:8px 2px 0}
+.rc-name,.rw-name,.card-name{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* tall lines: Arabic hangs its dots well below the baseline and overflow:hidden would cut them off */
+.rc-cat,.rw-time,.card-cat{font-size:13px;line-height:1.75;color:var(--sage);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-art,.rw-art,.card-art{transition:transform 0.12s,box-shadow 0.12s}
+.row-card:hover .rc-art,.rw-card:hover .rw-art,.ch-card:hover .card-art{box-shadow:0 0 0 2px var(--sage)}
+.row-card:active .rc-art,.rw-card:active .rw-art,.ch-card:active .card-art{transform:scale(0.97)}
 
-/* Recently watched card variation */
-.rw-card{
-  flex-shrink:0;width:160px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;overflow:hidden;
-  cursor:pointer;
-  transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s;
+/* A working channel needs no badge. One that did not answer is dimmed, with an amber mark. */
+.rc-live-dot,.card-hdot,.side-ch-dot{display:none}
+.rc-live-dot.warn,.card-hdot.warn{
+  display:block;position:absolute;top:9px;left:9px;z-index:3;
+  width:9px;height:9px;border-radius:50%;background:var(--saffron-deep)
 }
-.rw-card:hover{
-  transform:translateY(-4px);
-  border-color:var(--green);
-  box-shadow:0 8px 30px rgba(0,0,0,0.5)
-}
-.rw-art{
-  height:88px;display:flex;align-items:center;
-  justify-content:center;position:relative;overflow:hidden
-}
-.rw-logo{width:108px;height:58px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.6))}
-.rw-logo-ph{font-size:12px;font-weight:800;color:rgba(255,255,255,0.85);position:relative;z-index:1}
-.rw-resume{
-  position:absolute;bottom:0;left:0;right:0;
-  height:3px;background:var(--surface2)
-}
-.rw-resume-fill{height:100%;background:var(--green)}
-.rw-info{padding:7px 10px 9px}
-.rw-name{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rw-time{font-size:10px;color:var(--muted);margin-top:1px}
+.side-ch-dot.warn{display:block;width:8px;height:8px;border-radius:50%;background:var(--saffron-deep);flex-shrink:0}
+.dim .rc-art-bg,.dim .rc-logo,.dim .rc-logo-ph,.dim .card-art-bg,.dim .card-logo,.dim .card-label{opacity:0.4}
+.dim .rc-name,.dim .card-name{color:var(--sage)}
+.card-fav{position:absolute;top:5px;right:9px;z-index:2;font-size:17px;line-height:1.2;color:var(--saffron)}
 
 /* ─── CHANNELS SCREEN ─── */
 #sc-ch{flex-direction:column}
-.toolbar{
-  flex-shrink:0;padding:9px 16px;
-  display:flex;align-items:center;gap:8px;
-  background:var(--bg2);border-bottom:1px solid var(--border);
-  flex-wrap:nowrap
-}
-.search-wrap{position:relative;width:170px;flex-shrink:0}
+.toolbar{flex-shrink:0;padding:14px var(--edge);display:flex;align-items:center;gap:14px}
+.search-wrap{position:relative;width:230px;flex-shrink:0}
 .search-wrap input{
-  width:100%;background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:8px;padding:7px 10px 7px 30px;
-  color:var(--white);font-size:12px;outline:none;
-  font-family:var(--font);transition:border-color 0.2s
+  width:100%;height:42px;background:var(--cedar-deep);
+  border:1px solid var(--line);border-radius:8px;
+  padding:0 12px 0 40px;color:var(--stone);font-size:16px;outline:none
 }
-.search-wrap input:focus{border-color:var(--green)}
-.search-wrap input::placeholder{color:var(--muted)}
-.search-icon{
-  position:absolute;left:8px;top:50%;
-  transform:translateY(-50%);color:var(--muted);
-  font-size:12px;pointer-events:none
-}
-.pills{display:flex;gap:5px;overflow-x:auto;flex:1}
-.pills::-webkit-scrollbar{display:none}
+.search-wrap input::placeholder{color:var(--sage);opacity:1}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--sage);font-size:14px;pointer-events:none}
+.pills{display:flex;gap:6px;overflow-x:auto;flex:1}
 .pill{
-  flex-shrink:0;padding:5px 12px;border-radius:20px;
-  background:var(--surface);border:1px solid var(--border);
-  color:var(--muted);font-size:11px;font-weight:600;
-  cursor:pointer;white-space:nowrap;font-family:var(--font);
-  transition:all 0.15s
+  flex-shrink:0;height:42px;padding:0 15px;border-radius:8px;
+  background:none;border:none;color:var(--sage);
+  font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap
 }
-.pill:hover{border-color:var(--green);color:var(--text)}
-.pill.on{
-  background:rgba(0,217,126,0.1);
-  border-color:rgba(0,217,126,0.4);
-  color:var(--green)
-}
-.grid-wrap{flex:1;overflow-y:auto;padding:14px 16px}
-.ch-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
-  gap:10px
-}
+.pill:hover{color:var(--stone);background:var(--plate)}
+.pill.on{background:var(--saffron);color:var(--ink)}
+.grid-wrap{flex:1;overflow-y:auto;padding:6px var(--edge) 44px}
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:18px 16px}
 
-/* ─── CHANNEL CARD (grid) ─── */
-.ch-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;overflow:hidden;
-  cursor:pointer;
-  transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s
-}
-.ch-card:hover{
-  transform:translateY(-3px);
-  border-color:rgba(0,217,126,0.4);
-  box-shadow:0 8px 24px rgba(0,0,0,0.4),0 0 16px var(--green-glow)
-}
-.ch-card:active{transform:scale(0.97)}
-.card-art{
-  height:80px;display:flex;align-items:center;
-  justify-content:center;position:relative;flex-direction:column;gap:4px;
-  overflow:hidden
-}
-.card-art-bg{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0.2}
-.card-logo{
-  width:108px;height:54px;object-fit:contain;
-  position:relative;z-index:1;
-  filter:drop-shadow(0 2px 10px rgba(0,0,0,0.7))
-}
-.card-label{
-  font-size:11px;font-weight:800;
-  color:rgba(255,255,255,0.9);
-  position:relative;z-index:1;
-  letter-spacing:0.5px;text-shadow:0 1px 4px rgba(0,0,0,0.8);
-  text-align:center;padding:0 6px
-}
-.card-hdot{
-  position:absolute;top:7px;left:7px;z-index:2;
-  width:7px;height:7px;border-radius:50%;background:#333
-}
-.card-hdot.ok{background:var(--green);box-shadow:0 0 6px var(--green)}
-.card-hdot.bad{background:var(--red)}
-.card-body{padding:8px 10px}
-.card-name{
-  font-size:11px;font-weight:700;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  margin-bottom:2px;color:var(--white)
-}
-.card-cat{
-  font-size:9px;color:var(--muted);
-  text-transform:uppercase;letter-spacing:0.5px
-}
-
-/* ─── PLAYER ─── */
-/* Approach: position:fixed covers full viewport.
-   #pv fills the remaining space (all of it on mobile, minus sidebar on desktop).
-   video is position:absolute inside #pv — fills it completely.
-   #ptop and #pbot are position:absolute inside #pv — overlay the video.
-   This is how YouTube, Netflix and every streaming app does it. */
-
+/* ─── PLAYER ───
+   #pv is the picture with its controls; #pside is the channel list.
+   Wide screens: list beside the picture. Phone held upright: list below it.
+   TV and landscape phone: picture only, list slides over it on request. */
 #sc-player{
-  display:none !important;
-  position:fixed;
+  display:none !important;position:fixed;
   top:0;left:0;width:100vw;height:100vh;height:100dvh;
-  z-index:2147483647; /* FIX: Max z-index — stays above mobile browser UI bars */
-  background:#000;
-  flex-direction:row;
+  z-index:2147483647;       /* stays above mobile browser bars */
+  background:#000;flex-direction:row
 }
-#sc-player.on{ display:flex !important; }
-
-/* #pv must be a block with explicit dimensions so absolute children anchor correctly */
-#pv{
-  flex:1;
-  position:relative;
-  background:#000;
-  /* width and height must be defined — flex:1 gives width, height:100% gives height */
-  width:0; /* flex:1 overrides this but needed for min-width calc */
-  height:100%;
-}
-video{
-  position:absolute;
-  top:0;left:0;width:100%;height:100%;
-  object-fit:contain;
-  background:#000;
-}
+#sc-player.on{display:flex !important}
+#pv{flex:1;position:relative;background:#000;width:0;height:100%;overflow:hidden;--pbot-h:86px}
+video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#000}
 #ytc{position:absolute;top:0;left:0;width:100%;height:100%;display:none}
-#ytc iframe{width:100%;height:100%;border:none}
-
-/* Controls overlay the video — anchored inside #pv */
-/* FIX A1: --pbot-h measured dynamically by ResizeObserver in JS below */
-#pv{ --pbot-h:86px; }
 #ptop{
   position:absolute;top:0;left:0;right:0;z-index:20;
-  /* FIX B1: safe-area insets for notched phones */
-  padding-top:calc(12px + env(safe-area-inset-top,0px));
-  padding-left:calc(16px + env(safe-area-inset-left,0px));
-  padding-right:calc(16px + env(safe-area-inset-right,0px));
-  padding-bottom:12px;
-  background:linear-gradient(to bottom,rgba(0,0,0,0.85),transparent);
+  padding:calc(18px + env(safe-area-inset-top,0px)) calc(24px + env(safe-area-inset-right,0px)) 44px calc(24px + env(safe-area-inset-left,0px));
+  background:linear-gradient(to bottom,rgba(6,16,13,0.9),rgba(6,16,13,0));
   display:flex;justify-content:space-between;align-items:flex-start;
-  transition:opacity 0.35s ease,transform 0.35s ease;
+  transition:opacity 0.3s,transform 0.3s
 }
 #pbot{
   position:absolute;bottom:0;left:0;right:0;z-index:20;
-  /* FIX B1: safe-area insets for home-bar devices */
-  padding-top:10px;
-  padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));
-  padding-left:calc(14px + env(safe-area-inset-left,0px));
-  padding-right:calc(14px + env(safe-area-inset-right,0px));
-  background:linear-gradient(to top,rgba(0,0,0,0.9),transparent);
-  transition:opacity 0.35s ease,transform 0.35s ease;
+  padding:12px calc(24px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) calc(24px + env(safe-area-inset-left,0px));
+  background:linear-gradient(to top,rgba(6,16,13,0.95),rgba(6,16,13,0));
+  transition:opacity 0.3s,transform 0.3s
 }
-/* FIX A1: shrink video so bottom controls never overlap the stream */
-#pv:not(.controls-hidden) video,
-#pv:not(.controls-hidden) #ytc{ height:calc(100% - var(--pbot-h)); }
-#pv.controls-hidden video,
-#pv.controls-hidden #ytc{ height:100%; }
+/* the picture shrinks while the controls are up, so they never cover it */
+#pv:not(.controls-hidden) video,#pv:not(.controls-hidden) #ytc{height:calc(100% - var(--pbot-h))}
 #pv.controls-hidden #pbot{opacity:0;transform:translateY(10px);pointer-events:none}
 #pv.controls-hidden #ptop{opacity:0;transform:translateY(-10px);pointer-events:none}
-/* FIX B1: safe-area for error screen close button */
-#perr-close{
-  top:calc(16px + env(safe-area-inset-top,0px));
-  left:calc(16px + env(safe-area-inset-left,0px));
+#p-ch-name{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:20px;font-weight:600}
+#p-ch-ar{font-size:19px;font-weight:400}
+#p-ch-prog{font-size:14px;color:var(--sage);margin-top:3px}
+.live-pill{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:500;flex-shrink:0;padding-top:3px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--tile)}
+.p-btns{display:flex;align-items:center;gap:8px}
+.pbtn{
+  flex:0 1 46px;min-width:0;height:46px;border-radius:10px;border:none;cursor:pointer;
+  background:var(--plate-up);color:var(--stone);font-size:15px;font-weight:600;
+  display:flex;align-items:center;justify-content:center
+}
+.pbtn:hover{background:#345c4e}
+.pbtn.big{flex-basis:62px;background:var(--saffron);color:var(--ink);font-size:17px}
+.pbtn.big:hover{background:var(--saffron-deep)}
+.pbtn.red{color:#ffb3a1}
+.pbtn.fav.on{color:var(--saffron)}
+.p-gap{flex:1}
+#pbtn-quality{font-size:13px;flex-basis:58px}
+
+/* list */
+#pside{width:300px;flex-shrink:0;height:100%;display:flex;flex-direction:column;background:var(--cedar);overflow:hidden}
+.pside-head{padding:20px 20px 12px}
+.pside-ch{font-size:18px;font-weight:600}
+.pside-cat{font-size:14px;color:var(--sage)}
+#pside-up{flex:1;overflow-y:auto;padding:0 10px 20px}
+.side-ch-item{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;cursor:pointer;outline:none}
+.side-ch-item:hover{background:var(--plate)}
+.side-ch-logo{
+  width:60px;height:40px;border-radius:7px;background:var(--plate);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0
+}
+.side-ch-item:hover .side-ch-logo{background:var(--plate-up)}
+.side-ch-logo img{width:46px;height:28px;object-fit:contain}
+.side-ch-logo span{font-size:12px;font-weight:600;color:var(--sage)}
+.side-ch-name{font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* list over the picture */
+#pbtn-list{display:none}
+#sc-player:fullscreen #pside{display:none}
+#sc-player:fullscreen #pbtn-list{display:flex}
+#sc-player.guide #pside{
+  display:flex !important;position:absolute;top:0;right:0;bottom:0;height:auto;
+  width:340px;max-width:80vw;z-index:30;box-shadow:-30px 0 60px rgba(0,0,0,0.6)
 }
 
-/* Desktop sidebar */
-#pside{
-  width:240px;
-  flex-shrink:0;
-  height:100%;
-  display:flex;flex-direction:column;
-  background:var(--bg2);
-  border-left:1px solid var(--border);
-  overflow:hidden;
-}
-
-/* Mobile — no sidebar, video takes full width */
-@media(max-width:768px){
-  #pside{ display:none !important; }
-}
-@media(max-width:900px) and (orientation:landscape){
-  #pside{ display:none !important; }
-}
-
-
+/* loading */
 #pld{
   display:none;position:absolute;top:0;right:0;bottom:0;left:0;
-  background:rgba(8,10,13,0.85);
-  align-items:center;justify-content:center;
-  flex-direction:column;gap:12px;z-index:20;
-  backdrop-filter:blur(4px)
+  background:rgba(10,25,20,0.82);
+  align-items:center;justify-content:center;flex-direction:column;gap:16px;z-index:15
 }
 #pld.on{display:flex}
-.spn{
-  width:36px;height:36px;
-  border:3px solid var(--border);
-  border-top-color:var(--green);
-  border-radius:50%;
-  animation:spin 0.8s linear infinite
-}
+.spn{width:40px;height:40px;border:4px solid var(--line);border-top-color:var(--saffron);border-radius:50%;animation:spin 0.9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.spt{font-size:11px;color:var(--green);font-weight:600;letter-spacing:0.5px}
+.spt{font-size:15px;color:var(--stone)}
 
+/* nothing answered */
 #perr{
-  display:none;position:absolute;top:0;right:0;bottom:0;left:0;
-  background:var(--bg);
-  flex-direction:column;align-items:center;
-  justify-content:center;gap:12px;padding:28px;
-  text-align:center;z-index:25
+  display:none;position:absolute;top:0;right:0;bottom:0;left:0;background:var(--cedar);
+  flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:28px;text-align:center;z-index:25
 }
 #perr.on{display:flex}
-/* Always-visible close button on error screen */
 #perr-close{
-  position:absolute;top:16px;left:16px;
-  background:rgba(230,57,70,0.12);
-  border:1px solid rgba(230,57,70,0.3);
-  color:var(--red);
-  width:44px;height:44px;border-radius:10px;
-  font-size:20px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--font);font-weight:700;
-  transition:background 0.15s;
-  -webkit-tap-highlight-color:transparent;
+  position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:calc(16px + env(safe-area-inset-left,0px));
+  width:46px;height:46px;border-radius:10px;border:none;cursor:pointer;
+  background:var(--plate-up);color:#ffb3a1;font-size:15px;
+  display:flex;align-items:center;justify-content:center
 }
-#perr-close:hover,#perr-close:active{background:rgba(230,57,70,0.28)}
-.err-icon{font-size:32px}
-.err-title{font-size:15px;font-weight:800;color:var(--red)}
-.err-body{font-size:11px;color:var(--muted);max-width:220px;line-height:1.6}
-.err-nav{display:flex;gap:10px;margin-top:4px}
-.err-nav-btn{
-  display:flex;align-items:center;gap:7px;
-  padding:10px 18px;border-radius:9px;border:none;cursor:pointer;
-  font-size:12px;font-weight:700;font-family:var(--font);
-  transition:all 0.15s
-}
-.err-nav-btn.prev{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
-.err-nav-btn.prev:hover{border-color:var(--green);color:var(--green)}
-.err-nav-btn.next{background:var(--green);color:#000}
-.err-nav-btn.next:hover{background:var(--green2)}
-.err-links{display:flex;flex-direction:column;gap:7px;width:100%;max-width:260px;margin-top:4px}
-.erl{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:9px 13px;border-radius:9px;text-decoration:none;
-  background:var(--surface);border:1px solid var(--border);
-  color:var(--text);font-size:11px;cursor:pointer;font-family:var(--font);
-  transition:border-color 0.2s
-}
-.erl:hover,.erl:focus{border-color:var(--green);outline:none}
-/* TV Remote / D-pad focus styles */
-.ch-card:focus,.row-card:focus,.rw-card:focus,.side-ch-item:focus,
-.pbtn:focus,.pill:focus,.nt:focus,.btn-watch:focus,.btn-info:focus,
-.hdot:focus,.err-nav-btn:focus,.erl:focus{
-  outline:3px solid var(--green);
-  outline-offset:2px;
-  box-shadow:0 0 0 5px rgba(0,217,126,0.18)
-}
+.err-title{font-size:22px;font-weight:600}
+.err-body{font-size:15px;color:var(--sage);max-width:440px;line-height:1.5}
+.err-nav{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.err-nav-btn{height:48px;padding:0 20px;border-radius:10px;border:none;cursor:pointer;font-size:15px;font-weight:500;background:var(--plate-up);color:var(--stone)}
+.err-nav-btn:hover{background:#345c4e}
+.err-nav-btn.next{background:var(--saffron);color:var(--ink)}
+.err-nav-btn.next:hover{background:var(--saffron-deep)}
+.err-links{margin-top:6px}
+.erl{color:var(--sage);font-size:14px;text-underline-offset:3px;padding:8px;border-radius:6px;display:inline-block}
 
-/* Player overlay text */
-#p-ch-name{font-size:14px;font-weight:700;color:var(--green)}
-#p-ch-prog{font-size:10px;color:rgba(205,217,229,0.6);margin-top:2px}
-.prog-bar{
-  height:2px;background:rgba(255,255,255,0.1);
-  border-radius:1px;margin-bottom:9px;overflow:hidden
-}
-.prog-fill{height:100%;background:var(--green);transition:width 1s linear}
-.p-btns{display:flex;align-items:center;gap:7px}
-.pbtn{
-  background:rgba(255,255,255,0.08);
-  border:1px solid rgba(255,255,255,0.06);
-  color:var(--white);width:34px;height:34px;
-  border-radius:8px;cursor:pointer;
-  font-size:12px;display:flex;align-items:center;
-  justify-content:center;font-weight:700;
-  font-family:var(--font);transition:background 0.15s
-}
-.pbtn:hover{background:rgba(255,255,255,0.15)}
-.pbtn.big{
-  background:var(--green);color:#000;
-  width:40px;height:40px;font-size:14px;
-  border:none;box-shadow:0 0 16px var(--green-glow)
-}
-.pbtn.big:hover{background:var(--green2)}
-.pbtn.red{background:rgba(230,57,70,0.12);color:var(--red);border-color:rgba(230,57,70,0.2)}
-.pbtn.blue{color:#4da6ff;background:rgba(77,166,255,0.08);border-color:rgba(77,166,255,0.15)}
-.pbtn.fs{color:var(--green);background:rgba(0,217,126,0.08);border-color:rgba(0,217,126,0.15)}
-
-/* ─── QUALITY SELECTOR ─── */
+/* quality */
 #quality-menu{
-  position:absolute;bottom:58px;right:14px;
-  background:var(--bg2);
-  border:1px solid var(--border);
-  border-radius:10px;
-  overflow:hidden;
-  z-index:50;
-  display:none;
-  min-width:110px;
-  box-shadow:0 8px 28px rgba(0,0,0,0.6);
-  backdrop-filter:blur(10px)
+  position:absolute;bottom:calc(var(--pbot-h) + 14px);right:24px;z-index:50;display:none;
+  min-width:170px;padding:8px;border-radius:12px;background:var(--cedar);
+  box-shadow:0 12px 40px rgba(0,0,0,0.6)
 }
 #quality-menu.on{display:block}
-.qm-title{
-  font-size:9px;font-weight:700;
-  letter-spacing:2px;color:var(--muted);
-  padding:8px 12px 4px;
-  text-transform:uppercase
-}
-.qm-item{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:8px 12px;cursor:pointer;
-  font-size:12px;font-weight:600;color:var(--text);
-  transition:background 0.1s;gap:8px
-}
-.qm-item:hover{background:var(--surface2)}
-.qm-item.active{color:var(--green)}
-.qm-item.active::after{
-  content:'✓';font-size:11px;color:var(--green)
-}
-.qm-badge{
-  font-size:8px;font-weight:700;
-  background:var(--surface2);
-  border-radius:3px;padding:1px 4px;
-  color:var(--muted);letter-spacing:0.5px
-}
+.qm-title{font-size:14px;color:var(--sage);padding:6px 12px 4px}
+.qm-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px;border-radius:7px;cursor:pointer;font-size:15px;outline:none}
+.qm-item:hover{background:var(--plate)}
+.qm-item.active{color:var(--saffron)}
+.qm-item.active::after{content:'✓'}
+.qm-item.alt{color:var(--sage);font-size:14px}
 
-/* Sidebar internals */
-.pside-head{
-  padding:13px 15px 10px;
-  border-bottom:1px solid var(--border);
-  background:linear-gradient(to bottom,rgba(0,217,126,0.04),transparent)
-}
-.pside-ch{font-size:13px;font-weight:700;color:var(--green)}
-.pside-cat{font-size:9px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:0.8px}
-.pside-now{
-  padding:10px 15px;border-bottom:1px solid var(--border);
-  background:rgba(0,119,255,0.02)
-}
-.pside-now-l{
-  font-size:8px;font-weight:700;
-  letter-spacing:2px;color:#4da6ff;margin-bottom:4px
-}
-.pside-now-t{font-size:12px;font-weight:700;margin-bottom:2px}
-.pside-now-s{font-size:10px;color:var(--muted);margin-bottom:6px;direction:ltr;font-variant-numeric:tabular-nums}
-.pside-bar{height:2px;background:var(--border);border-radius:1px;overflow:hidden}
-.pside-bar-f{height:100%;background:#4da6ff;transition:width 1s linear}
-#pside-up{flex:1;overflow-y:auto;padding:10px 15px}
-.pup-label{
-  font-size:8px;font-weight:700;
-  letter-spacing:2px;color:var(--muted);
-  margin-bottom:6px;text-transform:uppercase
-}
-.side-ch-item{
-  display:flex;align-items:center;gap:9px;
-  padding:7px 0;border-bottom:1px solid rgba(30,45,61,0.5);
-  cursor:pointer;transition:opacity 0.15s
-}
-.side-ch-item:hover{opacity:0.8}
-.side-ch-logo{
-  width:28px;height:28px;border-radius:6px;
-  background:var(--surface);
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;flex-shrink:0
-}
-.side-ch-logo img{width:22px;height:22px;object-fit:contain}
-.side-ch-logo span{font-size:8px;font-weight:800;color:var(--muted)}
-.side-ch-name{font-size:11px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
-.side-ch-dot{width:6px;height:6px;border-radius:50%;background:#333;flex-shrink:0}
-.side-ch-dot.ok{background:var(--green);box-shadow:0 0 4px var(--green)}
+/* ─── WHERE YOU ARE ─── one ring, one colour, everywhere */
+.nt:focus,.pill:focus,.sec-more:focus,.pbtn:focus,.err-nav-btn:focus,.erl:focus,#perr-close:focus,.arch:focus{outline:3px solid var(--saffron);outline-offset:3px}
+.nt:focus,.pill:focus{outline-offset:-4px}
+.pill.on:focus{outline-color:var(--ink)}
+.pbtn.big:focus,.err-nav-btn.next:focus{outline-color:var(--stone)}
+.arch:focus{outline:none;box-shadow:inset 0 0 0 5px var(--saffron)}
+#sq:focus{border-color:var(--saffron);box-shadow:0 0 0 1px var(--saffron)}
+.row-card:focus .rc-art,.rw-card:focus .rw-art,.ch-card:focus .card-art{box-shadow:0 0 0 4px var(--saffron)}
+.row-card:focus .rc-name,.rw-card:focus .rw-name,.ch-card:focus .card-name{color:var(--saffron)}
+.side-ch-item:focus,.qm-item:focus{background:var(--saffron);color:var(--ink)}
+/* mouse and touch users did not ask for the ring */
+.nt:focus:not(:focus-visible),.pill:focus:not(:focus-visible),.sec-more:focus:not(:focus-visible),
+.pbtn:focus:not(:focus-visible),.err-nav-btn:focus:not(:focus-visible){outline:none}
+.arch:focus:not(:focus-visible),.row-card:focus:not(:focus-visible) .rc-art,
+.rw-card:focus:not(:focus-visible) .rw-art,.ch-card:focus:not(:focus-visible) .card-art{box-shadow:none}
+.row-card:focus:not(:focus-visible) .rc-name,.rw-card:focus:not(:focus-visible) .rw-name,
+.ch-card:focus:not(:focus-visible) .card-name{color:inherit}
 
-/* TOAST */
+/* ─── MESSAGE ─── */
 #toast{
-  position:fixed;bottom:16px;left:50%;
-  transform:translateX(-50%) translateY(70px);
-  background:var(--surface2);
-  border:1px solid var(--border);
-  border-radius:10px;padding:9px 16px;
-  font-size:11px;color:var(--text);
-  z-index:2147483647; /* FIX B2: above fullscreen player */
-  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
-  white-space:nowrap;pointer-events:none;
-  box-shadow:0 8px 24px rgba(0,0,0,0.5)
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
+  background:var(--stone);color:#14251f;font-size:15px;font-weight:500;
+  border-radius:10px;padding:12px 20px;max-width:92vw;
+  z-index:2147483647;transition:transform 0.25s;pointer-events:none
 }
 #toast.on{transform:translateX(-50%) translateY(0)}
 
-/* FULLSCREEN */
-/* Fullscreen — hide sidebar */
-#sc-player:fullscreen #pside,
-#sc-player:-webkit-full-screen #pside{display:none}
-
-/* Home screen mobile */
-@media(max-width:600px){
-  #hero{height:260px}
-  .hero-title{font-size:22px}
-  .clock{display:none}
-}
+/* ─── LARGE DESKTOP ─── */
 @media(min-width:1200px){
-  .ch-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
-  #hero{height:380px}
+  :root{--edge:44px}
+  .row-card,.rw-card{width:184px}
+  .rc-art,.rw-art{height:110px}
+  .ch-grid{grid-template-columns:repeat(auto-fill,minmax(184px,1fr))}
+  .card-art{height:112px}
 }
-/* ═══════════════════════════════════════════════════════════
-   v4 — logos, Arabic names, real status dots, favourites,
-   TV-remote focus
-   ═══════════════════════════════════════════════════════════ */
-.ar{font-family:'Cairo',var(--font);direction:rtl;unicode-bidi:isolate}
-
-/* Channel logos. The faint white halo keeps dark logos readable on the dark UI. */
-.rc-logo,.card-logo,.rw-logo,.hero-logo-badge img,.side-ch-logo img{
-  filter:drop-shadow(0 0 1px rgba(255,255,255,0.6)) drop-shadow(0 2px 8px rgba(0,0,0,0.6))
-}
-.has-logo .rc-logo-ph,.has-logo .rw-logo-ph,.has-logo .card-label,
-.has-logo .hero-logo-text,.side-ch-logo.has-logo span{display:none}
-/* a logo still on its way: kept in the layout (so lazy-loading sees it) but invisible */
-img.logo-wait{position:absolute!important;opacity:0;pointer-events:none}
-
-/* Status dot: green = a source was verified by last night's check, amber = none answered */
-.rc-live-dot.warn,.card-hdot.warn,.side-ch-dot.warn{background:var(--gold);box-shadow:none}
-.dim .rc-art,.dim .card-art,.dim .rw-art{opacity:0.45}
-.dim .rc-name,.dim .card-name{color:var(--muted)}
-
-.rc-cat,.card-cat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rc-cat .ar,.card-cat .ar{font-size:11px;text-transform:none;letter-spacing:0;color:var(--text)}
-.card-fav{
-  position:absolute;top:4px;right:7px;z-index:2;
-  font-size:13px;color:var(--gold);text-shadow:0 1px 4px rgba(0,0,0,0.85)
-}
-.pill.fav{color:var(--gold)}
-.pill.fav.on{background:rgba(244,185,66,0.12);border-color:rgba(244,185,66,0.45);color:var(--gold)}
-
-/* Player */
-#p-ch-name{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-#p-ch-ar{font-size:14px;font-weight:700;color:rgba(240,244,248,0.85)}
-.pbtn.fav{color:var(--gold);font-size:15px}
-.pbtn.fav.on{background:rgba(244,185,66,0.2);border-color:rgba(244,185,66,0.5)}
-.err-nav{flex-wrap:wrap;justify-content:center}
-.err-nav-btn.retry{background:rgba(77,166,255,0.1);color:#4da6ff;border:1px solid rgba(77,166,255,0.3)}
-.err-nav-btn.retry:hover{background:rgba(77,166,255,0.2)}
-.err-body{max-width:260px}
-.qm-item:focus{outline:none;background:var(--surface2);color:var(--green)}
-.side-ch-item:focus{outline-offset:-2px}
-.sec-more:focus,#sq:focus,.qm-item:focus-visible{
-  outline:3px solid var(--green);outline-offset:2px
-}
-
-/* Mouse and touch users don't need the big remote-control focus ring */
-.ch-card:focus:not(:focus-visible),.row-card:focus:not(:focus-visible),
-.rw-card:focus:not(:focus-visible),.side-ch-item:focus:not(:focus-visible),
-.pbtn:focus:not(:focus-visible),.pill:focus:not(:focus-visible),
-.nt:focus:not(:focus-visible),.btn-watch:focus:not(:focus-visible),
-.btn-info:focus:not(:focus-visible),.err-nav-btn:focus:not(:focus-visible){
-  outline:none;box-shadow:none
-}
-.row-card:focus-visible,.rw-card:focus-visible,.ch-card:focus-visible{
-  transform:translateY(-3px) scale(1.03);border-color:var(--green)
-}
-
-/* Scrolling strips clip an outside ring, so draw it inside on tabs and pills */
-.nt:focus{outline-offset:-4px}
-.pill:focus{outline-offset:-2px}
-/* room above each row so a focused or hovered card is not cut off */
-.ch-row{padding-top:8px}
-.sec-head{padding-bottom:2px}
-
-/* TVs and landscape phones are short: give the rows more of the screen */
+/* ─── SHORT WINDOWS (landscape phones, small laptops) ─── */
 @media(max-height:600px){
-  #hero{height:210px}
-  .hero-slide{padding:18px 24px}
-  .hero-sub{display:none}
-  .hero-title{margin-bottom:12px}
-  .hero-logo-badge{top:14px}
+  #hero{height:236px;padding-top:16px}
+  .arch{height:158px}
+  .arch:nth-child(2),.arch:nth-child(4){height:190px}
+  .arch:nth-child(3){height:220px}
+  .arch-logo{top:24%;bottom:68px}
+}
+/* ─── PHONES ─── */
+@media(max-width:700px){
+  :root{--edge:16px}
+  #nav{height:56px;height:calc(56px + env(safe-area-inset-top,0px));gap:0}
+  .nav-brand{margin-right:auto;gap:9px}
+  .logo-icon{width:27px;height:34px;font-size:18px}
+  .logo-text{font-size:17px}
+  .nav-clock,#nav-play{display:none !important}
+  .nt{padding:3px 11px 0;font-size:15px}
+  #hero{height:234px;gap:9px;padding-top:18px}
+  .arch{height:172px}
+  .arch:nth-child(1),.arch:nth-child(5){display:none}
+  .arch:nth-child(2),.arch:nth-child(4){height:182px}
+  .arch:nth-child(3){height:216px}
+  .arch-logo{left:8%;right:8%;top:28%}
+  .arch-name{font-size:13px;padding:0 4px}
+  .arch-name .ar{font-size:12px}
+  .arch-ph{font-size:15px}
+  .home-section{margin-top:22px}
+  .sec-title{font-size:18px;gap:9px}
+  .sec-title .ar{font-size:16px}
+  .ch-row{gap:12px}
+  .row-card,.rw-card{width:136px}
+  .rc-art,.rw-art{height:84px}
+  .toolbar{flex-wrap:wrap;gap:8px;padding:12px var(--edge) 8px}
+  .search-wrap{width:100%}
+  .pills{flex:1 1 100%;margin:0 calc(var(--edge) * -1);padding:0 var(--edge)}
+  .ch-grid{grid-template-columns:repeat(2,1fr);gap:14px 12px}
+  .card-art{height:96px}
+  #ptop{padding-left:16px;padding-right:16px}
+  #pbot{padding-left:12px;padding-right:12px}
+  .p-btns{gap:6px}
+  .pbtn{height:44px}
+  .p-gap{display:none}
+}
+/* Phone held upright: picture on top, controls under it, channels below — no turning needed */
+@media(max-width:700px) and (orientation:portrait){
+  #sc-player{flex-direction:column;background:var(--cedar)}
+  #pv{flex:none;width:100%;height:calc(56.25vw + 74px + env(safe-area-inset-top,0px));background:var(--cedar)}
+  #pv video,#pv:not(.controls-hidden) video{
+    top:0;top:env(safe-area-inset-top,0px);height:56.25vw
+  }
+  #pbot,#pv.controls-hidden #pbot{opacity:1;transform:none;pointer-events:auto;background:none;padding:14px 12px}
+  #ptop{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+  #pld{bottom:74px}
+  #pside{width:100%;height:auto;flex:1;min-height:0}
+  .pside-head{padding:6px 20px 8px}
+  #quality-menu{bottom:70px;right:12px;padding:6px}
+  .qm-item{padding:8px 12px}
+  #perr{padding:14px;gap:6px}
+  #perr .err-title{font-size:18px}
+  #perr .err-body{font-size:13px;max-width:320px}
+  #perr .err-nav{margin-top:4px;flex-wrap:nowrap;gap:7px}
+  #perr .err-nav-btn{height:42px;padding:0 13px;font-size:14px}
+  #perr .err-links{display:none}
+  #perr-close{top:calc(6px + env(safe-area-inset-top,0px));left:6px;width:40px;height:40px}
+}
+/* Phone on its side: picture only, the list slides over it */
+@media(max-width:960px) and (orientation:landscape) and (max-height:560px){
+  #pside{display:none}
+  #pbtn-list{display:flex}
 }
 
 /* ═══════════════════════════════════════════════════════════
-   TV LAYOUT (html.tv) — Google TV, Android TV, Fire TV.
-   A TV is read from the couch and driven by a remote: one slim
-   bar, channels straight away, bigger tiles and type, a focus
-   ring you cannot miss, and the picture always full screen.
+   TV (html.tv) — Google TV, Android TV, Fire TV. Read from the
+   couch, driven by a remote: channels straight away, larger type,
+   picture always full screen with the controls floating over it.
    ═══════════════════════════════════════════════════════════ */
-.nav-brand,.nav-clock{display:none}
-html.tv #hdr{display:none}
-html.tv #nav{height:56px;padding:0 36px;gap:4px}
-html.tv .nav-brand{display:flex;align-items:center;gap:9px;margin-right:22px;flex-shrink:0}
-html.tv .nav-brand .logo-icon{width:30px;height:30px;font-size:14px;border-radius:8px}
-html.tv .nav-brand .logo-text{font-size:18px}
-html.tv .nav-clock{display:block;margin-left:auto;align-self:center;font-size:16px;flex-shrink:0}
-html.tv .nt{font-size:15px;padding:0 20px}
-html.tv .nb{font-size:12px;padding:2px 6px}
-
-html.tv #hero{display:none}                 /* channels first: nothing between the viewer and the tiles */
-html.tv .home-wrap{padding:6px 0 40px}
-html.tv .sec-head{padding:14px 36px 0}
-html.tv .sec-title{font-size:17px}
-html.tv .sec-bar{height:18px;width:4px}
-html.tv .sec-more{font-size:13px}
-html.tv .ch-row{gap:14px;padding:12px 36px 14px}
-html.tv .row-card{width:172px;border-radius:14px}
-html.tv .rc-art{height:96px}
-html.tv .rc-logo{width:122px;height:62px}
-html.tv .rc-logo-ph{font-size:15px}
-html.tv .rc-live-dot,html.tv .card-hdot{width:9px;height:9px;top:8px;left:8px}
-html.tv .rc-info{padding:9px 12px 11px}
-html.tv .rc-name{font-size:14px}
-html.tv .rc-cat{font-size:11px;margin-top:3px}
-html.tv .rc-cat .ar,html.tv .card-cat .ar{font-size:13px}
-html.tv .rw-card{width:190px;border-radius:14px}
-html.tv .rw-art{height:100px}
-html.tv .rw-logo{width:132px;height:66px}
-html.tv .rw-logo-ph{font-size:15px}
-html.tv .rw-info{padding:9px 12px 11px}
-html.tv .rw-name{font-size:14px}
-html.tv .rw-time{font-size:12px}
-html.tv .empty-msg{font-size:15px;padding:8px 36px}
-
-html.tv .toolbar{padding:10px 36px;gap:12px}
-html.tv .search-wrap{width:210px}
-html.tv .search-wrap input{font-size:15px;padding:9px 12px 9px 34px}
-html.tv .search-icon{font-size:15px;left:10px}
-html.tv .pills{gap:8px}
-html.tv .pill{font-size:14px;padding:7px 16px}
-html.tv .grid-wrap{padding:18px 36px 36px}
-html.tv .ch-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-html.tv .ch-card{border-radius:14px}
-html.tv .card-art{height:94px}
-html.tv .card-logo{width:122px;height:62px}
-html.tv .card-label{font-size:14px}
-html.tv .card-body{padding:9px 12px 11px}
-html.tv .card-name{font-size:14px}
-html.tv .card-cat{font-size:11px;margin-top:3px}
-html.tv .card-fav{font-size:16px;top:5px;right:9px}
-
-/* the focused tile: bright ring, lifted, above its neighbours */
-html.tv .row-card:focus,html.tv .rw-card:focus,html.tv .ch-card:focus{
-  outline:4px solid var(--green);outline-offset:3px;
-  transform:scale(1.06);z-index:3;position:relative;
-  border-color:var(--green);
-  box-shadow:0 12px 40px rgba(0,0,0,0.65),0 0 0 9px rgba(0,217,126,0.16)
+html.tv{--edge:38px}
+html.tv #nav{height:58px}
+html.tv .logo-icon{width:29px;height:36px;font-size:19px}
+html.tv .nt{font-size:17px;padding-left:18px;padding-right:18px}
+html.tv .nav-clock{font-size:18px}
+html.tv #hero,html.tv .arch-sill{display:none}      /* nothing between the viewer and the channels */
+html.tv .home-wrap{padding:0 0 50px}
+html.tv .home-section{margin-top:15px}
+html.tv .sec-title{font-size:20px}
+html.tv .sec-title .ar{font-size:19px}
+html.tv .sec-more{font-size:15px}
+html.tv .ch-row{gap:16px;padding-top:11px;padding-bottom:4px}
+html.tv .row-card,html.tv .rw-card{width:170px}
+html.tv .rc-art,html.tv .rw-art{height:100px}
+html.tv .rc-name,html.tv .rw-name,html.tv .card-name{font-size:15px}
+html.tv .rc-cat,html.tv .rw-time,html.tv .card-cat{font-size:14px}
+html.tv .toolbar{padding:12px var(--edge)}
+html.tv .grid-wrap{padding:8px var(--edge) 50px}
+html.tv .ch-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px 16px}
+html.tv .card-art{height:98px}
+html.tv .row-card:focus .rc-art,html.tv .rw-card:focus .rw-art,html.tv .ch-card:focus .card-art{
+  transform:scale(1.05);box-shadow:0 0 0 5px var(--saffron)
 }
-html.tv .row-card,html.tv .rw-card,html.tv .ch-card{transition:transform 0.12s,box-shadow 0.12s}
-html.tv .dim .rc-art,html.tv .dim .card-art{opacity:0.5}
-
-/* player: the whole screen is the picture, controls float over it */
-html.tv #pside{display:none !important}
-html.tv #pv:not(.controls-hidden) video,html.tv #pv:not(.controls-hidden) #ytc{height:100%}
-html.tv #ptop{padding:24px 36px 40px}
-html.tv #pbot{padding:30px 36px 26px}
-html.tv #p-ch-name{gap:12px}
-html.tv #p-ch-en{font-size:24px}
-html.tv #p-ch-ar{font-size:21px}
-html.tv #p-ch-prog{font-size:14px;margin-top:4px}
-html.tv .live-pill{font-size:12px;padding:6px 14px}
-html.tv .prog-bar{height:3px;margin-bottom:14px}
+html.tv #pside{display:none}
+html.tv #pbtn-list{display:flex}
+html.tv .pbtn.fs{display:none}                       /* it is already full screen */
+html.tv #pv:not(.controls-hidden) video{height:100%}
+html.tv #ptop{padding:28px var(--edge) 60px}
+html.tv #pbot{padding:50px var(--edge) 30px}
+html.tv #p-ch-name{font-size:27px;gap:16px}
+html.tv #p-ch-ar{font-size:26px}
+html.tv #p-ch-prog{font-size:16px}
+html.tv .live-pill{font-size:18px}
 html.tv .p-btns{gap:12px}
-html.tv .pbtn{width:50px;height:50px;font-size:17px;border-radius:11px}
-html.tv .pbtn.big{width:58px;height:58px;font-size:20px}
-html.tv #pbtn-quality{font-size:12px !important}
-html.tv .pbtn:focus{outline:4px solid var(--green);outline-offset:3px;transform:scale(1.08)}
-html.tv #quality-menu{bottom:104px;right:36px;min-width:150px}
-html.tv .qm-title{font-size:11px;padding:10px 16px 6px}
-html.tv .qm-item{font-size:15px;padding:11px 16px}
-html.tv .spn{width:50px;height:50px;border-width:4px}
-html.tv .spt{font-size:16px}
-html.tv .err-icon{font-size:46px}
-html.tv .err-title{font-size:23px}
-html.tv .err-body{font-size:15px;max-width:460px}
-html.tv .err-nav{gap:14px;margin-top:10px}
-html.tv .err-nav-btn{font-size:16px;padding:14px 24px;border-radius:11px}
-html.tv .err-links{max-width:380px}
-html.tv .erl{font-size:14px;padding:12px 16px}
-html.tv #perr-close{display:none}             /* Back on the remote does this */
-html.tv #toast{font-size:15px;padding:12px 22px;bottom:30px;border-radius:12px}
+html.tv .pbtn{height:54px;flex-basis:56px;font-size:18px}
+html.tv .pbtn.big{flex-basis:76px;font-size:20px}
+html.tv #pbtn-quality{font-size:15px;flex-basis:70px}
+html.tv .pside-head{padding-top:28px}
+html.tv .side-ch-name{font-size:17px}
+html.tv .qm-item{font-size:17px}
+html.tv #quality-menu{right:var(--edge);bottom:104px}
+html.tv .spn{width:54px;height:54px;border-width:5px}
+html.tv .spt{font-size:18px}
+html.tv .err-title{font-size:28px}
+html.tv .err-body{font-size:18px;max-width:560px}
+html.tv .err-nav-btn{height:56px;font-size:18px;padding:0 26px}
+html.tv #perr-close,html.tv .err-links{display:none} /* Back on the remote does this; there is no browser to open */
+html.tv #toast{font-size:18px;bottom:36px}
+
+/* ─── THE APP'S OWN PLAYER ─── the picture is drawn by Android underneath this
+   page, so while it plays everything between it and the viewer must be clear */
+html.exo,html.exo body,html.exo #body,html.exo #sc-player,html.exo #pv{background:transparent}
+html.exo #nav{visibility:hidden}
+html.exo #vid{visibility:hidden}
+@media(max-width:700px) and (orientation:portrait){html.exo #pbot,html.exo #pv.controls-hidden #pbot{background:var(--cedar)}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none !important}.spn{animation-duration:3s}}
 </style>
 </head>
 <body>
+<!-- Icons, drawn once and reused with <svg class="ic"><use href="#i-..."/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.2v15.6c0 .8.9 1.3 1.6.8l11.6-7.8c.6-.4.6-1.2 0-1.6L8.6 3.4C7.9 2.9 7 3.4 7 4.2z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.6" height="16" rx="1.3"/><rect x="13.9" y="4" width="4.6" height="16" rx="1.3"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><rect x="4" y="5" width="3" height="14" rx="1.2"/><path d="M20 6.1v11.8c0 .8-.9 1.3-1.6.8L9.6 12.8a1 1 0 0 1 0-1.6l8.8-5.9c.7-.5 1.6 0 1.6.8z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><rect x="17" y="5" width="3" height="14" rx="1.2"/><path d="M4 6.1v11.8c0 .8.9 1.3 1.6.8l8.8-5.9a1 1 0 0 0 0-1.6L5.6 5.3C4.9 4.8 4 5.3 4 6.1z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3.5 9.2v5.6c0 .4.3.7.7.7h3.3l4.3 3.8c.5.4 1.2.1 1.2-.5V5.2c0-.6-.7-.9-1.2-.5L7.5 8.5H4.2c-.4 0-.7.3-.7.7z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3.5 9.2v5.6c0 .4.3.7.7.7h3.3l4.3 3.8c.5.4 1.2.1 1.2-.5V5.2c0-.6-.7-.9-1.2-.5L7.5 8.5H4.2c-.4 0-.7.3-.7.7z"/><path d="M16.2 9.4l5 5.2M21.2 9.4l-5 5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-source" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13.2 4.9M4.5 12a7.5 7.5 0 0 1 13.2-4.9M18.3 3v4.6h-4.6M5.7 21v-4.6h4.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star-on" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="4.6" cy="6" r="1.6"/><circle cx="4.6" cy="12" r="1.6"/><circle cx="4.6" cy="18" r="1.6"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.2 15.2L20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
 <div id="app">
 
-<!-- HEADER -->
-<div id="hdr">
-  <div class="logo">
-    <div class="logo-icon">ل</div>
-    <div>
-      <div class="logo-text">Libnan<span>TV</span></div>
-      <div class="logo-sub">Live Arabic Television</div>
-    </div>
-  </div>
-  <div class="hdr-right">
-    <div class="clock" id="clock">--:--</div>
-    <div class="live-pill"><div class="dot dot-red"></div>LIVE</div>
-  </div>
-</div>
-
-<!-- NAV -->
+<!-- TOP BAR -->
 <div id="nav">
-  <!-- brand + clock live in this bar on TVs, where the header above is hidden to save height -->
-  <div class="nav-brand"><div class="logo-icon">ل</div><div class="logo-text">Libnan<span>TV</span></div></div>
+  <div class="nav-brand"><div class="logo-icon">ل</div><div class="logo-text">Libnan TV</div></div>
   <button class="nt on" onclick="go('home')">Home</button>
   <button class="nt" onclick="go('ch')">Channels <span class="nb" id="nb-ch">0</span></button>
-  <button class="nt" id="nav-play" onclick="go('player')" style="display:none">Now Playing</button>
-  <div class="nav-clock clock" id="clock2">--:--</div>
+  <button class="nt" id="nav-play" onclick="go('player')" style="display:none">Now playing</button>
+  <div class="nav-clock" id="clock2">--:--</div>
 </div>
 
 <div id="body">
@@ -911,19 +538,16 @@ html.tv #toast{font-size:15px;padding:12px 22px;bottom:30px;border-radius:12px}
 <div class="sc on" id="sc-home">
   <div class="home-wrap">
 
-    <!-- Hero Carousel -->
-    <div id="hero">
-      <!-- slides injected by JS -->
-      <div id="hero-dots"></div>
-    </div>
+    <!-- The arcade: five arched windows, one channel in each. Built by renderHero() from HERO_IDS. -->
+    <div id="hero"></div>
+    <div class="arch-sill"></div>
 
-    <!-- Home Sections -->
     <div class="home-sections">
 
       <!-- Recently Watched -->
       <div class="home-section" id="sec-recent" style="display:none">
         <div class="sec-head">
-          <div class="sec-title"><div class="sec-bar"></div>Continue Watching</div>
+          <div class="sec-title">Continue watching <span class="ar">تابع المشاهدة</span></div>
           <button class="sec-more" onclick="clearHist()">Clear</button>
         </div>
         <div class="ch-row" id="rw-row"></div>
@@ -932,7 +556,7 @@ html.tv #toast{font-size:15px;padding:12px 22px;bottom:30px;border-radius:12px}
       <!-- Favourites -->
       <div class="home-section" id="sec-favs" style="display:none">
         <div class="sec-head">
-          <div class="sec-title"><div class="sec-bar gold"></div>Your Favourites</div>
+          <div class="sec-title">Favourites <span class="ar">المفضلة</span></div>
           <button class="sec-more" onclick="filterAndGo('fav')">View all</button>
         </div>
         <div class="ch-row" id="fav-row"></div>
@@ -949,8 +573,8 @@ html.tv #toast{font-size:15px;padding:12px 22px;bottom:30px;border-radius:12px}
 <div class="sc-flex" id="sc-ch">
   <div class="toolbar">
     <div class="search-wrap">
-      <span class="search-icon">⌕</span>
-      <input type="text" id="sq" placeholder="Search / بحث" oninput="filterCh()" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <span class="search-icon"><svg class="ic"><use href="#i-find"/></svg></span>
+      <input type="text" id="sq" placeholder="Search / بحث" oninput="filterCh()" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search channels">
     </div>
     <!-- pills are built by renderPills() from CATS -->
     <div class="pills" id="cat-pills"></div>
@@ -963,16 +587,15 @@ html.tv #toast{font-size:15px;padding:12px 22px;bottom:30px;border-radius:12px}
   <div id="pv">
     <video id="vid" autoplay playsinline></video>
     <div id="ytc"></div>
-    <div id="pld" class="on"><div class="spn"></div><div class="spt">Connecting...</div></div>
+    <div id="pld" class="on"><div class="spn"></div><div class="spt">Connecting…</div></div>
     <div id="perr">
-      <button id="perr-close" onclick="closePlayer()" aria-label="Close player">✕</button>
-      <div class="err-icon">📡</div>
-      <div class="err-title">Stream Unavailable</div>
+      <button id="perr-close" onclick="closePlayer()" aria-label="Close player"><svg class="ic"><use href="#i-close"/></svg></button>
+      <div class="err-title">This channel is not answering</div>
       <div class="err-body" id="err-body">All streams were tried.</div>
       <div class="err-nav">
-        <button class="err-nav-btn prev" onclick="jumpCh(-1)" id="err-prev">⏮ Previous</button>
-        <button class="err-nav-btn retry" onclick="retryStream()" id="err-retry">↺ Try again</button>
-        <button class="err-nav-btn next" onclick="jumpCh(1)" id="err-next">Next Channel ⏭</button>
+        <button class="err-nav-btn prev" onclick="jumpCh(-1)" id="err-prev">Previous</button>
+        <button class="err-nav-btn retry" onclick="retryStream()" id="err-retry">Try again</button>
+        <button class="err-nav-btn next" onclick="jumpCh(1)" id="err-next">Next channel</button>
       </div>
       <div class="err-links" id="err-links"></div>
     </div>
@@ -981,49 +604,41 @@ html.tv #toast{font-size:15px;padding:12px 22px;bottom:30px;border-radius:12px}
         <div id="p-ch-name"><span id="p-ch-en">-</span><span id="p-ch-ar" class="ar"></span></div>
         <div id="p-ch-prog">-</div>
       </div>
-      <div class="live-pill"><div class="dot dot-red"></div>LIVE</div>
+      <div class="live-pill"><div class="dot"></div>Live</div>
     </div>
     <div id="pbot">
-      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
       <div class="p-btns">
-        <button class="pbtn red" onclick="closePlayer()" aria-label="Close player">✕</button>
-        <button class="pbtn" onclick="prevCh()" aria-label="Previous channel">⏮</button>
-        <button class="pbtn big" id="pbtn-play" onclick="togPause()" aria-label="Play/Pause">⏸</button>
-        <button class="pbtn" onclick="nextCh()" aria-label="Next channel">⏭</button>
-        <button class="pbtn" id="pbtn-mute" onclick="togMute()" aria-label="Mute/Unmute">🔊</button>
-        <button class="pbtn blue" onclick="switchSource()" title="Try another source" aria-label="Try another source">↺</button>
-        <button class="pbtn fav" id="pbtn-fav" onclick="favCurrent()" title="Favourite" aria-label="Add to favourites">☆</button>
-        <button class="pbtn" id="pbtn-quality" onclick="togQualityMenu()" title="Quality" aria-label="Quality selector" style="font-size:10px;font-weight:800;color:#aaa">HD</button>
-        <button class="pbtn fs" onclick="goFullscreen()" aria-label="Toggle fullscreen">⛶</button>
+        <button class="pbtn red" onclick="closePlayer()" aria-label="Close player"><svg class="ic"><use href="#i-close"/></svg></button>
+        <button class="pbtn" onclick="prevCh()" aria-label="Previous channel"><svg class="ic"><use href="#i-prev"/></svg></button>
+        <button class="pbtn big" id="pbtn-play" onclick="togPause()" aria-label="Play/Pause"><svg class="ic"><use href="#i-pause"/></svg></button>
+        <button class="pbtn" onclick="nextCh()" aria-label="Next channel"><svg class="ic"><use href="#i-next"/></svg></button>
+        <button class="pbtn" id="pbtn-mute" onclick="togMute()" aria-label="Mute/Unmute"><svg class="ic"><use href="#i-sound"/></svg></button>
+        <div class="p-gap"></div>
+        <button class="pbtn" id="pbtn-list" onclick="togGuide()" title="Channel list" aria-label="Channel list"><svg class="ic"><use href="#i-list"/></svg></button>
+        <button class="pbtn fav" id="pbtn-fav" onclick="favCurrent()" title="Favourite" aria-label="Add to favourites"><svg class="ic"><use href="#i-star"/></svg></button>
+        <button class="pbtn blue" id="pbtn-source" onclick="switchSource()" title="Try another source" aria-label="Try another source"><svg class="ic"><use href="#i-source"/></svg></button>
+        <button class="pbtn" id="pbtn-quality" onclick="togQualityMenu()" title="Quality" aria-label="Quality">HD</button>
+        <button class="pbtn fs" onclick="goFullscreen()" title="Full screen" aria-label="Full screen"><svg class="ic"><use href="#i-full"/></svg></button>
       </div>
     </div>
     <!-- Quality menu -->
     <div id="quality-menu">
-      <div class="qm-title">Quality</div>
+      <div class="qm-title">Picture quality</div>
       <div id="quality-items"></div>
     </div>
   </div>
   <div id="pside">
     <div class="pside-head">
-      <div class="pside-ch" id="pside-ch">-</div>
-      <div class="pside-cat" id="pside-cat">-</div>
+      <div class="pside-ch">More channels</div>
+      <div class="pside-cat" id="pside-cat"></div>
     </div>
-    <div class="pside-now">
-      <div class="pside-now-l">ON AIR</div>
-      <div class="pside-now-t" id="pside-now-t">Live Stream</div>
-      <div class="pside-now-s" id="pside-now-s">-</div>
-      <div class="pside-bar"><div class="pside-bar-f" id="pside-bar-f" style="width:60%"></div></div>
-    </div>
-    <div id="pside-up">
-      <div class="pup-label">Other Channels</div>
-      <div id="pup-slots"></div>
-    </div>
+    <div id="pside-up"><div id="pup-slots"></div></div>
   </div>
 </div>
 
 </div><!-- /body -->
 </div><!-- /app -->
-<div id="toast"></div>
+<div id="toast" role="status"></div>
 
 <!-- hls.js is pinned to a known-good version, with a second CDN as backup -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js"></script>
@@ -1869,8 +1484,8 @@ var CH = [
 <script>
 // ═══════════════════════════════════════════════════════════
 // LIBNAN TV — APPLICATION ENGINE
-// Home rows, hero carousel, channel grid + search/filters, and
-// the HLS player with automatic source failover. Handlers are
+// Home rows, the arcade, channel grid + search/filters, and the
+// player with automatic source failover. Handlers are
 // global so the inline onclick="" attributes resolve.
 // ═══════════════════════════════════════════════════════════
 'use strict';
@@ -1916,7 +1531,6 @@ var playIdx      = -1;
 var hls          = null;
 var loadTimer    = null;
 var ctlTimer     = null;
-var progT        = null;
 var watchT       = null;
 var suppressTap  = false;
 var skipPop      = 0;
@@ -1932,8 +1546,9 @@ var LOAD_TIMEOUT = 10000;   // a source gets this long to answer with a playlist
 var START_TIMEOUT = 16000;  // ... and this long again to show its first picture
 var STALL_SECS   = 12;      // a frozen picture for this long switches source
 
-var HERO_IDS = ['aljadeed', 'lbc', 'mtv-lb', 'aljazeera', 'mbc1', 'fairuz'];
-var heroIdx = 0, heroCount = 0, heroTimer = null;
+// The five arched windows on the home page, left to right. The middle one is the
+// tallest; phones show the middle three.
+var HERO_IDS = ['otv-lb', 'lbc', 'aljadeed', 'mtv-lb', 'teleliban'];
 
 // Filter pills: [category id, label]. Pills with no channels are skipped.
 var CATS = [
@@ -1942,19 +1557,23 @@ var CATS = [
   ['Saudi', 'Saudi'], ['Jordan', 'Jordan'], ['Iraq', 'Iraq'], ['Palestine', 'Palestine'],
   ['Syria', 'Syria'], ['Documentary', 'Docs'], ['Religious', 'Islamic'], ['Christian', 'Christian']
 ];
-// Home rows: [title, bar colour class, categories shown, "view all" category]
+// Home rows: [title, Arabic title, categories shown, "view all" category]
 var HOME_ROWS = [
-  ['Lebanese TV', '', ['Lebanon'], 'Lebanon'],
-  ['News', 'red', ['News'], 'News'],
-  ['Drama &amp; Entertainment', '', ['Drama'], 'Drama'],
-  ['Music', 'gold', ['Music'], 'Music'],
-  ['Kids', '', ['Kids'], 'Kids'],
-  ['Sports', 'gold', ['Sports'], 'Sports'],
-  ['Iraq', '', ['Iraq'], 'Iraq'],
-  ['Palestine &amp; Syria', 'gold', ['Palestine', 'Syria'], 'Palestine']
+  ['Lebanese TV', 'لبنان', ['Lebanon'], 'Lebanon'],
+  ['News', 'أخبار', ['News'], 'News'],
+  ['Drama', 'دراما', ['Drama'], 'Drama'],
+  ['Music', 'موسيقى', ['Music'], 'Music'],
+  ['Kids', 'أطفال', ['Kids'], 'Kids'],
+  ['Sports', 'رياضة', ['Sports'], 'Sports'],
+  ['Iraq', 'العراق', ['Iraq'], 'Iraq'],
+  ['Palestine and Syria', 'فلسطين وسوريا', ['Palestine', 'Syria'], 'Palestine']
 ];
 
 // ─── helpers ───────────────────────────────────────────────
+function setIcon(el, name) {
+  var u = el && el.querySelector('use');
+  if (u && u.getAttribute('href') !== '#i-' + name) u.setAttribute('href', '#i-' + name);
+}
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
@@ -2010,10 +1629,11 @@ function abbr(name) {
   if (w.length === 1) return w[0].slice(0, 3).toUpperCase();
   return (w[0][0] + w[1][0] + (w[2] ? w[2][0] : '')).toUpperCase();
 }
-function artBg(c) {
-  var col = c.color || '#00d97e';
-  return 'background:radial-gradient(circle at 50% 30%,' + col + '55,transparent 72%),' + col + '18';
-}
+// Logos that are nearly black on a clear background: these get a light plate.
+var LIGHT_PLATE = ['otv-lb', 'dw-ar', 'trt-ar', 'cnbc-arabiya', 'almashhad', 'cbc-egy', 'al-rayyan', 'al-ekhbariya', 'alsharqiya'];
+function lite(c) { return LIGHT_PLATE.indexOf(c.id) >= 0 ? ' lite' : ''; }
+// each logo plate carries a little of the channel's own colour
+function artBg(c) { return 'background:' + (c.color || '#1b372e') + '38'; }
 function timeAgo(ts) {
   var s = Math.floor((Date.now() - ts) / 1000);
   if (s < 60) return 'Just now';
@@ -2061,7 +1681,7 @@ function favToggle(ev, id) {
   if (ev) { ev.preventDefault(); ev.stopPropagation(); }
   var a = favs(), i = a.indexOf(id);
   if (i >= 0) { a.splice(i, 1); toast('Removed from favourites'); }
-  else { a.push(id); toast('★ Added to favourites'); }
+  else { a.push(id); toast('Added to favourites'); }
   lsSet('lt_favs', a);
   renderFavs(); renderPills(); renderGrid(); syncFavBtn();
   return false;
@@ -2070,7 +1690,7 @@ function favCurrent() { var c = LIST[playIdx]; if (c) favToggle(null, c.id); }
 function syncFavBtn() {
   var b = $('pbtn-fav'), c = LIST[playIdx]; if (!b || !c) return;
   var on = isFav(c.id);
-  b.textContent = on ? '★' : '☆';
+  setIcon(b, on ? 'star-on' : 'star');
   b.classList.toggle('on', on);
   b.setAttribute('aria-label', on ? 'Remove from favourites' : 'Add to favourites');
 }
@@ -2110,7 +1730,7 @@ function refreshLists() {
 // ─── card templates ────────────────────────────────────────
 function rowCard(c, listKey) {
   return '<div class="row-card' + (isLive(c) ? '' : ' dim') + '" tabindex="0" data-id="' + c.id + '" onclick="play(\'' + c.id + '\',\'' + listKey + '\')">' +
-    '<div class="rc-art"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
+    '<div class="rc-art"><div class="rc-art-bg' + lite(c) + '" style="' + artBg(c) + '"></div>' +
     '<div class="rc-live-dot' + dotCls(c) + '"></div>' + logoImg(c, 'rc-logo') +
     '<div class="rc-logo-ph">' + esc(c.name) + '</div></div>' +
     '<div class="rc-info"><div class="rc-name">' + esc(c.name) + '</div>' +
@@ -2118,24 +1738,23 @@ function rowCard(c, listKey) {
 }
 function rwCard(c, ts) {
   return '<div class="rw-card" tabindex="0" data-id="' + c.id + '" onclick="play(\'' + c.id + '\',\'recent\')">' +
-    '<div class="rw-art"><div class="rc-art-bg" style="' + artBg(c) + '"></div>' +
-    logoImg(c, 'rw-logo') + '<div class="rw-logo-ph">' + esc(c.name) + '</div>' +
-    '<div class="rw-resume"><div class="rw-resume-fill" style="width:100%"></div></div></div>' +
+    '<div class="rw-art"><div class="rc-art-bg' + lite(c) + '" style="' + artBg(c) + '"></div>' +
+    logoImg(c, 'rw-logo') + '<div class="rw-logo-ph">' + esc(c.name) + '</div></div>' +
     '<div class="rw-info"><div class="rw-name">' + esc(c.name) + '</div>' +
     '<div class="rw-time">' + timeAgo(ts) + '</div></div></div>';
 }
 function gridCard(c) {
   return '<div class="ch-card' + (isLive(c) ? '' : ' dim') + '" tabindex="0" data-id="' + c.id + '" onclick="cardTap(\'' + c.id + '\')" oncontextmenu="return favToggle(event,\'' + c.id + '\')">' +
-    '<div class="card-art"><div class="card-art-bg" style="' + artBg(c) + '"></div>' +
+    '<div class="card-art"><div class="card-art-bg' + lite(c) + '" style="' + artBg(c) + '"></div>' +
     '<div class="card-hdot' + dotCls(c) + '"></div>' +
     (isFav(c.id) ? '<div class="card-fav">★</div>' : '') + logoImg(c, 'card-logo') +
-    '<div class="card-label">' + flagEmoji(c.flag) + '<br>' + esc(c.name) + '</div></div>' +
+    '<div class="card-label">' + esc(c.name) + '</div></div>' +
     '<div class="card-body"><div class="card-name">' + esc(c.name) + '</div>' +
     '<div class="card-cat">' + subLine(c) + '</div></div></div>';
 }
 function sideItem(c) {
   return '<div class="side-ch-item" tabindex="0" onclick="play(\'' + c.id + '\')">' +
-    '<div class="side-ch-logo">' + logoImg(c, '') + '<span>' + esc(abbr(c.name)) + '</span></div>' +
+    '<div class="side-ch-logo' + lite(c) + '">' + logoImg(c, '') + '<span>' + esc(abbr(c.name)) + '</span></div>' +
     '<div class="side-ch-name">' + esc(c.name) + '</div>' +
     '<div class="side-ch-dot' + dotCls(c) + '"></div></div>';
 }
@@ -2151,7 +1770,7 @@ function renderHome() {
     var arr = LIST.filter(function (c) { return r[2].indexOf(c.cat) >= 0 && isLive(c); });
     if (!arr.length) return;
     html += '<div class="home-section"><div class="sec-head">' +
-      '<div class="sec-title"><div class="sec-bar' + (r[1] ? ' ' + r[1] : '') + '"></div>' + r[0] + '</div>' +
+      '<div class="sec-title">' + r[0] + ' <span class="ar">' + r[1] + '</span></div>' +
       '<button class="sec-more" onclick="filterAndGo(\'' + r[3] + '\')">View all</button></div>' +
       '<div class="ch-row">' + arr.map(function (c) { return rowCard(c, 'row:' + i); }).join('') + '</div></div>';
   });
@@ -2174,52 +1793,18 @@ function renderFavs() {
   $('fav-row').innerHTML = arr.map(function (c) { return rowCard(c, 'fav'); }).join('');
 }
 
-// ─── hero carousel ─────────────────────────────────────────
+// ─── the arcade: five windows, one channel in each ─────────
 function renderHero() {
   var hero = $('hero'); if (!hero) return;
-  var slides = HERO_IDS.map(byId).filter(Boolean).filter(isLive);
-  if (slides.length < 3) slides = liveFirst(LIST).slice(0, 5);
-  heroCount = slides.length;
-  var s = '', dots = '';
-  slides.forEach(function (c, i) {
-    s += '<div class="hero-slide' + (i === 0 ? ' active' : '') + '" data-i="' + i + '">' +
-      '<div class="hero-bg" style="background:radial-gradient(circle at 28% 30%,' + (c.color || '#00d97e') + '99,#080a0d 68%)"></div>' +
-      '<div class="hero-grad"></div>' +
-      '<div class="hero-logo-badge">' + logoImg(c, '') +
-      '<div class="hero-logo-text">' + esc(shortName(c.name)) + '</div></div>' +
-      '<div class="hero-content">' +
-      '<div class="hero-cat">' + flagEmoji(c.flag) + ' ' + esc(catLabel(c.cat)) + ' &middot; Live</div>' +
-      '<div class="hero-title">' + esc(c.name) + (c.ar ? ' <span class="ar" style="font-size:0.7em;opacity:0.8">' + esc(c.ar) + '</span>' : '') + '</div>' +
-      '<div class="hero-sub">Streaming live now &mdash; tap watch to tune in, with automatic backup sources if a stream drops.</div>' +
-      '<div class="hero-btns">' +
-      '<button class="btn-watch" onclick="play(\'' + c.id + '\')"><span class="play-icon"></span> Watch Live</button>' +
-      '<button class="btn-info" onclick="filterAndGo(\'' + c.cat + '\')">More ' + esc(catLabel(c.cat)) + '</button>' +
-      '</div></div></div>';
-    dots += '<div class="hdot' + (i === 0 ? ' on' : '') + '" onclick="heroGo(' + i + ')"></div>';
-  });
-  hero.innerHTML = s + '<div id="hero-dots">' + dots + '</div>';
-  heroIdx = 0;
-  startHeroRotate();
+  var picks = HERO_IDS.map(byId).filter(Boolean).filter(isLive);
+  // a window never opens onto a channel that is down: fill the gap with the next one that works
+  liveFirst(LIST).forEach(function (c) { if (picks.length < 5 && picks.indexOf(c) < 0) picks.push(c); });
+  hero.innerHTML = picks.slice(0, 5).map(function (c) {
+    return '<button class="arch" data-id="' + c.id + '" onclick="play(\'' + c.id + '\')" aria-label="Watch ' + esc(c.name) + '">' +
+      '<span class="arch-logo">' + logoImg(c, '') + '<span class="arch-ph">' + esc(shortName(c.name)) + '</span></span>' +
+      '<span class="arch-name"><span>' + esc(c.name) + '</span>' + (c.ar ? '<span class="ar">' + esc(c.ar) + '</span>' : '') + '</span></button>';
+  }).join('');
 }
-function heroGo(i) {
-  if (!heroCount) return;
-  heroIdx = ((i % heroCount) + heroCount) % heroCount;
-  var sl = $('hero').querySelectorAll('.hero-slide');
-  var dt = $('hero').querySelectorAll('.hdot');
-  sl.forEach(function (e, j) { e.classList.toggle('active', j === heroIdx); });
-  dt.forEach(function (e, j) { e.classList.toggle('on', j === heroIdx); });
-  startHeroRotate();
-}
-function startHeroRotate() {
-  stopHeroRotate();
-  if (heroCount > 1) heroTimer = setInterval(function () {
-    // don't pull the slide out from under someone using a remote on it
-    var a = document.activeElement;
-    if (curScreen !== 'home' || (a && a.closest && a.closest('#hero'))) return;
-    heroGo(heroIdx + 1);
-  }, 6000);
-}
-function stopHeroRotate() { if (heroTimer) clearInterval(heroTimer); heroTimer = null; }
 
 // ─── channels screen ───────────────────────────────────────
 function renderPills() {
@@ -2295,6 +1880,13 @@ function go(screen) {
 // Back button (browser, Android, Fire TV remote): player → list → home → leave.
 function onPop(e) {
   if (skipPop > 0) { skipPop--; return; }
+  // something is open on top of the picture: Back closes that and stays in the player
+  if (curScreen === 'player' && (guideOn() || $('quality-menu').classList.contains('on'))) {
+    pushS('player');
+    togQualityMenu(true); togGuide(false);
+    diag('back -> overlay closed');
+    return;
+  }
   var target = (e.state && e.state.s) || 'home';
   var wasPlayer = curScreen === 'player';
   if (wasPlayer) stopPlayback();
@@ -2336,6 +1928,94 @@ function resolveSurf(id, key) {
   return ids;
 }
 
+// ─── the Android app's own player ──────────────────────────
+// Version 3 of the Android app puts Android's native video player behind this
+// page and offers it as window.LibnanNative. It opens streams faster and is not
+// bound by the cross-site rules a web page is. It is only ever the FIRST go at a
+// source: if it cannot play one, the web player below gets its turn, and if it
+// keeps failing where the web player succeeds, this device stops using it for a
+// week. Browsers and older app versions never enter this code.
+//   Switches: NATIVE_ENABLED = false turns it off for everyone without a new app;
+//   ?native=0 turns it off for one visit; the quality menu turns it off on one device.
+var NATIVE_ENABLED = true;
+var NATIVE_OFF_MS = 7 * 24 * 3600 * 1000;
+var NP = null;
+try { if (NATIVE_ENABLED && !/[?&]native=0\b/.test(QS) && window.LibnanNative && window.LibnanNative.version() >= 1) NP = window.LibnanNative; } catch (e) { NP = null; }
+var nat = {
+  on: false,                              // it is the player in use right now
+  my: 0, paused: false, muted: false, w: 0, h: 0, heights: [], level: -1,
+  misses: 0,                              // times in a row the web player rescued a source it could not play
+  proven: lsGet('lt_native_ok', 0) === 1  // it has played something on this device before
+};
+function natAllowed() {
+  if (!NP || lsGet('lt_native_choice', '') === 'web') return false;
+  var off = lsGet('lt_native_off', 0);
+  return !(off && Date.now() - off < NATIVE_OFF_MS);
+}
+function natStop() {
+  if (!nat.on) return;
+  nat.on = false;
+  document.documentElement.classList.remove('exo');
+  try { NP.stop(); } catch (e) {}
+}
+// Tell the app where on the screen the picture goes (fractions of the page).
+function natPlace() {
+  if (!nat.on) return;
+  var r = $('pv').getBoundingClientRect(), W = window.innerWidth || 1, H = window.innerHeight || 1, h = r.height;
+  if (upright()) h -= $('pbot').offsetHeight;
+  try { NP.place(r.left / W, r.top / H, r.width / W, Math.max(0, h) / H); } catch (e) {}
+}
+function upright() { return !IS_TV && window.innerWidth <= 700 && window.innerHeight > window.innerWidth; }
+function startNative(url, my) {
+  session.engine = 'native';
+  nat.on = true; nat.my = my; nat.paused = false; nat.w = 0; nat.h = 0; nat.heights = []; nat.level = -1;
+  document.documentElement.classList.add('exo');
+  clearTimeout(loadTimer);
+  loadTimer = setTimeout(function () { if (my === gen) natFailed(my, 'timeout', 0); }, LOAD_TIMEOUT);
+  natPlace();
+  try { NP.play(url, my, nat.muted); } catch (e) { natFailed(my, 'bridge', 0); }
+}
+// kind: http (server said no: code) | network | decode | timeout | bridge
+function natFailed(my, kind, code) {
+  if (my !== gen || !session) return;
+  diag('native failed ' + session.id + ' source ' + (session.pos + 1) + ' ' + kind + ' ' + code);
+  natStop();
+  // The stream itself is gone: the web player would only fail on it too.
+  var gone = (kind === 'http' && code !== 401 && code !== 403) || (nat.proven && (kind === 'network' || kind === 'timeout'));
+  if (gone || session.started) { nextSource(); return; }
+  session.rescue = true;
+  startStream(false, true);
+}
+// Everything the app reports arrives here.
+window.__libnan = function (my, type, a, b) {
+  if (my !== gen || !nat.on || !session) return;
+  if (type === 'ready') {                    // the stream answered: allow time for the first picture
+    if (session.started) return;
+    clearTimeout(loadTimer);
+    loadTimer = setTimeout(function () { if (my === gen) natFailed(my, 'timeout', 0); }, START_TIMEOUT);
+  } else if (type === 'playing') {
+    nat.paused = false;
+    nat.misses = 0;
+    if (!nat.proven) { nat.proven = true; lsSet('lt_native_ok', 1); }
+    onPlaying();
+  } else if (type === 'waiting') { if (session.started) setLoading(true, 'Buffering…'); }
+  else if (type === 'paused') { nat.paused = true; setIcon($('pbtn-play'), 'play'); }
+  else if (type === 'size') { nat.w = a; nat.h = b; }
+  else if (type === 'levels') { nat.heights = Array.isArray(a) ? a : []; nat.level = -1; buildQuality(); }
+  else if (type === 'error') { natFailed(my, a, b); }
+};
+// One set of questions for whichever player is in use
+function isPaused() { return nat.on ? nat.paused : $('vid').paused; }
+function playTime() { if (!nat.on) return $('vid').currentTime; try { return NP.position(); } catch (e) { return 0; } }
+function useWebPlayer(web) {
+  lsSet('lt_native_choice', web ? 'web' : '');
+  if (!web) { try { localStorage.removeItem('lt_native_off'); } catch (e) {} }
+  nat.misses = 0;
+  togQualityMenu(true);
+  toast(web ? 'Using the standard player' : 'Using the fast player');
+  retryStream();
+}
+
 // ─── player ────────────────────────────────────────────────
 function play(id, listKey) {
   var idx = idxOf(id);
@@ -2347,21 +2027,19 @@ function play(id, listKey) {
   if (curScreen !== 'player') { returnScreen = curScreen; show('player'); pushS('player'); }
   if ($('p-ch-en')) $('p-ch-en').textContent = c.name;
   if ($('p-ch-ar')) $('p-ch-ar').textContent = c.ar || '';
-  if ($('pside-ch')) $('pside-ch').textContent = c.name;
   if ($('pside-cat')) $('pside-cat').textContent = catLabel(c.cat);
-  if ($('pside-now-t')) $('pside-now-t').textContent = c.ar || 'Live Stream';
-  if ($('pside-now-s')) $('pside-now-s').textContent = c.name + ' · ' + catLabel(c.cat);
   renderSidebar(c);
   buildErrLinks(c);
   syncFavBtn();
   recordHist(id);
   togQualityMenu(true);
+  togGuide(false);
   beginSession(c);
   showControls();
-  startProg();
   startWatchdog();
 }
 function teardownVideo() {
+  natStop();
   destroyHls();
   var vid = $('vid');
   vid.onloadedmetadata = null; vid.onerror = null;
@@ -2440,12 +2118,12 @@ function renderSidebar(c) {
   if (others.length < 4) {
     others = others.concat(liveFirst(LIST.filter(function (x) { return x.id !== c.id && others.indexOf(x) < 0; })));
   }
-  $('pup-slots').innerHTML = others.slice(0, 14).map(sideItem).join('');
+  $('pup-slots').innerHTML = others.slice(0, 40).map(sideItem).join('');
 }
 function buildErrLinks(c) {
   var box = $('err-links'); if (!box) return;
   box.innerHTML = c.web
-    ? '<a class="erl" href="' + esc(c.web) + '" target="_blank" rel="noopener">Open ' + esc(c.name) + ' official site <span>&#8599;</span></a>'
+    ? '<a class="erl" href="' + esc(c.web) + '" target="_blank" rel="noopener">Open ' + esc(c.name) + ' official site</a>'
     : '';
 }
 function sourceLabel() {
@@ -2464,8 +2142,9 @@ function blockedLike(data) {
   var code = data.response && data.response.code;
   return !code || code === 401 || code === 403;
 }
-// useNative = second go at the same source through the device's own HLS player.
-function startStream(useNative) {
+// useNative = second go at the same source through the browser's own HLS player.
+// webOnly   = the Android app's player has already had its go at this source.
+function startStream(useNative, webOnly) {
   var c = LIST[playIdx]; if (!c || !session) return;
   clearTimeout(loadTimer);
   var my = ++gen;
@@ -2478,8 +2157,12 @@ function startStream(useNative) {
   session.recovered = false;
   session.stall = 0;
   if (!useNative) session.nativeTried = false;
+  if (!useNative && !webOnly) session.rescue = false;
   var vid = $('vid');
   teardownVideo();
+  buildQuality();
+  if (!useNative && !webOnly && natAllowed()) { startNative(url, my); return; }
+  session.engine = 'web';
   loadTimer = setTimeout(function () { if (my === gen) nextSource(); }, LOAD_TIMEOUT);
 
   if (!useNative && window.Hls && Hls.isSupported()) {
@@ -2538,7 +2221,7 @@ function tryPlay(my) {
       vid.muted = true; syncMute();
       var p2; try { p2 = vid.play(); } catch (e) { p2 = null; }
       if (p2 && p2.catch) p2.catch(function () {});
-      toast('Muted — tap 🔊 to enable sound');
+      toast('Sound is off. Tap the speaker to turn it on.');
     });
   }
 }
@@ -2546,7 +2229,7 @@ function tryPlay(my) {
 function onPlaying() {
   clearTimeout(loadTimer);
   setLoading(false);
-  if ($('pbtn-play')) $('pbtn-play').textContent = '⏸';
+  setIcon($('pbtn-play'), 'pause');
   if (!session) return;
   session.stall = 0;
   if (!session.started) {
@@ -2554,9 +2237,10 @@ function onPlaying() {
     session.played = true;
     var url = session.order[session.pos];
     if (url) setLastGood(session.id, url);
-    diag('playing ' + session.id + ' source ' + (session.pos + 1) + '/' + session.order.length + ' ' + (hls ? 'hls.js' : 'native') +
-      ' ' + $('vid').videoWidth + 'x' + $('vid').videoHeight);
-  }
+    if (session.rescue && !nat.on && ++nat.misses >= 3) { lsSet('lt_native_off', Date.now()); nat.misses = 0; }
+    diag('playing ' + session.id + ' source ' + (session.pos + 1) + '/' + session.order.length + ' ' +
+      (nat.on ? 'app-player ' + nat.w + 'x' + nat.h : (hls ? 'hls.js' : 'native') + ' ' + $('vid').videoWidth + 'x' + $('vid').videoHeight));
+  } else diag('picture back ' + session.id);
 }
 function nextSource() {
   clearTimeout(loadTimer);
@@ -2572,6 +2256,7 @@ function showError() {
   clearTimeout(loadTimer);
   gen++;
   setLoading(false);
+  natStop();
   destroyHls();
   var c = LIST[playIdx], n = session ? session.order.length : 0;
   if ($('err-body')) {
@@ -2603,13 +2288,14 @@ function startWatchdog() {
   var lastT = -1;
   watchT = setInterval(function () {
     var v = $('vid');
-    if (!session || !session.started || curScreen !== 'player' || !v || v.paused || document.hidden) { lastT = v ? v.currentTime : -1; return; }
+    if (!session || !session.started || curScreen !== 'player' || !v || isPaused() || document.hidden) { lastT = v ? playTime() : -1; return; }
     if ($('perr') && $('perr').classList.contains('on')) return;
-    if (v.currentTime !== lastT) { lastT = v.currentTime; session.stall = 0; return; }
+    var now = playTime();
+    if (now !== lastT) { lastT = now; session.stall = 0; return; }
     session.stall += 2;
     if (session.stall >= STALL_SECS) {
       session.stall = 0;
-      if (session.order.length > 1) toast('Stream stalled — switching source');
+      if (session.order.length > 1) toast('The picture froze. Trying another source.');
       nextSource();
     }
   }, 2000);
@@ -2617,24 +2303,30 @@ function startWatchdog() {
 function stopWatchdog() { if (watchT) clearInterval(watchT); watchT = null; }
 
 // ─── quality menu ──────────────────────────────────────────
+function qItem(on, i, label) {
+  return '<div class="qm-item' + (on ? ' active' : '') + '" tabindex="0" onclick="setQuality(' + i + ')">' + label + '</div>';
+}
 function buildQuality() {
-  var box = $('quality-items'); if (!box) return;
-  if (!hls || !hls.levels || !hls.levels.length) { box.innerHTML = '<div class="qm-item active" tabindex="0" onclick="togQualityMenu(true)">Auto</div>'; if ($('pbtn-quality')) $('pbtn-quality').textContent = 'HD'; return; }
-  var html = '<div class="qm-item active" tabindex="0" onclick="setQuality(-1)">Auto</div>';
-  hls.levels.forEach(function (l, i) {
-    var lbl = l.height ? l.height + 'p' : (Math.round(l.bitrate / 1000) + 'k');
-    html += '<div class="qm-item" tabindex="0" onclick="setQuality(' + i + ')">' + lbl + '</div>';
+  var box = $('quality-items'), btn = $('pbtn-quality'); if (!box) return;
+  var html = qItem(true, -1, 'Auto'), n = 0;
+  if (nat.on) nat.heights.forEach(function (h, i) { html += qItem(false, i, h + 'p'); n++; });
+  else if (hls && hls.levels) hls.levels.forEach(function (l, i) {
+    html += qItem(false, i, l.height ? l.height + 'p' : Math.round(l.bitrate / 1000) + 'k'); n++;
   });
+  if (NP) {
+    var web = !natAllowed();
+    html += '<div class="qm-item alt" tabindex="0" onclick="useWebPlayer(' + !web + ')">' + (web ? 'Use the fast player' : 'Use the standard player') + '</div>';
+  }
   box.innerHTML = html;
-  if ($('pbtn-quality')) { $('pbtn-quality').style.display = ''; $('pbtn-quality').textContent = 'AUTO'; }
+  if (btn) { btn.style.display = ''; btn.textContent = n ? 'Auto' : 'HD'; }
 }
 function setQuality(i) {
-  if (!hls) return;
-  hls.currentLevel = i;
-  var items = document.querySelectorAll('#quality-items .qm-item');
-  items.forEach(function (el) { el.classList.remove('active'); });
-  if (items[i + 1]) items[i + 1].classList.add('active');
-  if ($('pbtn-quality')) $('pbtn-quality').textContent = i < 0 ? 'AUTO' : ((hls.levels[i] && hls.levels[i].height) ? hls.levels[i].height : 'HD');
+  var h = 0;
+  if (nat.on) { nat.level = i; h = nat.heights[i] || 0; try { NP.quality(i); } catch (e) {} }
+  else if (hls) { hls.currentLevel = i; h = (hls.levels[i] && hls.levels[i].height) || 0; }
+  var items = document.querySelectorAll('#quality-items .qm-item:not(.alt)');
+  items.forEach(function (el, k) { el.classList.toggle('active', k === i + 1); });
+  if ($('pbtn-quality')) $('pbtn-quality').textContent = i < 0 ? (items.length > 1 ? 'Auto' : 'HD') : (h ? h + 'p' : 'HD');
   togQualityMenu(true);
 }
 function togQualityMenu(forceClose) {
@@ -2649,13 +2341,37 @@ function togQualityMenu(forceClose) {
 
 // ─── transport controls ────────────────────────────────────
 function togPause() {
+  if (nat.on) {
+    var hold = !nat.paused;
+    nat.paused = hold;
+    try { if (hold) NP.pause(); else NP.resume(); } catch (e) {}
+    setIcon($('pbtn-play'), nat.paused ? 'play' : 'pause');
+    showControls();
+    return;
+  }
   var v = $('vid');
   if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   else { v.pause(); }
   showControls();
 }
-function syncMute() { if ($('pbtn-mute')) $('pbtn-mute').textContent = $('vid').muted ? '🔇' : '🔊'; }
-function togMute() { var v = $('vid'); v.muted = !v.muted; syncMute(); }
+function syncMute() { setIcon($('pbtn-mute'), $('vid').muted ? 'muted' : 'sound'); }
+function togMute() {
+  var v = $('vid');
+  v.muted = nat.muted = !v.muted;
+  if (nat.on) { try { NP.mute(nat.muted); } catch (e) {} }
+  syncMute();
+}
+// The channel list that slides over the picture (TV, landscape phone, full screen)
+function guideOn() { return $('sc-player').classList.contains('guide'); }
+function togGuide(on) {
+  var sp = $('sc-player'), was = guideOn();
+  if (typeof on !== 'boolean') on = !was;
+  if (on === was) return;
+  sp.classList.toggle('guide', on);
+  if (on) $('pside-up').scrollTop = 0;
+  if (lastInputKey) { var el = on ? document.querySelector('#pside .side-ch-item') : $('pbtn-list'); if (el) focusEl(el); }
+  showControls();
+}
 // "Try again" on the error screen: start over from the best source.
 function retryStream() {
   var c = LIST[playIdx]; if (!c) return;
@@ -2665,7 +2381,7 @@ function retryStream() {
 function switchSource() {
   if (!session) return;
   var n = session.order.length;
-  if (n < 2) { toast('This channel has only one source — reloading it'); retryStream(); return; }
+  if (n < 2) { toast('This channel has only one source. Reloading it.'); retryStream(); return; }
   session.pos = (session.pos + 1) % n;
   session.cycles = 0;
   toast('Source ' + (session.pos + 1) + ' of ' + n);
@@ -2682,10 +2398,14 @@ function jumpCh(d) {
 }
 function prevCh() { jumpCh(-1); }
 function nextCh() { jumpCh(1); }
+var turned = false;      // the app has been asked to hold the phone sideways
 function goFullscreen() {
+  if (NP) { turned = !turned; try { NP.sideways(turned); } catch (e) {} return; }
   var el = $('sc-player');
   if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-    (el.requestFullscreen || el.webkitRequestFullscreen || function () {}).call(el);
+    var p = (el.requestFullscreen || el.webkitRequestFullscreen || function () {}).call(el);
+    // phones: turn the picture sideways as well, where the browser allows it
+    if (p && p.then) p.then(function () { return screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); }).catch(function () {});
   } else {
     (document.exitFullscreen || document.webkitExitFullscreen || function () {}).call(document);
   }
@@ -2693,12 +2413,14 @@ function goFullscreen() {
 function stopPlayback() {
   gen++;
   session = null;
+  natStop();
+  if (turned) { turned = false; try { NP.sideways(false); } catch (e) {} }
+  $('sc-player').classList.remove('guide');
   destroyHls();
   var v = $('vid');
   v.onloadedmetadata = null; v.onerror = null;
   try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {}
   clearTimeout(loadTimer);
-  stopProg();
   stopWatchdog();
   if (document.fullscreenElement || document.webkitFullscreenElement) {
     try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
@@ -2720,7 +2442,9 @@ function closePlayer() {
 function restoreFocus() {
   if (!lastInputKey || curScreen === 'player') return;
   var c = LIST[playIdx], root = $(curScreen === 'ch' ? 'sc-ch' : 'sc-home'), el = null;
-  if (c && root) el = root.querySelector('[data-id="' + c.id + '"]');
+  if (c && root) root.querySelectorAll('[data-id="' + c.id + '"]').forEach(function (x) {
+    if (visible(x) && (!el || el.classList.contains('arch'))) el = x;
+  });
   if (el) focusEl(el);
 }
 
@@ -2731,18 +2455,9 @@ function showControls() {
   pv.classList.remove('controls-hidden');
   clearTimeout(ctlTimer);
   ctlTimer = setTimeout(function () {
-    if ($('vid').paused || ($('quality-menu') && $('quality-menu').classList.contains('on'))) return;
+    if (isPaused() || guideOn() || ($('quality-menu') && $('quality-menu').classList.contains('on'))) return;
     pv.classList.add('controls-hidden');
   }, 5000);
-}
-function startProg() { stopProg(); updateProg(); progT = setInterval(updateProg, 1000); }
-function stopProg() { if (progT) clearInterval(progT); progT = null; }
-function updateProg() {
-  var d = new Date();
-  var sec = (d.getMinutes() % 30) * 60 + d.getSeconds();
-  var pct = Math.floor(sec / (30 * 60) * 100);
-  if ($('prog-fill')) $('prog-fill').style.width = pct + '%';
-  if ($('pside-bar-f')) $('pside-bar-f').style.width = pct + '%';
 }
 
 // ─── toast + clock ─────────────────────────────────────────
@@ -2756,7 +2471,6 @@ function toast(m) {
 function startClock() {
   function u() {
     var d = new Date(), t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-    if ($('clock')) $('clock').textContent = t;
     if ($('clock2')) $('clock2').textContent = t;
   }
   u(); setInterval(u, 1000);
@@ -2771,12 +2485,13 @@ function navCandidates() {
   var sel;
   if (curScreen === 'player') {
     if ($('quality-menu').classList.contains('on')) sel = '#quality-items .qm-item';
+    else if (guideOn()) sel = '#pside .side-ch-item';
     else if ($('perr').classList.contains('on')) sel = '#perr button, #perr a';
     else sel = '#pbot .pbtn, #pside .side-ch-item';
   } else if (curScreen === 'ch') {
     sel = '#nav .nt, #sq, #cat-pills .pill, #ch-grid .ch-card';
   } else {
-    sel = '#nav .nt, #hero .hero-slide.active button, #sc-home .sec-more, #sc-home .row-card, #sc-home .rw-card';
+    sel = '#nav .nt, #hero .arch, #sc-home .sec-more, #sc-home .row-card, #sc-home .rw-card';
   }
   var out = [];
   document.querySelectorAll(sel).forEach(function (el) { if (visible(el)) out.push(el); });
@@ -2807,7 +2522,7 @@ function defaultFocus(list) {
   if (curScreen === 'player') pick = $('perr').classList.contains('on') ? $('err-next') : $('pbtn-play');
   else if (curScreen === 'ch') pick = document.querySelector('#ch-grid .ch-card');
   else {
-    pick = document.querySelector('#hero .hero-slide.active .btn-watch');
+    pick = document.querySelector('#hero .arch:nth-child(3)');
     if (!pick || !visible(pick)) pick = document.querySelector('#sc-home .rw-card, #sc-home .row-card');
   }
   return (pick && list.indexOf(pick) >= 0) ? pick : list[0];
@@ -2865,7 +2580,7 @@ function onKey(e) {
     var errOn = $('perr').classList.contains('on'), menuOn = $('quality-menu').classList.contains('on');
     if (k === 'Escape' || k === 'Backspace' || k === 'BrowserBack' || k === 'GoBack') {
       e.preventDefault();
-      if (menuOn) togQualityMenu(true); else closePlayer();
+      if (menuOn) togQualityMenu(true); else if (guideOn()) togGuide(false); else closePlayer();
       return;
     }
     if (k === 'MediaTrackNext' || k === 'ChannelUp' || k === 'PageUp' || k === 'MediaFastForward') { e.preventDefault(); nextCh(); return; }
@@ -2886,6 +2601,10 @@ function onKey(e) {
     }
     if (!dir) return;
     e.preventDefault();
+    if (guideOn() && (dir === 'left' || !(a && a.closest && a.closest('#pside')))) {
+      if (dir === 'left') togGuide(false); else moveFocus(dir);
+      return;
+    }
     if (menuOn || errOn) { moveFocus(dir); return; }
     var inSide = !!(a && a.closest && a.closest('#pside'));
     if (inSide) { showControls(); moveFocus(dir); return; }
@@ -2922,13 +2641,14 @@ function setupPlayerEvents() {
     v.playsInline = true;
     v.addEventListener('playing', onPlaying);
     v.addEventListener('waiting', function () { if (session) setLoading(true, 'Buffering…'); });
-    v.addEventListener('pause', function () { if ($('pbtn-play')) $('pbtn-play').textContent = '▶'; });
-    v.addEventListener('play', function () { if ($('pbtn-play')) $('pbtn-play').textContent = '⏸'; });
+    v.addEventListener('pause', function () { if (!nat.on) setIcon($('pbtn-play'), 'play'); });
+    v.addEventListener('play', function () { setIcon($('pbtn-play'), 'pause'); });
   }
   var pv = $('pv');
   if (pv) {
     pv.addEventListener('click', function (e) {
       if (e.target.closest && (e.target.closest('#pbot') || e.target.closest('#ptop') || e.target.closest('#quality-menu') || e.target.closest('#perr'))) return;
+      if (guideOn()) { togGuide(false); return; }
       if ($('quality-menu').classList.contains('on')) { togQualityMenu(true); return; }
       if (pv.classList.contains('controls-hidden')) showControls();
       else pv.classList.add('controls-hidden');
@@ -2941,7 +2661,9 @@ function setupPlayerEvents() {
         }
       });
       ro.observe($('pbot'));
+      new ResizeObserver(natPlace).observe(pv);
     }
+    window.addEventListener('resize', natPlace);
   }
   document.addEventListener('keydown', onKey);
   // a tap or click means the big focus ring is no longer wanted
@@ -2963,7 +2685,7 @@ function init() {
     setTimeout(function () { if (curScreen !== 'player') focusEl(defaultFocus(navCandidates())); }, 250);
   }
   diag('ready channels=' + LIST.length + ' tv=' + IS_TV + ' app=' + IS_APP + ' hls=' + !!(window.Hls && Hls.isSupported()) +
-    ' native=' + canNative() + ' view=' + window.innerWidth + 'x' + window.innerHeight);
+    ' native=' + canNative() + ' appPlayer=' + natAllowed() + ' view=' + window.innerWidth + 'x' + window.innerHeight);
   if (DIAG) setTimeout(function () { diagLayout('home'); }, 1500);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
