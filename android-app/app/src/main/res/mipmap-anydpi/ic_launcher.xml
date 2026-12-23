@@ -2,5 +2,5 @@
 <!-- Android 5 to 7; newer versions use mipmap-anydpi-v26 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/cedar" />
-    <item android:drawable="@drawable/ic_arch" />
+    <item android:drawable="@drawable/ic_cedar" />
 </layer-list>
