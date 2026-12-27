@@ -2,7 +2,7 @@
 """Builds guide.json, the TV guide for Square Eyes.
 
 Each channel lists where its schedule comes from, best source first:
-  S = Samsung TV Plus, R = Roku, P = Plex (all public XMLTV files).
+  S = Samsung TV Plus, R = Roku, P = Plex US, G = Plex UK (all public XMLTV files).
 Most matches were checked by comparing the listing with the picture on screen; the rest
 are the same broadcaster's own channel. If a listing looks wrong, change its source here.
 Channels with no entry here had no listing that matched, so the app shows a plain
@@ -15,8 +15,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 
 BASE = "https://raw.githubusercontent.com/matthuisman/i.mjh.nz/master/"
-FILES = {"S": "SamsungTVPlus/all.xml.gz", "R": "Roku/all.xml.gz", "P": "Plex/us.xml.gz"}
-PLEX = "6a1610bebdf296985fd95603-"
+FILES = {"S": "SamsungTVPlus/all.xml.gz", "R": "Roku/all.xml.gz", "P": "Plex/us.xml.gz", "G": "Plex/gb.xml.gz"}
+PLEX = {"P": "6a1610bebdf296985fd95603-", "G": "64305451fc3be5947773c339-"}
 HOURS_AHEAD = 24
 
 # channel id in index.html: (name, [sources])
@@ -35,6 +35,7 @@ CHANNELS = {
     "franime": ("FilmRise Anime", ["S:US3500004M7", "P:6449369eb3ff17382cae5819"]),
     "nbcvault": ("NBC Comedy Vault", ["R:4b631847108256fd8c77f6ba3bf3af03"]),
     "bell": ("Saved by the Bell", ["S:US18000096O", "R:05a58f8f0d1b55999a9ab0e9caae8a47"]),
+    "seinfeld": ("Sony One Comedy TV", ["S:GB300005ZR", "G:6920e0045cbe620c1f9b6bad"]),
     "snl": ("SNL Vault", ["R:@SNL Vault"]),
     "bean": ("Mr Bean", ["S:GB4000008O5"]),
     "anger": ("Anger Management", ["P:6303ca568a01b5d4dae57d0e", "R:7fbae583c30451e989ea55b4c605e8a9"]),
@@ -77,6 +78,15 @@ CHANNELS = {
     "carol": ("The Carol Burnett Show", ["R:@The Carol Burnett Show"]),
     "carson": ("Johnny Carson TV", ["R:@Johnny Carson TV"]),
     "hillbillies": ("FilmRise Classic TV", ["R:@FilmRise Classic TV"]),
+}
+
+# This channel's listings give only the episode, so the characters in the blurb say which show it is.
+SHOWS = {
+    "seinfeld": [
+        ("Seinfeld", r"\b(Jerry|George|Elaine|Kramer|Costanza|Newman)\b|A stand-up comedian and his three"),
+        ("The Nanny", r"\b(Fran|Maxwell|Niles|Yetta|Sylvia)\b|\bC\.C\."),
+        ("’Til Death", r"\b(Eddie|Joy|Steph|Starks?)\b"),
+    ],
 }
 
 
@@ -163,8 +173,8 @@ def main(out):
             if ref.startswith("@"):
                 region, _, want = ref[1:].rpartition(":") if kind == "S" else ("", "", ref[1:])
                 ref = next((i for i, n in names.items() if n == want and i.startswith(region)), "")
-            elif kind == "P":
-                ref = PLEX + ref
+            elif kind in PLEX:
+                ref = PLEX[kind] + ref
             last = rows[-1][1] if rows else 0
             for start, stop, title, ep, about in sorted(shows.get(ref, [])):
                 if stop <= now or start >= now + HOURS_AHEAD * 3600 or start < last - 60 or stop - start < 60:
@@ -172,6 +182,9 @@ def main(out):
                 if not rows and start > now:
                     break                               # nothing on now from this source: try the next one
                 t, e = label(name, title, ep)
+                if not e:
+                    show = next((s for s, who in SHOWS.get(cid, []) if re.search(who, about)), "")
+                    t, e = (show, t) if show else (t, e)
                 rows.append([start, stop, t or name, e, shorten(about)])
                 last = stop
         # one long show split by the feed into equal pieces reads better as one

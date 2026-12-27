@@ -1,12 +1,13 @@
 name: Square Eyes TV guide
 
-# Rebuilds the TV guide for square-eyes/ every two hours.
+# Rebuilds the TV guide for square-eyes/. It asks for every hour because GitHub skips a lot of
+# scheduled runs when it is busy; in practice that means a fresh guide every few hours.
 # The guide lives on its own branch (square-eyes-guide), always as a single commit,
 # so this never touches main or gets in the way of the nightly stream sync.
 
 "on":
   schedule:
-    - cron: '23 */2 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
