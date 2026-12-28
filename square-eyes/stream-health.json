@@ -1,4 +1,25 @@
 {
  "note": "Written by repair_streams.py. Addresses that did not play in the nightly check, and since when.",
- "failing": {}
+ "failing": {
+  "https://amg00353-amg00353c54-lg-au-8664.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-heartlandenglish-lgau/playlist.m3u8": {
+   "channel": "heartland",
+   "since": "2026-12-28"
+  },
+  "https://amg00654-itv-amg00654c2-lg-au-4778.playouts.now.amagi.tv/playlist/amg00654-itvstudiosfast-comedinewithmeukglobal-lgau/playlist.m3u8": {
+   "channel": "dine",
+   "since": "2026-12-28"
+  },
+  "https://amg01076-lightning-amg01076c12-lg-au-7576.playouts.now.amagi.tv/playlist/amg01076-lightning-kartoon-lgau/playlist.m3u8": {
+   "channel": "kartoon",
+   "since": "2026-12-28"
+  },
+  "https://amg01076-lightning-amg01076c2-lg-au-7330.playouts.now.amagi.tv/playlist/amg01076-lightning-now80s-lgau/playlist.m3u8": {
+   "channel": "now80",
+   "since": "2026-12-28"
+  },
+  "https://amg01076-lightning-amg01076c3-lg-au-7573.playouts.now.amagi.tv/playlist/amg01076-lightning-now90s-lgau/playlist.m3u8": {
+   "channel": "nowrock",
+   "since": "2026-12-28"
+  }
+ }
 }
