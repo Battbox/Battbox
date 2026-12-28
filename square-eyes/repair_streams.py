@@ -250,8 +250,10 @@ def read_list(text, numbered=False):
 
 def usable(url):
     """Tidies an address from a list, or returns None if it is not one we would use."""
-    if "?" in url and "[" in url:                              # ad placeholders for a TV to fill in
-        url = url.split("?", 1)[0]
+    if "?" in url and "[" in url:                              # ad placeholders for a TV to fill in: drop them all,
+        url, query = url.split("?", 1)                         # but on a shared address the number picks the channel
+        number = re.search(r"(?:^|&)ads\.xumo_channelId=(\d+)", query)
+        url += "?ads.xumo_channelId=" + number.group(1) if number else ""
     host = urlsplit(url).hostname or ""
     return url if SAFE.match(url) and NETWORKS.search(host) and not re.search(r"[?&](jwt|token|sig|hdnts)=", url, re.I) else None
 
@@ -275,7 +277,11 @@ def load_lists():
 
 
 def same(a, b):
-    return a.split("?")[0].rstrip("/") == b.split("?")[0].rstrip("/")
+    """The same stream, whatever ad settings are on the end. A channel number on the end does count."""
+    def key(u):
+        path, _, query = u.partition("?")
+        return path.rstrip("/"), "".join(re.findall(r"channel_?id=([^&]+)", query, re.I))
+    return key(a) == key(b)
 
 
 # ---- deciding ----
