@@ -1,0 +1,15 @@
+{
+  "name": "Square Eyes",
+  "short_name": "Square Eyes",
+  "description": "Live channels of 90s and 2000s telly with a TV guide.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#36408a",
+  "theme_color": "#36408a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

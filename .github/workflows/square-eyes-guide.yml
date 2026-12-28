@@ -1,18 +1,20 @@
 name: Square Eyes TV guide
 
-# Rebuilds the TV guide for square-eyes/. It asks for every hour because GitHub skips a lot of
-# scheduled runs when it is busy; in practice that means a fresh guide every few hours.
+# Rebuilds the TV guide for square-eyes/. It asks for a run every 20 minutes because GitHub skips most
+# scheduled runs when it is busy; a run that comes less than 50 minutes after the last one does nothing.
 # The guide lives on its own branch (square-eyes-guide), always as a single commit,
 # so this never touches main or gets in the way of the nightly stream sync.
 
 "on":
   schedule:
-    - cron: '23 * * * *'
+    - cron: '9,29,49 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths:
+      - 'square-eyes/index.html'
       - 'square-eyes/build_guide.py'
+      - 'square-eyes/guide-sources.json'
       - '.github/workflows/square-eyes-guide.yml'
 
 permissions:
@@ -25,18 +27,21 @@ concurrency:
 jobs:
   guide:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Build the guide
         run: |
           mkdir -p "$RUNNER_TEMP/guide"
-          python3 square-eyes/build_guide.py "$RUNNER_TEMP/guide/guide.json"
+          python3 square-eyes/build_guide.py "$RUNNER_TEMP/guide/guide.json" ${{ github.event_name == 'schedule' && '--if-older 50' || '' }}
 
       - name: Publish the guide
         run: |
           cd "$RUNNER_TEMP/guide"
+          [ -f guide.json ] || { echo "Nothing new to publish"; exit 0; }
           git init -q -b square-eyes-guide
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

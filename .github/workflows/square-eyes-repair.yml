@@ -1,36 +1,64 @@
 name: Square Eyes nightly repair
 
-# Tests every Square Eyes stream each night, swaps in a backup or a new official
-# address when one has died, and saves the page only if something changed.
-# Touches square-eyes/index.html and square-eyes/stream-health.json, nothing else.
+# Each night, in this order:
+#   1. tests every Square Eyes stream, and swaps in a backup or a new official address when one has died
+#   2. checks the TV guide's listings, lines up spares, and looks for new ones where they have gone
+#   3. has the guide rebuilt
+# Touches index.html, stream-health.json and guide-sources.json in square-eyes/, nothing else.
 
 "on":
   schedule:
     - cron: '47 15 * * *'    # about 2 to 3 am in Sydney
+    - cron: '47 17 * * *'    # GitHub runs these late or skips them when it is busy, so there are two more goes.
+    - cron: '47 19 * * *'    # They stop straight away if the night's repair is already done.
   workflow_dispatch:
   push:
     paths:
       - 'square-eyes/repair_streams.py'
+      - 'square-eyes/repair_guide.py'
+      - 'square-eyes/watch_match.py'
       - '.github/workflows/square-eyes-repair.yml'
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: square-eyes-repair
   cancel-in-progress: false
 
 jobs:
-  repair:
+  due:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.look.outputs.go }}
+    steps:
+      - name: Has tonight's repair already been done?
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          go=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            done=$(gh run list -R "$GITHUB_REPOSITORY" --workflow square-eyes-repair.yml --branch main --status success --limit 20 \
+              --json createdAt,event --jq '[.[] | select(.event != "push" and (now - (.createdAt | fromdateiso8601)) < 28800)] | length' || echo 0)
+            if [ "${done:-0}" -gt 0 ]; then go=false; echo "Already done."; fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
+  repair:
+    needs: due
+    if: needs.due.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # A push to any other branch is a rehearsal: it reports and saves nothing.
-      - name: Test and repair
+      - name: Test and repair the streams
         run: python3 square-eyes/repair_streams.py ${{ github.ref != 'refs/heads/main' && '--dry-run' || '' }}
 
       - name: Check the page is still sound
@@ -41,7 +69,7 @@ jobs:
           import repair_streams as r
           html = open("square-eyes/index.html", encoding="utf-8").read()
           channels = r.read_page(html)
-          assert len(channels) >= 60, "channels are missing"
+          assert len(channels) >= 100, "channels are missing"
           assert html.rstrip().endswith("</html>")
           for i, s in enumerate(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", html, re.S)):
               open(os.path.join(os.environ["RUNNER_TEMP"], "page%d.js" % i), "w", encoding="utf-8").write(s)
@@ -49,21 +77,40 @@ jobs:
           PY
           for f in "$RUNNER_TEMP"/page*.js; do node --check "$f"; done
           python3 scripts/check_compat.py square-eyes/index.html
-
-      - name: Save
-        if: github.ref == 'refs/heads/main'
-        run: |
+          cat > "$RUNNER_TEMP/save.sh" <<'SH'
+          # save.sh "message" files...: commits them if they changed
+          msg=$1; shift
           git config user.name "Square Eyes repair"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add square-eyes/index.html square-eyes/stream-health.json
+          git add "$@"
           if git diff --staged --quiet; then echo "No change tonight"; exit 0; fi
-          if git diff --staged --quiet -- square-eyes/index.html; then
-            git commit -q -m "Square Eyes: nightly stream check"
-          else
-            git commit -q -m "Square Eyes: nightly stream repair"
-          fi
+          git commit -q -m "$msg"
           for i in 1 2 3; do
             git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
             sleep 10
           done
           exit 1
+          SH
+
+      - name: Save the streams
+        if: github.ref == 'refs/heads/main'
+        run: |
+          msg="Square Eyes: nightly stream check"
+          git diff --quiet -- square-eyes/index.html || msg="Square Eyes: nightly stream repair"
+          bash "$RUNNER_TEMP/save.sh" "$msg" square-eyes/index.html square-eyes/stream-health.json
+
+      - name: Check and repair the TV guide's listings
+        run: |
+          python3 -m pip install -q --break-system-packages imageio-ffmpeg==0.6.0
+          python3 square-eyes/repair_guide.py ${{ github.ref != 'refs/heads/main' && '--dry-run' || '' }}
+
+      - name: Save the listings
+        if: github.ref == 'refs/heads/main'
+        run: |
+          bash "$RUNNER_TEMP/save.sh" "Square Eyes: nightly guide check" square-eyes/guide-sources.json
+
+      - name: Rebuild the guide
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run square-eyes-guide.yml -R "$GITHUB_REPOSITORY" --ref main
