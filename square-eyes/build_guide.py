@@ -78,14 +78,43 @@ CHANNELS = {
     "carol": ("The Carol Burnett Show", ["R:@The Carol Burnett Show"]),
     "carson": ("Johnny Carson TV", ["R:@Johnny Carson TV"]),
     "hillbillies": ("FilmRise Classic TV", ["R:@FilmRise Classic TV"]),
+    "arthur": ("Arthur", ["G:65a061008b6d8fe79ee1ddc9"]),
+    "barney": ("Barney & Friends", ["S:US1600011FY"]),
+    "wiggles": ("The Wiggles", ["G:68e0371d8bbd79d66c631ab2"]),
+    "faves": ("Sony One FAVES", ["S:GB300007J7", "G:6920df415cbe620c1f9b6bab"]),
+    "getcom": ("GET Comedy", ["R:1da659db3ce914b59c2823fbe6529d76"]),
+    "great": ("GREAT Comedy", ["R:efdf5e2effd5aa4cee1792593d9cc629"]),
+    "laworder": ("Law & Order", ["S:US3000015O4", "R:0e8076d22d4711f94cd261087500576a"]),
+    "stargate": ("Stargate", ["P:686ece9798f4de63d27483b9"]),
+    "vegas": ("Las Vegas", ["S:US180001143", "R:1c4a9f1c7a21521ab83fbf968ee9ae7f"]),
+    "heat": ("In the Heat of the Night", ["R:108bd1c824eaca47592ec02c00f0a18a"]),
+    "wildheart": ("Wild at Heart", ["S:GB24000118Y"]),
+    "loser": ("The Biggest Loser", ["G:6515ff231fc969615e69d170"]),
+    "badgirls": ("Bad Girls Club", ["S:US1800008PZ", "R:c43c911ff23d5f29bad3ae4cfa1ee819"]),
+    "whisperer": ("Dog Whisperer", ["G:652a8b001b5c74bc83cf727c"]),
+    "haunted": ("Most Haunted", ["G:692719bf5d6063fc5b96b699"]),
+    "er": ("Untold Stories of the ER", ["S:GB3700009AO"]),
+    "marvels": ("Modern Marvels", ["G:6a3000fa1864992bf479f3f4"]),
+    "price": ("The Price Is Right", ["S:US5000052H1", "R:57716baa323e2fb356d638f04e5b277e"]),
+    "comhits": ("Sony One Comedy HITS", ["S:GB300003UI", "G:6920d9db5028288613484a78"]),
+    "acthits": ("Sony One Action HITS", ["S:GB3000041I", "G:692111d750fe592fd6d5b7da"]),
+    "lampoon": ("National Lampoon", ["S:US1800015K5", "P:661fcbcf414d94009d1206ee"]),
+    "addams": ("The Addams Family", ["P:689fb7110a486aeba3c7917c"]),
+    "bewitched": ("Bewitched", ["G:6adf8f78cb8d426c748aed33"]),
+    "dickvan": ("The Dick Van Dyke Show", ["R:b84d4953c086589c9d5202b7895552a7"]),
 }
 
-# This channel's listings give only the episode, so the characters in the blurb say which show it is.
+# These channels' listings give only the episode, so the characters in the blurb say which show it is.
 SHOWS = {
     "seinfeld": [
         ("Seinfeld", r"\b(Jerry|George|Elaine|Kramer|Costanza|Newman)\b|A stand-up comedian and his three"),
         ("The Nanny", r"\b(Fran|Maxwell|Niles|Yetta|Sylvia)\b|\bC\.C\."),
         ("’Til Death", r"\b(Eddie|Joy|Steph|Starks?)\b"),
+    ],
+    "faves": [
+        ("Married… with Children", r"\b(Al|Peg|Peggy|Bundys?|Bud|Marcy|Jefferson)\b"),
+        ("I Dream of Jeannie", r"\b(Jeannie|Tony|Bellows|Roger)\b"),
+        ("Charlie’s Angels", r"\b(Charlie|Sabrina|Kelly|Kris|Jill|Bosley|Angels)\b"),
     ],
 }
 

@@ -37,7 +37,10 @@ IPTV = "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/%s.m3u"
 # Official platform line-ups in English, most likely to play in Australia first.
 LISTS = ["au_samsung", "nz_samsung", "uk_samsung", "uk_rakuten", "us_vizio", "us_xumo", "us_samsung",
          "us_roku", "us_plex", "us_firetv", "us_amagi", "us_stirr", "us_distro", "ca_samsung"]
-EXTRA = {"lg_uk": "https://raw.githubusercontent.com/Llorchico/LG/main/gblg.m3u"}   # LG Channels UK
+# LG Channels line-ups. The Australian one is read first, because everything in it is meant to play here.
+FIRST = {"lg_au": "https://www.apsattv.com/aulg.m3u"}
+EXTRA = {"lg_uk": "https://raw.githubusercontent.com/Llorchico/LG/main/gblg.m3u",
+         "lg_us": "https://raw.githubusercontent.com/Llorchico/LG/main/uslg.m3u"}
 # Only delivery networks those platforms use.
 NETWORKS = re.compile(r"(^|\.)(amagi\.tv|wurl\.tv|wurl\.com|transmit\.live|frequency\.stream|cloudfront\.net|"
                       r"fast\.nbcuni\.com|sofast\.tv|mediatailor\.[a-z0-9-]+\.amazonaws\.com)$")
@@ -62,8 +65,23 @@ NAMES = {
     "ross": ["The Bob Ross Channel"], "fear": ["Fear Factor"], "robotwars": ["Robot Wars by Mech+", "Robot Wars"],
     "deal": ["Deal or No Deal"], "wipeout": ["Wipeout Xtra"], "feud": ["Family Feud Classic", "Family Feud"],
     "buzzr": ["Buzzr"], "wwe": ["WWE Superstar Central"], "monsterjam": ["Monster Jam"],
-    "vevo90": ["Vevo '90s & '00s"], "xite90": ["XITE 90s Throwback"], "nowrock": ["Now Rock"], "now80": ["Now 80s"],
+    "vevo90": ["Vevo '90s & '00s"], "xite90": ["XITE 90s Throwback"], "nowrock": ["Now Rock", "that's ROCK"], "now80": ["Now 80s", "that's 80s"],
     "vevo70": ["Vevo '70s & '80s"], "prairie": ["Little House on the Prairie"], "columbo": ["Universal Crime"],
+    "heman": ["He-Man & Masters Of The Universe"], "arthur": ["Arthur"], "barney": ["Barney And Friends", "Barney"],
+    "wiggles": ["The Wiggles"], "winx": ["Winx Club TV"], "crunchy": ["Crunchyroll"], "faves": ["Sony One FAVES"],
+    "getcom": ["GET Comedy"], "great": ["GREAT Comedy"], "laworder": ["Law & Order"], "nypd": ["NYPD Blue"],
+    "stargate": ["Stargate", "Stargate by MGM"], "xena": ["Xena Warrior Princess", "Xena: Warrior Princess"],
+    "hercules": ["Hercules: The Legendary Journeys"], "baywatch": ["Baywatch"], "northern": ["Northern Exposure"],
+    "vegas": ["Las Vegas"], "shield": ["The Shield - Rescue Me"], "heat": ["In The Heat Of The Night"],
+    "heartland": ["Heartland"], "wildheart": ["Wild At Heart"], "cops": ["COPS"], "copsr": ["COPS RELOADED"],
+    "cheaters": ["Cheaters"], "loser": ["The Biggest Loser"], "badgirls": ["Bad Girls Club"], "shark": ["Shark Tank"],
+    "boss": ["Undercover Boss"], "whisperer": ["Dog Whisperer with Cesar Milan", "Dog Whisperer with Cesar Millan"],
+    "bondi": ["Bondi Vet"], "haunted": ["Most Haunted"], "haunting": ["A Haunting"], "fbi": ["The FBI Files"],
+    "newdet": ["The New Detectives"], "er": ["Untold Stories of the ER"], "fifth": ["Fifth Gear"],
+    "marvels": ["Modern Marvels"], "price": ["The Price Is Right"], "apollo": ["It's Showtime at the Apollo"],
+    "comhits": ["Sony One Comedy HITS"], "acthits": ["Sony One Action HITS"], "lampoon": ["National Lampoon"],
+    "addams": ["The Addams Family"], "bewitched": ["Bewitched"], "dickvan": ["The Dick Van Dyke Show"],
+    "hulk": ["The Incredible Hulk"], "sixmil": ["The Six-Million Dollar Man"], "bionic": ["The Bionic Woman"],
     "hillbillies": ["FilmRise Classic TV"], "carol": ["The Carol Burnett Show"], "carson": ["Johnny Carson TV"],
 }
 
@@ -261,18 +279,19 @@ def usable(url):
 def load_lists():
     """{tidied channel name: [addresses]}, best list first."""
     found, read = {}, 0
-    for key, url in [(l, IPTV % l) for l in LISTS] + list(EXTRA.items()):
+    sources = list(FIRST.items()) + [(l, IPTV % l) for l in LISTS] + list(EXTRA.items())
+    for key, url in sources:
         try:
             _, body, _ = get(url, limit=8000000, timeout=40)
         except Bad as e:
             print("::warning::could not read the %s list (%s)" % (key, e.why))
             continue
         read += 1
-        for name, u in read_list(body.decode("utf-8", "replace"), numbered=key in EXTRA):
+        for name, u in read_list(body.decode("utf-8", "replace"), numbered=key.startswith("lg_")):
             u = usable(u)
             if u and u not in found.setdefault(norm(name), []):
                 found[norm(name)].append(u)
-    print("Read %d of %d official lists" % (read, len(LISTS) + len(EXTRA)))
+    print("Read %d of %d official lists" % (read, len(sources)))
     return found
 
 
