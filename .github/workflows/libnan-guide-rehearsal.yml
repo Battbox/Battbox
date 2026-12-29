@@ -1,0 +1,50 @@
+name: Libnan guide rehearsal (temporary)
+
+# One-off: builds the guide from the live sources on this branch and hands the answers back on
+# libnan-guide-rehearsal-data, so the channel map can be checked before the guide goes live.
+# Both branches are removed again afterwards.
+
+"on":
+  push:
+    branches: [libnan-guide-rehearsal]
+    paths: ['probe/**', 'scripts/build_guide.py', 'scripts/guide_sources.json', '.github/workflows/libnan-guide-rehearsal.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: libnan-guide-rehearsal
+  cancel-in-progress: true
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the guide from the live sources
+        run: |
+          mkdir -p "$RUNNER_TEMP/data/out" "$RUNNER_TEMP/data/raw"
+          python3 scripts/build_guide.py "$RUNNER_TEMP/data/out" --save "$RUNNER_TEMP/data/raw" 2>&1 | tee "$RUNNER_TEMP/data/build.log" || true
+
+      - name: Save a few more answers
+        run: python3 probe/rehearse.py "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/data/probe.log" || true
+
+      - name: Hand the answers back
+        run: |
+          cd "$RUNNER_TEMP/data"
+          gzip -9 raw/*.html raw/*.json 2>/dev/null || true
+          du -sh . raw extra out 2>/dev/null || true
+          git init -q -b libnan-guide-rehearsal-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Rehearsal answers $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for attempt in 1 2 3; do
+            if git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" libnan-guide-rehearsal-data; then exit 0; fi
+            sleep 20
+          done
+          exit 1
