@@ -1,0 +1,53 @@
+name: Libnan TV guide
+
+# Rebuilds the TV guide that libnan-tv.html shows (scripts/build_guide.py). It asks for a run every
+# 20 minutes because GitHub skips most scheduled runs when it is busy; a run that comes less than
+# 50 minutes after the last guide does nothing. The guide lives on its own branch (libnan-guide),
+# always as a single commit, so this never touches main or gets in the way of the nightly stream sync.
+
+"on":
+  schedule:
+    - cron: '4,24,44 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_guide.py'
+      - 'scripts/guide_sources.json'
+      - '.github/workflows/libnan-guide.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: libnan-guide
+  cancel-in-progress: true
+
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the guide
+        run: python3 scripts/build_guide.py "$RUNNER_TEMP/guide" ${{ github.event_name == 'schedule' && '--if-older 50' || '' }}
+
+      - name: Publish the guide
+        run: |
+          [ -f "$RUNNER_TEMP/guide/guide.json" ] || { echo "Nothing new to publish"; exit 0; }
+          cd "$RUNNER_TEMP/guide"
+          git init -q -b libnan-guide
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guide.json sources.json
+          git commit -q -m "TV guide $(date -u '+%Y-%m-%d %H:%M') UTC"
+          # GitHub itself is sometimes unreachable for a minute: try a few times before giving up
+          for attempt in 1 2 3 4; do
+            if git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" libnan-guide; then exit 0; fi
+            echo "::warning::could not publish (attempt $attempt); trying again"
+            sleep $((attempt * 20))
+          done
+          exit 1

@@ -136,12 +136,24 @@ lines | grep -E "back -> (home|ch)|closed -> " | grep -q . || bad "Back did not 
 shot 05-back
 adb shell pidof "$PKG" >/dev/null || bad "the app is no longer running after Back"
 
-# Channels tab + grid
+# Channels tab + grid. Up lands on whichever tab is above the tile; Left x3 is Home, the first tab.
 key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP
+key KEYCODE_DPAD_LEFT; key KEYCODE_DPAD_LEFT; key KEYCODE_DPAD_LEFT
 key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_CENTER 2
 check_layout ch 15 "channels screen"
 key KEYCODE_DPAD_DOWN; key KEYCODE_DPAD_DOWN 2
 shot 06-channels
+
+# Guide tab: the rows of channels must be on screen, and the remote must get into the grid
+key KEYCODE_BACK 2
+key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP; key KEYCODE_DPAD_UP
+key KEYCODE_DPAD_LEFT; key KEYCODE_DPAD_LEFT; key KEYCODE_DPAD_LEFT
+key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_RIGHT; key KEYCODE_DPAD_CENTER 3
+check_layout guide 15 "guide screen"
+lines | grep -F "LTV: guide channels=" | tail -1 | sed 's/.*LTV: /guide: /' || true
+key KEYCODE_DPAD_DOWN; key KEYCODE_DPAD_DOWN; key KEYCODE_DPAD_RIGHT 2
+lines | grep -F "LTV: key" | tail -1 | grep -qF "screen=guide focus=" || bad "the remote did not move inside the guide ($(lines | grep -F 'LTV: key' | tail -1 | sed 's/.*LTV: //'))"
+shot 06b-guide
 
 if adb logcat -d | grep -E "FATAL EXCEPTION|E AndroidRuntime.*$PKG" | head -5 | grep -q .; then
   bad "the app crashed"; adb logcat -d | grep -A12 "FATAL EXCEPTION" | head -40
