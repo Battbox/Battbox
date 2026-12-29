@@ -1,6 +1,7 @@
 name: Other channels try-out (temporary)
 
-# One-off, on this side branch only: checks that the 17 new channels' streams play the way the app loads them.
+# One-off, on this side branch only: finds which free channels Shahid serves from its own servers and
+# whether they answer from Australia. What it finds goes to the branch other-channels-tryout-data.
 
 "on":
   push:
@@ -8,13 +9,31 @@ name: Other channels try-out (temporary)
     paths: ['probe/**', '.github/workflows/other-channels-tryout.yml']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   tryout:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-      - name: Do the new channels answer from Australia?
-        run: python3 probe/try_geo.py
+      - name: Look for Shahid's free channels
+        run: |
+          pip install -q playwright pillow
+          mkdir -p "$RUNNER_TEMP/data"
+          python3 probe/find_shahid.py "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/data/log.txt"
+      - name: Hand the answers back
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/data"
+          rm -rf shots
+          git init -q -b other-channels-tryout-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Try-out answers $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for attempt in 1 2 3; do
+            if git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" other-channels-tryout-data; then exit 0; fi
+            sleep 20
+          done
+          exit 1
