@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 5 to 7; newer versions use mipmap-anydpi-v26 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/screen_blue" />
+    <item android:drawable="@drawable/ic_eyes" />
+</layer-list>

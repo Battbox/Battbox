@@ -1,0 +1,123 @@
+name: Square Eyes app
+
+# Builds the Square Eyes app for Android phones and tablets, Google TV / Android TV
+# and Fire TV, tries it on an Android TV emulator with a remote, and (on main)
+# publishes it so it can be installed from a link.
+#
+# It is kept apart from the Libnan TV app (build-apk.yml): its own project, its own
+# release, and never marked as the repo's "latest" release, because the Libnan TV
+# download link points at "latest".
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'square-eyes-app/**'
+      - 'scripts/square_eyes_tv_test.sh'
+      - '.github/workflows/square-eyes-apk.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: square-eyes-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      # Older TV boxes run older browser engines; this catches page styling they would drop.
+      - name: Check the page against older TV browsers
+        run: python3 scripts/check_compat.py square-eyes/index.html
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10'
+
+      # Same code, pointed at the page in THIS checkout (served to the emulator by the
+      # test script) with its test notes switched on, so a branch is tested before it is live.
+      - name: Build test APK
+        working-directory: square-eyes-app
+        run: |
+          # The download servers for build parts sometimes answer "too many requests"; try again before giving up.
+          for attempt in 1 2 3 4; do
+            if gradle assembleDebug --no-daemon --stacktrace "-PappUrl=http://10.0.2.2:8080/square-eyes/index.html?diag=1"; then break; fi
+            if [ "$attempt" = 4 ]; then echo "::error::the build failed 4 times"; exit 1; fi
+            echo "::warning::build attempt $attempt failed; trying again in 90 seconds"
+            sleep 90
+          done
+          cp app/build/outputs/apk/debug/app-debug.apk ../SquareEyes-test.apk
+
+      - name: Build APK
+        working-directory: square-eyes-app
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk ../SquareEyes.apk
+          ls -la ../SquareEyes.apk
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          command -v convert >/dev/null 2>&1 || sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
+
+      - name: Try it on an Android TV emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 31
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash scripts/square_eyes_tv_test.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SquareEyes
+          path: |
+            SquareEyes.apk
+            shots/*.png
+          retention-days: 90
+
+      # Published only from main, and only after the emulator test passed.
+      - name: Publish the APK
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -oP 'versionName\s*=\s*"\K[^"]+' square-eyes-app/app/build.gradle.kts)
+          TAG="square-eyes-app"
+          TITLE="Square Eyes ${VERSION} (Android, Google TV, Fire TV)"
+          cat > notes.md <<'NOTES'
+          Square Eyes for Android phones and tablets, Google TV / Android TV and Fire TV.
+
+          **Install on a Fire TV Stick or Google TV**
+          1. Install the *Downloader* app from the store on the TV.
+          2. Allow Downloader to install unknown apps (Settings > My Fire TV > Developer options, or Settings > Apps > Security on Google TV).
+          3. In Downloader, enter: `battbox.github.io/Battbox/square-eyes/apk` (or the full address `github.com/Battbox/Battbox/releases/download/square-eyes-app/SquareEyes.apk`)
+          4. Choose Install, then open Square Eyes.
+
+          The app shows the live Square Eyes page, so new channels and fixes arrive by themselves. A newer APK installs over this one without uninstalling.
+          NOTES
+          sed -i 's/^          //' notes.md
+          # never "latest": the Libnan TV link is .../releases/latest/download/LibnanTV.apk
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" SquareEyes.apk --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes-file notes.md --latest=false
+          else
+            gh release create "$TAG" SquareEyes.apk --title "$TITLE" --notes-file notes.md --latest=false
+          fi
+          echo "Published: https://github.com/${{ github.repository }}/releases/download/${TAG}/SquareEyes.apk"
+          echo "Latest release is still: $(gh api repos/${{ github.repository }}/releases/latest -q .tag_name)"

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the page's own colours -->
+    <color name="screen_blue">#FF36408A</color>
+    <color name="tape_yellow">#FFF0CF6B</color>
+</resources>
