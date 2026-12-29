@@ -47,7 +47,8 @@ NETWORKS = re.compile(r"(^|\.)(amagi\.tv|wurl\.tv|wurl\.com|transmit\.live|frequ
 
 # Channel id in index.html: the exact names it goes by in those lists.
 NAMES = {
-    "pokemon": ["Pokémon"], "yugioh": ["Yu-Gi-Oh!"], "retrocrush": ["RetroCrush"], "franime": ["FilmRise Anime"],
+    "pokemon": ["Pokémon"], "yugioh": ["Yu-Gi-Oh!"], "dbz": ["Dragonball Z"],
+    "retrocrush": ["RetroCrush"], "franime": ["FilmRise Anime"],
     "sonic": ["Sonic the Hedgehog"], "smurfs": ["Smurf TV", "The Smurfs"], "kartoon": ["Kartoon Channel!"],
     "beantoon": ["Mr. Bean Animated", "Mr. Bean Anime"], "dennis": ["Dennis and Gnasher"], "pop": ["Pop"],
     "strawberry": ["Strawberry Shortcake"], "teletubbies": ["Teletubbies"], "bell": ["Saved by the Bell"],

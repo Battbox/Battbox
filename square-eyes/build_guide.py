@@ -34,10 +34,14 @@ XUMO = "https://valencia-app-mds.xumo.com/v2/"
 HOURS_AHEAD = 24
 LONGEST = 14 * 3600          # anything longer is a placeholder and not a programme
 
+# Channels whose listings are written in another language: the titles are kept, the write-ups are left out.
+NOT_ENGLISH = {"dbz"}
+
 # channel id in index.html: (name, [sources])
 CHANNELS = {
     "pokemon": ("Pokémon", ["S:GB4200002K6"]),
     "yugioh": ("Yu-Gi-Oh!", ["S:GB1300002DM"]),
+    "dbz": ("Dragon Ball Z Kai", ["S:NL1200003M6", "S:BE110000311"]),
     "sonic": ("Sonic the Hedgehog", ["S:USBD3300020PM", "S:GB370000369"]),
     "smurfs": ("The Smurfs", ["S:GBBD1300001WA"]),
     "beantoon": ("Mr Bean", ["S:IN3000010V5", "S:GB900003KR"]),
@@ -321,6 +325,9 @@ def label(channel, title, ep):
     ep = re.sub(r" \[English.*?(\]|$)", "", ep)
     title = re.sub(r"^S\d+ E\d+ (?=\S)", "", title)
     ep = " ".join(ep.split()).lstrip(":! ").strip()
+    m = re.match(r"^(.+?) - (S\d+ E\d+)$", title)
+    if m and not ep:                                    # "Show - S1 E38": the show, then which episode
+        title, ep = m.group(1).replace("Dragonball", "Dragon Ball"), m.group(2)
     m = re.match(r"^S0?(\d+) E0?(\d+)$", title)
     if m:
         return channel, "Season %s, episode %s" % m.groups()
@@ -387,7 +394,7 @@ def listing(cid, name, sources, g, late=False):
                 show = next((s for s, who in SHOWS.get(cid, []) if re.search(who, about)), "")
                 t, e = (show, t) if show else (t, e)
             first = first or src
-            rows.append([start, stop, t or name, e, shorten(about)])
+            rows.append([start, stop, t or name, e, "" if cid in NOT_ENGLISH else shorten(about)])
             last = stop
     # one long show split by the feed into equal pieces reads better as one
     merged = []
