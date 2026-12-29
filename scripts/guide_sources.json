@@ -1,5 +1,5 @@
 {
- "note": "Which listings each channel uses, best first. See scripts/build_guide.py for what the kinds mean. Matched by hand: a channel that is not here has no listings anywhere we know of. An ae: entry may name the channel several times (e& in English | e& in Arabic | satellite line-up); the builder checks every run whether each one is really that channel's own listing.",
+ "note": "Which listings each channel uses, best first. See scripts/build_guide.py for what the kinds mean. Matched by hand: a channel that is not here has no listings anywhere we know of. An ae: entry may name the channel several times (e& in English | e& in Arabic | satellite line-up); the builder checks every run whether each one is really that channel's own listing. A satellite id followed by ! was checked by hand against a second guide (CBC against elcinema.com, 29 Dec 2026); without the mark a satellite-only listing is not used.",
  "channels": {
   "aljadeed": ["ae:en:.Al.Jadeed.ae|ar:.Al.Jadeed.ae"],
   "mtv-lb": ["shahid:49923518527492"],
@@ -70,7 +70,7 @@
   "mbc-masr": ["shahid:387290", "sa:EN:.MBC1.Masr.sa", "ae:MBC.Masr.HD.ae"],
   "mbc-masr2": ["shahid:387293", "sa:EN:.MBC.Masr.2.sa", "ae:MBC.Masr.2.HD.ae"],
   "mbc-masr-drama": ["shahid:49923122575716", "sa:EN:.MBC.Masr.Drama.sa"],
-  "cbc-egy": ["ae:CBC.ae"],
+  "cbc-egy": ["ae:CBC.ae!"],
   "cbc-drama": ["ae:CBC.Drama.ae"],
   "cbc-sofra": ["ae:CBC.Sofra.ae"],
   "dmc": ["ae:DMC.ae"],
@@ -124,6 +124,23 @@
   "ctv-coptic": ["ae:CTV.ae"],
   "aghapy": ["ae:Aghapy.TV.ae"],
   "alkarma": ["ae:Alkarma.TV.Middle.East.1.ae"],
-  "koogi": ["ae:Koogi.TV.ae"]
+  "koogi": ["ae:Koogi.TV.ae"],
+  "al-zaeem": ["sam:AE4000052M"],
+  "akshin": ["sam:AE160000605"],
+  "comedy": ["sam:AE400006JB"],
+  "khalijiyat": ["sam:AE40000701"],
+  "shamiyat": ["sam:AE400008IQ"],
+  "shaghaf": ["sam:AE1600004O1"],
+  "mosalsalat": ["sam:AE1600005HV"],
+  "sold-out": ["sam:AE2200003UU"],
+  "cartoon": ["sam:AE22000051H"],
+  "abu-el-arousa": ["sam:AE2200009N5"],
+  "layali-el-helmeya": ["sam:AE220000451"],
+  "fawazeer": ["sam:AE2200006ID"],
+  "classics": ["sam:AE2200008XP"],
+  "nostalgia": ["sam:AE22000073D"],
+  "hekayat": ["sam:AE2200002KQ"],
+  "zee-aflam": ["sam:AE6000023V"],
+  "weyyak": ["sam:AE40000347"]
  }
 }

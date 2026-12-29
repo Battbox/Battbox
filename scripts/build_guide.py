@@ -40,8 +40,18 @@ Built so that it never shows another channel's programmes
     a single title all day (not_its_own).
   - Where the file has a channel under several ids, the first good one sets
     the times. Another only adds its titles if it tells the same story.
+  - The satellite line-up in that file has the right programmes at the wrong
+    hour for some channels (checked against elcinema.com and the channels'
+    own pages, December 2026). So a listing that rests on the satellite
+    line-up alone is not used: another source for the same channel has to
+    agree with it, or its id carries a "!" in guide_sources.json, which means
+    it was checked by hand against a second guide.
   - A second source is only allowed to carry a channel further ahead if it
     agrees with the first about the hours they both cover.
+  - Some channels only publish when a programme starts (MTV Lebanon's
+    "Midnight News" then seems to run until breakfast). Outside the news
+    channels a programme listed as longer than four hours keeps its first two;
+    the rest shows as unknown.
 A channel with no listing simply shows "No programme details" in the app.
 
 Usage: python3 scripts/build_guide.py OUTDIR [--if-older MINUTES]
@@ -62,6 +72,8 @@ BRANCH = "https://raw.githubusercontent.com/Battbox/Battbox/libnan-guide/"
 AGENT = "LibnanTV-guide/1.0 (+https://github.com/Battbox/Battbox)"
 AHEAD = 30 * 3600            # how far ahead the guide goes
 LONGEST = 12 * 3600          # anything longer is a placeholder and not a programme
+STRETCHED = 4 * 3600         # outside news channels: longer than this is a start time stretched to the next one ...
+SHOWN = 2 * 3600             # ... and is shown for this long
 MIN_CHANNELS = 12            # fewer channels with listings than this: keep the old guide
 ARABIC = re.compile(r"[\u0600-\u06FF]")
 NOTHING = re.compile(r"^(?:TV guide is not available|No (?:programme )?information(?: available)?|To be announced|TBA|"
@@ -169,6 +181,17 @@ def clean_title(title):
     title = re.sub(r"(?:\s+(?:ال)?موسم\s+\d+)?(?:\s*-)?\s+(?:ال)?حلقة\s+\d+$", "", title)
     title = re.sub(r"\s+(?:ال)?موسم\s+\d+$", "", title)
     return title.strip(" -")
+
+
+def title_episode(title):
+    """"أبو العروسة - م01 - ح35" / "طايع: الحلقة 25" -> (the title, the episode)"""
+    m = re.search(r"\s*-\s*م\s*(\d+)\s*-\s*ح\s*(\d+)$", title)
+    if m:
+        return title[:m.start()].strip(), episode(m.group(1), m.group(2))
+    m = re.search(r"\s*[:\-]\s*(?:ال)?حلقة\s+(\d+)$", title)
+    if m:
+        return title[:m.start()].strip(), episode(0, m.group(1))
+    return title, ""
 
 
 def near(start):
@@ -291,7 +314,8 @@ def read_xmltv(body, wanted=None):
                     ep, about = split_episode(tidy(el.findtext("desc")))
                     num = next((tidy(n.text) for n in el.findall("episode-num") if n.get("system") == "onscreen"), "")
                     m = re.match(r"^(?:S(\d+)\s*)?E(?:P|p)?\s*(\d+)$", num)
-                    shows.setdefault(cid, []).append([a, b, title, ep or (episode(m.group(1), m.group(2)) if m else ""), clean_about(about)])
+                    title, tail = title_episode(title)
+                    shows.setdefault(cid, []).append([a, b, title, ep or (episode(m.group(1), m.group(2)) if m else "") or tail, clean_about(about)])
             el.clear()
     return {k: sorted(v) for k, v in shows.items()}, names
 
@@ -329,17 +353,21 @@ def not_its_own(shows):
 
 
 def load_file(net, kind, keys, now):
-    """keys are "id" or "id|id|..." (one channel under several ids, the most trusted first)."""
-    wanted = {i for k in keys for i in k.split("|")}
+    """keys are "id" or "id|id|..." (one channel under several ids, the most trusted first).
+    Returns ({key: shows}, [keys that rest on the satellite line-up alone and still need confirming])."""
+    wanted = {i.rstrip("!") for k in keys for i in k.split("|")}
     shows, names = read_xmltv(net.get(kind + ".xml.gz", FILES[kind], timeout=180), None if kind == "ae" else wanted)
     bad = not_its_own(shows) if kind == "ae" else set()
-    out, copies = {}, 0
+    out, loose, copies = {}, [], 0
     for key in keys:
-        ids = [i for i in key.split("|") if shows.get(i)]
+        checked = {i[:-1] for i in key.split("|") if i.endswith("!")}       # checked by hand against a second guide
+        ids = [i for i in (j.rstrip("!") for j in key.split("|")) if shows.get(i)]
         good = [i for i in ids if i not in bad]
         if not good:
             copies += bool(ids)
             continue
+        if kind == "ae" and lineup(good[0]) == "sat" and good[0] not in checked:
+            loose.append(key)
         rows = pair(shows[good[0]], [])
         for other in good[1:]:
             if (agree(shows[good[0]], shows[other]) or 0) >= 0.7:
@@ -349,7 +377,7 @@ def load_file(net, kind, keys, now):
         out[key] = rows
     if copies:
         print("        %d channels are left out: today the file only has another channel's listing, or filler, under their name" % copies)
-    return out
+    return out, loose
 
 
 LOADERS = {"shahid": load_shahid}
@@ -368,8 +396,11 @@ def gather(net, wanted, now, cache):
             answers[kind] = old
             print("%-7s kept from %d min ago" % (kind, (now - old["at"]) / 60))
             continue
+        loose = []
         try:
             rows = (LOADERS.get(kind) or (lambda n, k, t: load_file(n, kind, k, t)))(net, keys, now)
+            if isinstance(rows, tuple):
+                rows, loose = rows
         except Exception as e:
             print("::warning::%s: %s" % (kind, e))
             rows = {}
@@ -382,17 +413,31 @@ def gather(net, wanted, now, cache):
             missing = [k.split("|")[0] for k in keys if k not in rows]
             if missing:
                 print("        nothing for: " + ", ".join(missing))
-            answers[kind] = {"at": now, "asked": keys, "rows": rows}
+            answers[kind] = {"at": now, "asked": keys, "rows": rows, "loose": sorted(loose)}
     return answers
 
 
-def listing(sources, answers, now, say=None):
+def confirmed(src, full, sources, answers):
+    """Is a listing that rests on the satellite line-up alone backed by another source for the same channel?"""
+    for other in sources:
+        kind, key = other.split(":", 1)
+        rows = (answers.get(kind) or {}).get("rows", {}).get(key)
+        if other != src and rows and (agree(rows, full) or 0) >= 0.7:
+            return True
+    return False
+
+
+def listing(sources, answers, now, say=None, news=False):
     """([[start, stop, English title, Arabic title, episode, about]], the source it starts with)"""
     rows, first, lead = [], None, None
     for late in (False, True):          # second time round, a listing that only picks up later will do
         for src in sources:
             kind, key = src.split(":", 1)
             full = (answers.get(kind) or {}).get("rows", {}).get(key) or []
+            if full and key in ((answers.get(kind) or {}).get("loose") or []) and not confirmed(src, full, sources, answers):
+                if say and not late:
+                    say("%s is only in the satellite line-up and nothing confirms it, so it is not used" % src)
+                continue
             got = [r for r in full if r[1] > now and r[0] < now + AHEAD and 60 <= r[1] - r[0] <= LONGEST]
             if not rows:
                 if not got or (got[0][0] > now + 300 and not late):
@@ -417,7 +462,11 @@ def listing(sources, answers, now, say=None):
     for i in range(len(out) - 1):       # no overlaps, and no slivers of nothing between programmes
         if out[i + 1][0] - out[i][1] <= 900:
             out[i][1] = out[i + 1][0]
-    return [r for r in out if r[1] - r[0] >= 60], first
+    if not news:                        # a start time stretched all the way to the next one: keep the part we can believe
+        for r in out:
+            if r[1] - r[0] > STRETCHED:
+                r[1] = r[0] + SHOWN
+    return [r for r in out if r[1] - r[0] >= 60 and r[1] > now], first
 
 
 def fetch_json(url):
@@ -448,7 +497,8 @@ def main(out, if_older=0, offline=None, keep=None, now=None):
 
     guide, origin, none = {}, {}, []
     for c in channels:
-        rows, src = listing(book.get(c["id"], []), answers, now, say=lambda m, cid=c["id"]: print("        %s: %s" % (cid, m)))
+        rows, src = listing(book.get(c["id"], []), answers, now, news=c.get("cat") == "News",
+                            say=lambda m, cid=c["id"]: print("        %s: %s" % (cid, m)))
         if rows:
             guide[c["id"]], origin[c["id"]] = rows, src.split(":")[0]
         else:
