@@ -18,21 +18,34 @@ async def main():
         pg.on("console", lambda m: logs.append(m.text))
         pg.on("requestfailed", lambda r: logs.append("REQFAILED %s %s" % (r.failure, r.url[:140])) if "amagi" in r.url else None)
         pg.on("response", lambda r: logs.append("HTTP %s %s" % (r.status, r.url[:140])) if r.status >= 400 and "amagi" in r.url else None)
+        with open(ss.HTML_FILE, encoding="utf-8") as f:
+            body = f.read()                 # this branch's page, served at the live address so the streams see the real site
+        async def page_from_here(route):
+            await route.fulfill(status=200, content_type="text/html; charset=utf-8", body=body)
+        await pg.route("**/Battbox/libnan-tv.html*", page_from_here)
         await pg.goto(URL, wait_until="domcontentloaded")
         await pg.wait_for_timeout(3000)
-        print("channels in the live page:", await pg.evaluate("LIST.length"), "| new ones there:", await pg.evaluate("!!byId('al-zaeem')"))
-        for cid in ["sold-out", "al-zaeem", "akshin", "weyyak"]:
+        print("channels in the page:", await pg.evaluate("LIST.length"), "| has the gap fix:", "Step over the gap" in body)
+        good = 0
+        for cid in ids:
             del logs[:]
             await pg.evaluate("play(%s, 'ch')" % json.dumps(cid))
-            print("=====", cid, flush=True)
-            for i in range(14):
-                await pg.wait_for_timeout(2000)
-                st = await pg.evaluate("""(function(){ var v = document.querySelector('video'), b = [], i; if (v) for (i = 0; i < v.buffered.length; i++) b.push(v.buffered.start(i).toFixed(1) + '-' + v.buffered.end(i).toFixed(1));
-                    var e = document.getElementById('perr'); return (v ? 't=' + v.currentTime.toFixed(1) + ' rs=' + v.readyState + ' paused=' + v.paused + ' w=' + v.videoWidth + ' dur=' + v.duration + ' buffered=[' + b.join(' ') + ']' : 'no video') + (e && e.classList.contains('on') ? ' ERROR-CARD' : ''); })()""")
-                print("   %2ds %s" % (2 * (i + 1), st), flush=True)
-            for l in logs[-40:]:
-                print("      " + l[:260])
+            first = last = None
+            for i in range(26):
+                await pg.wait_for_timeout(1000)
+                st = await pg.evaluate("""(function(){ var v = document.querySelector('video'), e = document.getElementById('perr');
+                    return { t: v ? v.currentTime : -1, rs: v ? v.readyState : -1, w: v ? v.videoWidth : 0, err: !!(e && e.classList.contains('on')), b0: v && v.buffered.length ? v.buffered.start(0) : -1 }; })()""")
+                if st["err"]: last = st; break
+                if st["rs"] >= 3 and first is None: first = (i + 1, st["t"])
+                last = st
+                if first and st["t"] - first[1] >= 6: break
+            ok = bool(first) and not last["err"] and last["t"] - first[1] >= 6
+            good += ok and cid != "alarabiya"
+            print("%-18s %s" % (cid, ("PLAYS: picture after %ds, then ran %.0fs of programme, %sp" % (first[0], last["t"] - first[1], last["w"])) if ok else "NO PICTURE " + json.dumps(last)), flush=True)
+            if not ok:
+                for l in [x for x in logs if x.startswith("LTV")][-6:]: print("      " + l[:200])
             await pg.evaluate("go('ch')")
-            await pg.wait_for_timeout(500)
+            await pg.wait_for_timeout(400)
+        print("%d of %d new channels play in Chrome" % (good, len(ids) - 1))
         await b.close()
 asyncio.run(main())
