@@ -21,26 +21,18 @@ async def main():
         await pg.goto(URL, wait_until="domcontentloaded")
         await pg.wait_for_timeout(3000)
         print("channels in the live page:", await pg.evaluate("LIST.length"), "| new ones there:", await pg.evaluate("!!byId('al-zaeem')"))
-        good = 0
-        for cid in ids:
+        for cid in ["sold-out", "al-zaeem", "akshin", "weyyak"]:
             del logs[:]
             await pg.evaluate("play(%s, 'ch')" % json.dumps(cid))
-            state = None
-            for _ in range(30):
-                await pg.wait_for_timeout(1000)
-                state = await pg.evaluate("""(function(){ var v = document.querySelector('video'); var e = document.getElementById('perr');
-                    return { t: v ? +v.currentTime.toFixed(1) : -1, w: v ? v.videoWidth : 0, rs: v ? v.readyState : -1, err: !!(e && e.classList.contains('on')),
-                             line: (document.getElementById('p-ch-prog') || {}).textContent || '' }; })()""")
-                if state["err"] or (state["t"] > 2 and state["w"] > 0):
-                    break
-            ok = state["t"] > 2 and state["w"] > 0 and not state["err"]
-            good += ok and cid != "alarabiya"
-            print("%-18s %s  %s" % (cid, "PLAYS %sp at %ss" % (state["w"], state["t"]) if ok else "NO PICTURE", json.dumps(state, ensure_ascii=False)[:160]), flush=True)
-            if not ok:
-                for l in [x for x in logs if x.startswith("LTV") or x.startswith("REQFAILED") or x.startswith("HTTP") or "hls" in x.lower() or "error" in x.lower()][-14:]:
-                    print("      " + l[:230])
+            print("=====", cid, flush=True)
+            for i in range(14):
+                await pg.wait_for_timeout(2000)
+                st = await pg.evaluate("""(function(){ var v = document.querySelector('video'), b = [], i; if (v) for (i = 0; i < v.buffered.length; i++) b.push(v.buffered.start(i).toFixed(1) + '-' + v.buffered.end(i).toFixed(1));
+                    var e = document.getElementById('perr'); return (v ? 't=' + v.currentTime.toFixed(1) + ' rs=' + v.readyState + ' paused=' + v.paused + ' w=' + v.videoWidth + ' dur=' + v.duration + ' buffered=[' + b.join(' ') + ']' : 'no video') + (e && e.classList.contains('on') ? ' ERROR-CARD' : ''); })()""")
+                print("   %2ds %s" % (2 * (i + 1), st), flush=True)
+            for l in logs[-40:]:
+                print("      " + l[:260])
             await pg.evaluate("go('ch')")
             await pg.wait_for_timeout(500)
-        print("%d of %d new channels show a picture in Chrome" % (good, len(ids) - 1))
         await b.close()
 asyncio.run(main())
