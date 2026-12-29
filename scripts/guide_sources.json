@@ -125,22 +125,7 @@
   "aghapy": ["ae:Aghapy.TV.ae"],
   "alkarma": ["ae:Alkarma.TV.Middle.East.1.ae"],
   "koogi": ["ae:Koogi.TV.ae"],
-  "al-zaeem": ["sam:AE4000052M"],
-  "akshin": ["sam:AE160000605"],
-  "comedy": ["sam:AE400006JB"],
-  "khalijiyat": ["sam:AE40000701"],
-  "shamiyat": ["sam:AE400008IQ"],
-  "shaghaf": ["sam:AE1600004O1"],
-  "mosalsalat": ["sam:AE1600005HV"],
-  "sold-out": ["sam:AE2200003UU"],
-  "cartoon": ["sam:AE22000051H"],
-  "abu-el-arousa": ["sam:AE2200009N5"],
-  "layali-el-helmeya": ["sam:AE220000451"],
-  "fawazeer": ["sam:AE2200006ID"],
-  "classics": ["sam:AE2200008XP"],
-  "nostalgia": ["sam:AE22000073D"],
-  "hekayat": ["sam:AE2200002KQ"],
-  "zee-aflam": ["sam:AE6000023V"],
-  "weyyak": ["sam:AE40000347"]
+  "2m-monde": ["ae:en:.2M.Monde.ae|ar:.2M.Monde.ae"],
+  "sharqiya-kalba": ["ae:en:.Sharqiya.from.Kalba.ae"]
  }
 }

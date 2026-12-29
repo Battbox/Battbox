@@ -1,7 +1,7 @@
 name: Other channels try-out (temporary)
 
-# One-off, on this side branch only: finds which free channels Shahid serves from its own servers and
-# whether they answer from Australia. What it finds goes to the branch other-channels-tryout-data.
+# One-off, on this side branch only: checks that the channels in the Other row play from Australia.
+# What it finds goes to the branch other-channels-tryout-data.
 
 "on":
   push:
@@ -17,11 +17,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-      - name: Look for Shahid's free channels
+      - name: Check the Other row from Australia
         run: |
           pip install -q playwright pillow
           mkdir -p "$RUNNER_TEMP/data"
-          python3 probe/find_shahid.py "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/data/log.txt"
+          python3 probe/check_other.py "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/data/log.txt"
       - name: Hand the answers back
         if: always()
         run: |
