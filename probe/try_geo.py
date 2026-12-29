@@ -22,8 +22,11 @@ def call(url, data=None):
 
 def measure(url, country, limit, method="GET"):
     u = urllib.parse.urlsplit(url)
+    request = {"method": method, "path": u.path, "headers": {"Origin": "https://battbox.github.io"}}
+    if u.query:
+        request["query"] = u.query
     body = {"type": "http", "target": u.netloc, "locations": [{"country": country, "limit": limit}],
-            "measurementOptions": {"protocol": "HTTPS", "request": {"method": method, "path": u.path, "query": u.query, "headers": {"Origin": "https://battbox.github.io"}}}}
+            "measurementOptions": {"protocol": "HTTPS", "request": request}}
     st, js, hd = call(API, body)
     if st not in (200, 202):
         return [{"err": "%s %s" % (st, json.dumps(js)[:160])}]
@@ -46,15 +49,20 @@ def show(r):
     ok = (r["body"] or "").lstrip().startswith("#EXTM3U")
     return "%s -> %s%s" % (r["where"], r["code"] if r["code"] else r["status"] + " " + r["raw"], " playlist" if ok else "")
 
-for c in channels:
-    url = c["streams"][0]
-    au = measure(url, "AU", 3)
-    us = measure(url, "US", 1)
-    print("%-18s %s" % (c["id"], urllib.parse.urlsplit(url).netloc[:62]), flush=True)
-    for r in au + us:
+FAST = "https://shd-amg-fast.edgenextcdn.net/tx%s/playlist.m3u8"
+ZEE = "https://amg01117-amg01117c7-amgplt0643.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01117-amg01117c7-amgplt0643/playlist.m3u8"
+byid = {c["id"]: c for c in channels}
+tests = [("control " + i, byid[i]["streams"][0]) for i in CONTROLS if i in byid]
+tests += [("Zee Aflam (catalogue address)", ZEE)]
+tests += [("Shahid free %s tx%s" % (n, t), FAST % t) for t, n in (("001", "Aflam"), ("002", "Tarab"), ("004", "Rabeh Saqer"), ("008", "Maraya"), ("010", "Bab Al Hara"),
+                                                           ("011", "Movies Action"), ("012", "Movies Thriller"), ("019", "Majid Al Mohandis"), ("029", "Fairuz"))]
+for name, url in tests:
+    au = measure(url, "AU", 2)
+    print("%-34s %s" % (name, urllib.parse.urlsplit(url).netloc[:56]), flush=True)
+    for r in au:
         print("      " + show(r), flush=True)
     good = next((r for r in au if "err" not in r and (r["body"] or "").lstrip().startswith("#EXTM3U")), None)
-    if good:      # follow it down from Australia: a rendition, then one segment
+    if good:
         var = next((l.strip() for l in good["body"].splitlines() if l.strip() and not l.startswith("#")), "")
         vurl = urllib.parse.urljoin(url, var)
         v = measure(vurl, "AU", 1)
@@ -63,6 +71,11 @@ for c in channels:
         if "err" not in vr and (vr["body"] or "").lstrip().startswith("#EXTM3U"):
             segs = [l.strip() for l in vr["body"].splitlines() if l.strip() and not l.startswith("#")]
             if segs:
-                s = measure(urllib.parse.urljoin(vurl, segs[len(segs) // 2]), "AU", 1, method="HEAD")
-                line += " | segment from AU: " + (show(s[0]) if s else "no answer") + " " + urllib.parse.urlsplit(urllib.parse.urljoin(vurl, segs[0])).netloc[:50]
+                sg = measure(urllib.parse.urljoin(vurl, segs[len(segs) // 2]), "AU", 1, method="HEAD")
+                line += " | segment from AU: " + (show(sg[0]) if sg else "no answer")
         print(line, flush=True)
+print("--- where do the blocked ones answer?")
+for cid in ("al-zaeem", "sold-out"):
+    for country in ("AE", "SA", "EG", "LB", "GB", "DE", "NZ", "SG", "CA"):
+        r = measure(byid[cid]["streams"][0], country, 1)
+        print("%-10s %s" % (cid, show(r[0]) if r else country + " no probe"), flush=True)
