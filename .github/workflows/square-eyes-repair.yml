@@ -2,8 +2,9 @@ name: Square Eyes nightly repair
 
 # Each night, in this order:
 #   1. tests every Square Eyes stream, and swaps in a backup or a new official address when one has died
-#   2. checks the TV guide's listings, lines up spares, and looks for new ones where they have gone
-#   3. has the guide rebuilt
+#   2. looks out for an official English Dragon Ball channel, to put in front of the Japanese one
+#   3. checks the TV guide's listings, lines up spares, and looks for new ones where they have gone
+#   4. has the guide rebuilt
 # Touches index.html, stream-health.json and guide-sources.json in square-eyes/, nothing else.
 
 "on":
@@ -16,6 +17,7 @@ name: Square Eyes nightly repair
     paths:
       - 'square-eyes/repair_streams.py'
       - 'square-eyes/repair_guide.py'
+      - 'square-eyes/watch_english.py'
       - 'square-eyes/watch_match.py'
       - '.github/workflows/square-eyes-repair.yml'
 
@@ -61,6 +63,13 @@ jobs:
       - name: Test and repair the streams
         run: python3 square-eyes/repair_streams.py ${{ github.ref != 'refs/heads/main' && '--dry-run' || '' }}
 
+      # Never stands in the way of the repair: if it cannot finish, it changes nothing.
+      - name: Look out for an English Dragon Ball channel
+        continue-on-error: true
+        run: |
+          python3 -m pip install -q --break-system-packages imageio-ffmpeg==0.6.0 || true
+          python3 square-eyes/watch_english.py ${{ github.ref != 'refs/heads/main' && '--dry-run' || '' }}
+
       - name: Check the page is still sound
         run: |
           python3 - <<'PY'
@@ -97,7 +106,7 @@ jobs:
         run: |
           msg="Square Eyes: nightly stream check"
           git diff --quiet -- square-eyes/index.html || msg="Square Eyes: nightly stream repair"
-          bash "$RUNNER_TEMP/save.sh" "$msg" square-eyes/index.html square-eyes/stream-health.json
+          bash "$RUNNER_TEMP/save.sh" "$msg" square-eyes/index.html square-eyes/stream-health.json square-eyes/guide-sources.json
 
       - name: Check and repair the TV guide's listings
         run: |
