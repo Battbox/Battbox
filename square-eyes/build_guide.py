@@ -34,8 +34,13 @@ XUMO = "https://valencia-app-mds.xumo.com/v2/"
 HOURS_AHEAD = 24
 LONGEST = 14 * 3600          # anything longer is a placeholder and not a programme
 
-# Channels whose listings are written in another language: the titles are kept, the write-ups are left out.
-NOT_ENGLISH = {"dbz"}
+# Feeds that are not in English, known by a mark in their address. watch_english.py looks out for an
+# English one to put in front of them.
+JAPANESE_DBZ = ("U2Ftc3VuZy1ubF9EcmFnb25iYWxsWmFuZEZyaWVuZHNfSExT", "U2Ftc3VuZy1iZV9EcmFnb25iYWxsWmFuZEZyaWVuZHNfSExT")
+# Listings that belong to one feed of a channel and to no other: {source: marks in that feed's address}
+GOES_WITH = {"S:NL1200003M6": JAPANESE_DBZ, "S:BE110000311": JAPANESE_DBZ}
+# Listings written in another language: the titles are kept, the write-ups are left out.
+NOT_ENGLISH = set(GOES_WITH)
 
 # channel id in index.html: (name, [sources])
 CHANNELS = {
@@ -354,10 +359,20 @@ def shorten(s, n=170):
     return s[:n - 1].rsplit(" ", 1)[0].rstrip(",;:. ") + "…"
 
 
+def fits(src, urls):
+    """False for listings that belong to another feed than the one this channel leads with."""
+    return src not in GOES_WITH or any(mark in urls[0] for mark in GOES_WITH[src])
+
+
+def hand_set(cid, urls):
+    """The sources set by hand for a channel, as far as they go with the feed it is playing."""
+    return [s for s in CHANNELS.get(cid, ("", []))[1] if fits(s, urls)]
+
+
 def pick_sources(cid, urls, g, book, say=print):
     """The sources for a channel, best first."""
     wrong = book.get("wrong", {}).get(cid, [])
-    hand = [s for s in CHANNELS.get(cid, ("", []))[1] if s not in wrong]
+    hand = [s for s in hand_set(cid, urls) if s not in wrong]
     more = [f["source"] for f in book.get("channels", {}).get(cid, []) if any(rs.same(f["for"], u) for u in urls[:1])]
     listed = hand + [s for s in more if s not in hand]
     exact = g.exact(urls[0])
@@ -394,7 +409,7 @@ def listing(cid, name, sources, g, late=False):
                 show = next((s for s, who in SHOWS.get(cid, []) if re.search(who, about)), "")
                 t, e = (show, t) if show else (t, e)
             first = first or src
-            rows.append([start, stop, t or name, e, "" if cid in NOT_ENGLISH else shorten(about)])
+            rows.append([start, stop, t or name, e, "" if src in NOT_ENGLISH else shorten(about)])
             last = stop
     # one long show split by the feed into equal pieces reads better as one
     merged = []
@@ -436,7 +451,7 @@ def main(out, if_older=0):
         rows, src = listing(cid, name, sources, g)
         if not rows:
             rows, src = [r for r in before.get(cid, []) if r[1] > now], came_from.get(cid)
-            if rows and rows[0][0] <= now:
+            if rows and rows[0][0] <= now and fits(src, c["urls"]):
                 kept.append(cid)
             else:
                 rows, src = listing(cid, name, sources, g, late=True)

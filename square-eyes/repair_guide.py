@@ -132,7 +132,7 @@ def main(dry):
 
     for c in channels:
         cid, main_url = c["id"], c["urls"][0]
-        hand = bg.CHANNELS.get(cid, ("", []))[1]
+        hand = bg.hand_set(cid, c["urls"])
         said = []
         exact = g.exact(main_url)
         if exact and g.ahead(exact):                # the stream's own guide is there to judge the others by
