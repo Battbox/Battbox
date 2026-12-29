@@ -1074,7 +1074,8 @@ function drawBox(list) {
   if (at >= 0) box.children[Math.min(at, box.children.length - 1)].focus({ preventScroll: true });
   // sits just above the button that opened it, or low in the middle when a key did
   const r = ccFrom && ccFrom.offsetParent ? ccFrom.getBoundingClientRect() : null, w = $('ccbox').offsetWidth, h = $('ccbox').offsetHeight;
-  $('ccbox').style.left = Math.round(Math.max(8, Math.min((r ? r.left + r.width / 2 : innerWidth / 2) - w / 2, innerWidth - w - 8))) + 'px';
+  const wide = document.documentElement.clientWidth || innerWidth;                  // leaves a scroll bar clear
+  $('ccbox').style.left = Math.round(Math.max(8, Math.min((r ? r.left + r.width / 2 : wide / 2) - w / 2, wide - w - 8))) + 'px';
   $('ccbox').style.top = Math.round(Math.max(8, (r ? r.top : innerHeight - 90) - h - 10)) + 'px';
 }
 function openBox(from) {
