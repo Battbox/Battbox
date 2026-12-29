@@ -2338,6 +2338,19 @@ function startStream(useNative, webOnly) {
     });
     hls.loadSource(url);
     hls.attachMedia(vid);
+    // Some streams list a segment from a moment before its first picture. The player then waits
+    // just short of that picture for ever, with the next minute already loaded. Step over the gap.
+    var hop = setInterval(function () {
+      if (my !== gen || !hls) { clearInterval(hop); return; }
+      var b = vid.buffered, t = vid.currentTime, i;
+      for (i = 0; i < b.length; i++) {
+        if (t >= b.start(i) - 0.05 && t < b.end(i)) return;       // inside what has arrived: nothing to do
+        if (b.start(i) > t && b.start(i) - t < 12 && b.end(i) - b.start(i) > 1) {
+          try { vid.currentTime = b.start(i) + 0.05; } catch (e) {}
+          return;
+        }
+      }
+    }, 700);
     hls.on(Hls.Events.MANIFEST_PARSED, function () {
       if (my !== gen) return;
       // the source answered: allow extra time for the first picture (slow Wi-Fi, TV sticks)
