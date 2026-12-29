@@ -644,6 +644,12 @@ const fmt = new Intl.DateTimeFormat('en-AU', { hour: 'numeric', minute: '2-digit
 const clock = s => fmt.format(new Date(s * 1000)).replace(/\u202f/g, ' ');
 const nowS = () => Date.now() / 1000;
 const has = c => B.classList.contains(c);
+// Inside the Square Eyes app for TVs and phones, which already fills the screen
+const APP = /SquareEyesApp\//.test(navigator.userAgent);
+// Notes for the app's own test run (address ending ?diag=1). They go to the device's log.
+const DIAG = /[?&]diag=1/.test(location.search);
+const say = DIAG ? s => { try { console.log('SQE: ' + s); } catch (e) {} } : () => {};
+const called = n => !n || n === B ? 'none' : n.id || (n.textContent || '').trim().slice(0, 28);
 const read = (k, or) => { try { return JSON.parse(store.get(k)) || or; } catch (e) { return or; } };
 
 // ---- draw the tapes ----
@@ -859,6 +865,7 @@ function tune(i) {
   const c = CH[i];
   c.el.classList.add('on'); if (c.row) c.row.classList.add('on');
   store.set('se.last', c.id);
+  say('tune ' + (c.i + 1) + '. ' + c.name);
   B.classList.remove('lost', 'peek');
   info(); snow(true); osd(); load();
 }
@@ -909,6 +916,7 @@ function play() {
 }
 v.addEventListener('playing', () => {
   clearTimeout(timer);
+  say('playing ' + (cur + 1) + '. ' + CH[cur].name + ' ' + v.videoWidth + 'x' + v.videoHeight + ' muted=' + v.muted + ' by=' + (hls ? 'hls.js' : 'browser'));
   lead(CH[cur], src); src = 0;
   if (has('tuning')) osd();
   B.classList.remove('tuning', 'lost'); snow(false); captions(); card();
@@ -1060,7 +1068,9 @@ function captions() {
     const mode = pick && t === pick.t ? 'showing' : hls ? 'hidden' : 'disabled';
     if (t.mode !== mode) t.mode = mode;
   }
-  $('cct').textContent = !pick ? 'Captions off' : pick.name === 'Captions' ? 'Captions on' : pick.name + ' captions';
+  const label = !pick ? 'Captions off' : pick.name === 'Captions' ? 'Captions on' : pick.name + ' captions';
+  if ($('cct').textContent !== label) say('captions ' + label + ' of ' + (list.map(o => o.name).join(',') || 'none'));
+  $('cct').textContent = label;
   if (!$('ccbox').hidden) drawBox(list);
 }
 function drawBox(list) {
@@ -1100,6 +1110,7 @@ function openBox(from) {
   ccFrom = from || null; $('ccbox').hidden = false; $('kcc').setAttribute('aria-expanded', 'true');
   try { history.pushState({ cc: 1 }, ''); ccPushed = true; } catch (e) {}          // so Back closes the box, in the TV app too
   drawBox();
+  say('box open ' + [].map.call($('ccopts').children, b => b.textContent).join(','));
   if (has('watch')) { B.classList.add('show'); clearTimeout(osdT); }                // the buttons stay up while you choose
   if (has('key')) ($('ccopts').querySelector('[aria-checked=true]') || $('ccopts').firstChild).focus({ preventScroll: true });
 }
@@ -1108,6 +1119,7 @@ function closeBox(back) {
   if (box.hidden) return;
   const inside = box.contains(document.activeElement);
   box.hidden = true; $('kcc').setAttribute('aria-expanded', 'false');
+  say('box closed');
   if (ccPushed) { ccPushed = false; ccSkip = true; try { history.back(); } catch (e) { ccSkip = false; } }   // take our Back step away again
   if (back && has('key') && ccFrom && ccFrom.offsetParent) ccFrom.focus({ preventScroll: true }); else if (inside) document.activeElement.blur();
   if (has('watch')) osd();
@@ -1172,10 +1184,11 @@ function watch(on) {
   if (on === has('watch')) return;
   closeBox();
   B.classList.toggle('watch', on);
+  say('watch ' + on);
   if (on) {
     try { history.pushState({ watch: 1 }, ''); pushed = true; } catch (e) {}   // so Back returns to the channels
     const root = document.documentElement;
-    if (root.requestFullscreen) {
+    if (!APP && root.requestFullscreen) {
       const p = root.requestFullscreen();
       if (p) p.then(() => { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); }).catch(() => {});
     }
@@ -1188,6 +1201,7 @@ function watch(on) {
   }
 }
 addEventListener('popstate', () => {
+  say('back');
   if (ccSkip) { ccSkip = false; return; }                // our own step back after the captions box closed
   if (ccPushed) { ccPushed = false; return closeBox(true); }   // Back with the captions box open only closes the box
   if (has('watch')) { pushed = false; watch(false); }
@@ -1338,6 +1352,26 @@ setInterval(() => {
 setInterval(loadGuide, 20 * 60000);
 setInterval(recheck, 30 * 60000);
 addEventListener('online', () => { if (has('lost')) tune(cur); });
+
+// The app tells the page when it goes to the background and when it comes back,
+// so a channel doesn't keep talking behind the TV's home screen.
+let away = 0;
+window.sqeApp = what => {
+  say('app ' + what);
+  if (what === 'pause') { away = cur >= 0 && !v.paused ? Date.now() : 0; v.pause(); }
+  else if (what === 'resume' && away) {
+    const gone = Date.now() - away; away = 0;
+    if (gone > 60000 || !hls) return tune(cur);          // long gone: tune in afresh
+    if (hls.liveSyncPosition) v.currentTime = hls.liveSyncPosition;
+    play();
+  }
+};
+if (DIAG) {
+  addEventListener('keydown', e => setTimeout(() => say('key ' + e.key + ' focus=' + called(document.activeElement) + ' view=' + (B.dataset.view || 'channels') + ' watch=' + has('watch') + ' box=' + !$('ccbox').hidden), 0));
+  addEventListener('error', e => say('error ' + e.message));
+  setInterval(() => say('time ' + v.currentTime.toFixed(1) + ' paused=' + v.paused + ' ready=' + v.readyState + ' lost=' + has('lost')), 5000);
+  say('ready channels=' + CH.length + ' app=' + APP + ' tv=' + / \(tv\)/.test(navigator.userAgent) + ' size=' + innerWidth + 'x' + innerHeight + ' ratio=' + devicePixelRatio);
+}
 let resizeT = 0;
 addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (B.dataset.view === 'guide' && !has('watch')) drawGuide(); }, 250); });
 
