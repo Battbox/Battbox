@@ -241,6 +241,7 @@ video{object-fit:contain;background:#000}
 @media(min-width:860px) and (max-height:620px){
   #kinds button{padding:6px 9px;font-size:14px;min-height:34px;margin:0 4px 5px 0}
   #iabout{display:none}
+  #ititle,#iep,#iwhen{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* a long title must not push the buttons off a TV screen */
   #keys{grid-gap:5px}#keys button{font-size:12px;letter-spacing:-.01em;padding:6px 1px}#kfull{font-size:14px!important;white-space:nowrap}#kfull svg{margin:0 6px 0 0}
   [data-view=guide] #iabout{display:-webkit-box}
   #set{max-width:calc((100vh - 284px)*1.78 + 24px)}
