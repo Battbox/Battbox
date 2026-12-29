@@ -1,0 +1,20 @@
+name: Other channels try-out (temporary)
+
+# One-off, on this side branch only: checks that the 17 new channels' streams play the way the app loads them.
+
+"on":
+  push:
+    branches: [other-channels-tryout]
+    paths: ['probe/**', '.github/workflows/other-channels-tryout.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  tryout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Do the new streams play?
+        run: python3 probe/try_streams.py
