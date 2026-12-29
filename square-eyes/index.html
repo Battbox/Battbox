@@ -160,7 +160,13 @@ video{object-fit:contain;background:#000}
 #ccopts button[aria-checked=true]:before{background:var(--osd);border-color:var(--osd)}
 #ccnote{font-size:13px;line-height:1.35;color:#b5b3c2;padding:6px 10px 5px;max-width:250px}
 #ccnote:empty{display:none}
-@media(min-width:860px){.watch #ccbox{min-width:260px}.watch #ccopts button{min-height:52px;font-size:19px}.watch #cchead,.watch #ccnote{font-size:15px}}
+#ccmore{border-top:2px solid var(--moulding);margin-top:6px;padding-top:6px}
+#ccsize{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:8px 12px 8px 10px;border-radius:4px;font-size:15px}
+#ccsize b{font-weight:400;color:var(--osd);margin-left:18px}
+@media(min-width:860px){.watch #ccbox{min-width:260px}.watch #ccopts button,.watch #ccsize{min-height:52px;font-size:19px}.watch #cchead,.watch #ccnote{font-size:15px}}
+/* caption text size, set in the box */
+.cc-s #v::cue{font-size:75%}
+.cc-l #v::cue{font-size:145%}
 
 /* full screen */
 #bar{display:none}
@@ -318,6 +324,7 @@ video{object-fit:contain;background:#000}
   <div id="cchead">Captions</div>
   <div id="ccopts" role="radiogroup" aria-label="Captions"></div>
   <div id="ccnote"></div>
+  <div id="ccmore"><button id="ccsize"><span>Text size</span><b id="ccsz">Medium</b></button></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js"></script>
@@ -832,7 +839,7 @@ $('vguide').onclick = () => view('guide');
 
 // ---- tuning ----
 let cur = -1, src = 0, hls = null, timer = 0, osdT = 0, skipT = 0, tries = 0, watched = 0, step = 1;
-let wantMute = false, forced = false, ccWant = read('se.cc', null), ccFrom = null, before = -1, stalls = [];
+let wantMute = false, forced = false, ccWant = read('se.cc', null), ccFrom = null, ccSize = store.get('se.ccs') || 'm', ccPushed = false, ccSkip = false, before = -1, stalls = [];
 
 function pick(i, stay) {
   gesture();
@@ -1078,9 +1085,20 @@ function drawBox(list) {
   $('ccbox').style.left = Math.round(Math.max(8, Math.min((r ? r.left + r.width / 2 : wide / 2) - w / 2, wide - w - 8))) + 'px';
   $('ccbox').style.top = Math.round(Math.max(8, (r ? r.top : innerHeight - 90) - h - 10)) + 'px';
 }
+// Caption text size: one press steps to the next size. Kept for next time.
+const SIZES = [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']];
+function sizeCues(next) {
+  let i = SIZES.map(x => x[0]).indexOf(ccSize);
+  if (i < 0) i = 1;
+  if (next) { i = (i + 1) % SIZES.length; store.set('se.ccs', SIZES[i][0]); }
+  ccSize = SIZES[i][0];
+  B.classList.toggle('cc-s', ccSize === 's'); B.classList.toggle('cc-l', ccSize === 'l');
+  $('ccsz').textContent = SIZES[i][1];
+}
 function openBox(from) {
   gesture();
   ccFrom = from || null; $('ccbox').hidden = false; $('kcc').setAttribute('aria-expanded', 'true');
+  try { history.pushState({ cc: 1 }, ''); ccPushed = true; } catch (e) {}          // so Back closes the box, in the TV app too
   drawBox();
   if (has('watch')) { B.classList.add('show'); clearTimeout(osdT); }                // the buttons stay up while you choose
   if (has('key')) ($('ccopts').querySelector('[aria-checked=true]') || $('ccopts').firstChild).focus({ preventScroll: true });
@@ -1090,6 +1108,7 @@ function closeBox(back) {
   if (box.hidden) return;
   const inside = box.contains(document.activeElement);
   box.hidden = true; $('kcc').setAttribute('aria-expanded', 'false');
+  if (ccPushed) { ccPushed = false; ccSkip = true; try { history.back(); } catch (e) { ccSkip = false; } }   // take our Back step away again
   if (back && has('key') && ccFrom && ccFrom.offsetParent) ccFrom.focus({ preventScroll: true }); else if (inside) document.activeElement.blur();
   if (has('watch')) osd();
 }
@@ -1168,7 +1187,11 @@ function watch(on) {
     home();
   }
 }
-addEventListener('popstate', () => { if (has('watch')) { pushed = false; watch(false); } });
+addEventListener('popstate', () => {
+  if (ccSkip) { ccSkip = false; return; }                // our own step back after the captions box closed
+  if (ccPushed) { ccPushed = false; return closeBox(true); }   // Back with the captions box open only closes the box
+  if (has('watch')) { pushed = false; watch(false); }
+});
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) watch(false); });
 
 function surf(n, auto) {
@@ -1192,6 +1215,7 @@ $('kdn').onclick = $('bdn').onclick = () => surf(-1);
 $('ksnd').onclick = mute;
 $('kcc').onclick = () => toggleBox($('kcc'));
 $('bcc').onclick = () => toggleBox($('bcc'));
+$('ccsize').onclick = () => sizeCues(true);
 $('kfull').onclick = () => { gesture(); watch(true); };
 $('bguide').onclick = () => watch(false);
 
@@ -1269,7 +1293,7 @@ document.addEventListener('keydown', e => {
   const back = k === 'Escape' || k === 'Backspace' || k === 'GoBack' || k === 'BrowserBack';
   const ccKey = k === 'c' || k === 'C' || k === 'Subtitle' || k === 'ClosedCaptionToggle';
   if (!$('ccbox').hidden) {                              // the captions box: up and down choose, back or sideways closes
-    const opts = [].slice.call($('ccopts').children), at = opts.indexOf(document.activeElement);
+    const opts = [].slice.call($('ccbox').querySelectorAll('button')), at = opts.indexOf(document.activeElement);
     if (d && d[1]) { e.preventDefault(); opts[at < 0 ? (d[1] > 0 ? 0 : opts.length - 1) : (at + d[1] + opts.length) % opts.length].focus({ preventScroll: true }); return; }
     if (k === 'Enter' || k === ' ') { if (at < 0) { e.preventDefault(); ($('ccopts').querySelector('[aria-checked=true]') || opts[0]).focus({ preventScroll: true }); } return; }
     if (back || d || ccKey) { e.preventDefault(); return closeBox(true); }
@@ -1318,7 +1342,7 @@ let resizeT = 0;
 addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (B.dataset.view === 'guide' && !has('watch')) drawGuide(); }, 250); });
 
 const lastId = store.get('se.last');
-filter(); refresh(); sound(); captions();
+filter(); refresh(); sound(); captions(); sizeCues();
 tune(Math.max(0, CH.findIndex(c => c.id === lastId)));
 if (innerWidth >= 860) focus(CH[cur].el);
 loadGuide();
