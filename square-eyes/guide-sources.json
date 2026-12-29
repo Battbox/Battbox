@@ -69,13 +69,6 @@
   ],
   "barney": [
    {
-    "source": "S:CA3900028KU",
-    "from": "Samsung TV Plus",
-    "how": "agrees with the one in use",
-    "for": "https://d29h829bjuxghm.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99993100",
-    "since": "2026-12-28"
-   },
-   {
     "source": "L:99993100",
     "from": "LG Channels",
     "how": "agrees with the one in use",
@@ -99,20 +92,45 @@
     "since": "2026-12-28"
    }
   ],
-  "beantoon": [
+  "bean": [
    {
-    "source": "S:CA1700005X1",
-    "from": "Samsung TV Plus",
+    "source": "P:671a924b79fce6628115432c",
+    "from": "Plex",
     "how": "agrees with the one in use",
-    "for": "https://amg00627-amg00627c23-samsung-au-4110.playouts.now.amagi.tv/playlist.m3u8",
-    "since": "2026-12-28"
+    "for": "https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8",
+    "since": "2026-12-29"
    },
    {
-    "source": "S:US170002608",
+    "source": "G:671a924b79fce6628115432c",
+    "from": "Plex",
+    "how": "agrees with the one in use",
+    "for": "https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8",
+    "since": "2026-12-29"
+   }
+  ],
+  "beantoon": [
+   {
+    "source": "S:AU9000078T",
     "from": "Samsung TV Plus",
     "how": "agrees with the one in use",
     "for": "https://amg00627-amg00627c23-samsung-au-4110.playouts.now.amagi.tv/playlist.m3u8",
-    "since": "2026-12-28"
+    "since": "2026-12-29"
+   },
+   {
+    "source": "S:NZ2100004AR",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://amg00627-amg00627c23-samsung-au-4110.playouts.now.amagi.tv/playlist.m3u8",
+    "since": "2026-12-29"
+   }
+  ],
+  "boss": [
+   {
+    "source": "S:AU2100015AV",
+    "from": "Samsung TV Plus",
+    "how": "same pictures",
+    "for": "https://0f2817f2649f4da08e485b841cfd83b5.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/LG-au_UndercoverBoss/playlist.m3u8",
+    "since": "2026-12-29"
    }
   ],
   "buzzr": [
@@ -163,6 +181,22 @@
     "since": "2026-12-28"
    }
   ],
+  "cats": [
+   {
+    "source": "S:AU90000946",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://d1l7vcuh4hn9ei.cloudfront.net/8OutOf10Cats_GB.m3u8",
+    "since": "2026-12-29"
+   },
+   {
+    "source": "S:NZ21000061N",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://d1l7vcuh4hn9ei.cloudfront.net/8OutOf10Cats_GB.m3u8",
+    "since": "2026-12-29"
+   }
+  ],
   "cheaters": [
    {
     "source": "L:99993001",
@@ -170,6 +204,13 @@
     "how": "agrees with the one in use",
     "for": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99993001",
     "since": "2026-12-28"
+   },
+   {
+    "source": "S:AU2100026M9",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99993001",
+    "since": "2026-12-29"
    }
   ],
   "columbo": [
@@ -229,6 +270,22 @@
     "since": "2026-12-28"
    }
   ],
+  "dine": [
+   {
+    "source": "S:AUBD1800015LI",
+    "from": "Samsung TV Plus",
+    "how": "same pictures",
+    "for": "https://amg00654-itv-amg00654c2-samsung-au-925.playouts.now.amagi.tv/itv-cdwmug/playlist.m3u8",
+    "since": "2026-12-29"
+   },
+   {
+    "source": "S:NZ900004SB",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://amg00654-itv-amg00654c2-samsung-au-925.playouts.now.amagi.tv/itv-cdwmug/playlist.m3u8",
+    "since": "2026-12-29"
+   }
+  ],
   "dog": [
    {
     "source": "S:CA900006X7",
@@ -261,13 +318,27 @@
     "since": "2026-12-28"
    }
   ],
-  "fbi": [
+  "fear": [
    {
-    "source": "P:6582a024a90606db3c841b1b",
+    "source": "P:651600fb2ff655e77635c62a",
     "from": "Plex",
     "how": "agrees with the one in use",
-    "for": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984085",
-    "since": "2026-12-28"
+    "for": "https://amg00627-banijaygroup-fearfactor-samsungau-9vdod.amagi.tv/playlist/amg00627-banijaygroup-fearfactor-samsungau/playlist.m3u8",
+    "since": "2026-12-29"
+   },
+   {
+    "source": "G:651600fb2ff655e77635c62a",
+    "from": "Plex",
+    "how": "agrees with the one in use",
+    "for": "https://amg00627-banijaygroup-fearfactor-samsungau-9vdod.amagi.tv/playlist/amg00627-banijaygroup-fearfactor-samsungau/playlist.m3u8",
+    "since": "2026-12-29"
+   },
+   {
+    "source": "S:AUBC4700003QG",
+    "from": "Samsung TV Plus",
+    "how": "same pictures",
+    "for": "https://amg00627-banijaygroup-fearfactor-samsungau-9vdod.amagi.tv/playlist/amg00627-banijaygroup-fearfactor-samsungau/playlist.m3u8",
+    "since": "2026-12-29"
    }
   ],
   "fifth": [
@@ -277,6 +348,13 @@
     "how": "agrees with the one in use",
     "for": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984041",
     "since": "2026-12-28"
+   },
+   {
+    "source": "S:AU2100025UJ",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984041",
+    "since": "2026-12-29"
    }
   ],
   "getcom": [
@@ -318,6 +396,29 @@
     "how": "agrees with the one in use",
     "for": "https://amg00426-lds-amg00426c17-lg-au-10349.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00426-littledotstudiofast-mosthaunted-lgau/playlist.m3u8",
     "since": "2026-12-28"
+   }
+  ],
+  "hells": [
+   {
+    "source": "S:AUBD1800017S9",
+    "from": "Samsung TV Plus",
+    "how": "same pictures",
+    "for": "https://amg00654-itv-amg00654c1-samsung-au-1072.playouts.now.amagi.tv/itv-hellskitchen-samsung/playlist.m3u8",
+    "since": "2026-12-29"
+   },
+   {
+    "source": "S:GBBC300002SA",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://amg00654-itv-amg00654c1-samsung-au-1072.playouts.now.amagi.tv/itv-hellskitchen-samsung/playlist.m3u8",
+    "since": "2026-12-29"
+   },
+   {
+    "source": "G:68dcb9f59beaa3a402966db8",
+    "from": "Plex",
+    "how": "agrees with the one in use",
+    "for": "https://amg00654-itv-amg00654c1-samsung-au-1072.playouts.now.amagi.tv/itv-hellskitchen-samsung/playlist.m3u8",
+    "since": "2026-12-29"
    }
   ],
   "hillbillies": [
@@ -374,6 +475,13 @@
   ],
   "marvels": [
    {
+    "source": "S:GB2700009R7",
+    "from": "Samsung TV Plus",
+    "how": "same pictures",
+    "for": "https://9763a5ac.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYXVfTW9kZXJuTWFydmVsc19ITFM/playlist.m3u8",
+    "since": "2026-12-28"
+   },
+   {
     "source": "S:CA900004R3",
     "from": "Samsung TV Plus",
     "how": "agrees with the one in use",
@@ -384,13 +492,6 @@
     "source": "R:f2ad636c723a58b78276ee28f5edba58",
     "from": "Roku",
     "how": "agrees with the one in use",
-    "for": "https://9763a5ac.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYXVfTW9kZXJuTWFydmVsc19ITFM/playlist.m3u8",
-    "since": "2026-12-28"
-   },
-   {
-    "source": "S:GB2700009R7",
-    "from": "Samsung TV Plus",
-    "how": "same pictures",
     "for": "https://9763a5ac.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYXVfTW9kZXJuTWFydmVsc19ITFM/playlist.m3u8",
     "since": "2026-12-28"
    }
@@ -452,6 +553,13 @@
     "how": "agrees with the one in use",
     "for": "https://d1cgf0ptrv4t22.cloudfront.net/Mythbusters_GB.m3u8",
     "since": "2026-12-28"
+   },
+   {
+    "source": "S:AUBD18000182E",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://d1cgf0ptrv4t22.cloudfront.net/Mythbusters_GB.m3u8",
+    "since": "2026-12-29"
    }
   ],
   "newdet": [
@@ -520,6 +628,15 @@
     "since": "2026-12-28"
    }
   ],
+  "pop": [
+   {
+    "source": "G:664e9f11e8824b0c34762789",
+    "from": "Plex",
+    "how": "agrees with the one in use",
+    "for": "https://amg01753-narrativeentert-popkids-samsunguk-yjjil.amagi.tv/playlist/amg01753-narrativeentert-popkids-samsunguk/playlist.m3u8",
+    "since": "2026-12-29"
+   }
+  ],
   "prairie": [
    {
     "source": "R:54478298594f574c88887ed70a086267",
@@ -536,6 +653,15 @@
     "how": "agrees with the one in use",
     "for": "https://linear-899.frequency.stream/mt/vizio/899/hls/master/playlist.m3u8",
     "since": "2026-12-28"
+   }
+  ],
+  "robotwars": [
+   {
+    "source": "G:6470477fe536e0faaf10be9d",
+    "from": "Plex",
+    "how": "agrees with the one in use",
+    "for": "https://mechtvltd-mechplus-1-gb.samsung.wurl.tv/playlist.m3u8",
+    "since": "2026-12-29"
    }
   ],
   "ross": [
@@ -561,6 +687,20 @@
     "how": "same pictures",
     "for": "https://amg02189-amg02189c1-samsung-au-5798.playouts.now.amagi.tv/playlist.m3u8",
     "since": "2026-12-28"
+   },
+   {
+    "source": "S:AU21000024J",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://amg02189-amg02189c1-samsung-au-5798.playouts.now.amagi.tv/playlist.m3u8",
+    "since": "2026-12-29"
+   },
+   {
+    "source": "S:NZ2100008XA",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://amg02189-amg02189c1-samsung-au-5798.playouts.now.amagi.tv/playlist.m3u8",
+    "since": "2026-12-29"
    }
   ],
   "snl": [
@@ -586,6 +726,13 @@
     "how": "agrees with the one in use",
     "for": "https://dtwdcugadwtnw.cloudfront.net/master.m3u8",
     "since": "2026-12-28"
+   },
+   {
+    "source": "S:AUBD41000072G",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://dtwdcugadwtnw.cloudfront.net/master.m3u8",
+    "since": "2026-12-29"
    }
   ],
   "stargate": [
@@ -595,6 +742,13 @@
     "how": "agrees with the one in use",
     "for": "https://linear-1082.frequency.stream/dist/lg-us/1082/hls/master/playlist.m3u8",
     "since": "2026-12-28"
+   },
+   {
+    "source": "S:AU1700005J8",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://linear-1082.frequency.stream/dist/lg-us/1082/hls/master/playlist.m3u8",
+    "since": "2026-12-29"
    }
   ],
   "strawberry": [
@@ -611,6 +765,22 @@
     "how": "agrees with the one in use",
     "for": "https://d2tdny619yw5x1.cloudfront.net/master.m3u8",
     "since": "2026-12-28"
+   }
+  ],
+  "teletubbies": [
+   {
+    "source": "S:AUBD4100008J7",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://dy9gbyiaxw0rb.cloudfront.net/master.m3u8",
+    "since": "2026-12-29"
+   },
+   {
+    "source": "S:NZ1000006IC",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://dy9gbyiaxw0rb.cloudfront.net/master.m3u8",
+    "since": "2026-12-29"
    }
   ],
   "topgear": [
@@ -695,6 +865,13 @@
     "how": "agrees with the one in use",
     "for": "https://amg00627-banijaygroup-wipeoutxtraau-samsungau-ashbl.amagi.tv/playlist/amg00627-banijaygroup-wipeoutxtraau-samsungau/playlist.m3u8",
     "since": "2026-12-28"
+   },
+   {
+    "source": "S:NZBD1100005DC",
+    "from": "Samsung TV Plus",
+    "how": "agrees with the one in use",
+    "for": "https://amg00627-banijaygroup-wipeoutxtraau-samsungau-ashbl.amagi.tv/playlist/amg00627-banijaygroup-wipeoutxtraau-samsungau/playlist.m3u8",
+    "since": "2026-12-29"
    }
   ],
   "witness": [
@@ -726,6 +903,9 @@
   ]
  },
  "wrong": {
+  "barney": [
+   "S:US1600011FY"
+  ],
   "dickvan": [
    "R:b84d4953c086589c9d5202b7895552a7"
   ],
@@ -735,22 +915,20 @@
   ]
  },
  "tried": {
-  "dine": {
-   "S:GBBC9000062G": {
-    "times": 1,
-    "last": "2026-12-28"
-   }
-  },
-  "fear": {
-   "S:USBB2300002Q6": {
-    "times": 1,
-    "last": "2026-12-28"
-   }
-  },
   "gags": {
    "S:USBC4400004KK": {
+    "times": 2,
+    "last": "2026-12-29"
+   }
+  },
+  "nowrock": {
+   "S:AUBA40000143R": {
     "times": 1,
-    "last": "2026-12-28"
+    "last": "2026-12-29"
+   },
+   "S:NZBC1700005DD": {
+    "times": 1,
+    "last": "2026-12-29"
    }
   }
  }
