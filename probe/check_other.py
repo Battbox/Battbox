@@ -78,11 +78,11 @@ def chain(url):
         media_text = good[0]["body"].lstrip()
     segs = [l.strip() for l in media_text.splitlines() if l.strip() and not l.startswith("#")]
     if not segs: return False, " > ".join(steps + ["no pictures listed"])
-    seg_url, rows, trail = follow(urllib.parse.urljoin(media_url, segs[-1]), 2)
+    seg_url, rows, trail = follow(urllib.parse.urljoin(media_url, segs[len(segs) // 2]), 2)   # a middle one, as the nightly check does: the newest may not be out yet
     steps.append("picture " + ", ".join(str(r["status"]) for r in rows))
     return all(r["status"] in (200, 206) for r in rows), " > ".join(steps)
 
-chans = [c for c in ss.read_channels(open(os.path.join(HERE, "..", "libnan-tv.html"), encoding="utf-8").read()) if c["cat"] == "Other"]
+chans = [c for c in ss.read_channels(open(os.path.join(HERE, "..", "libnan-tv.html"), encoding="utf-8").read()) if c["cat"] == "Other" or c["id"] in ("jordan-drama", "jordan-comedy")]
 print("%d channels in Other" % len(chans))
 res, looks = [], []
 for c in chans:
