@@ -16,5 +16,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - name: Do the new streams play?
-        run: python3 probe/try_streams.py
+      - name: Do the new channels show a picture in Chrome?
+        run: |
+          pip install -q playwright
+          python3 probe/try_browser.py
