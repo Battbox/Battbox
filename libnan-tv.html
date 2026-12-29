@@ -2646,7 +2646,7 @@ function startGuide() {
     if (curScreen !== 'guide') return;
     var t = nowS(), line = $('g-line');
     if (Math.floor(t / 1800) * 1800 !== G.t0) paintGuide(true);      // a half hour has gone by: move the window on
-    else { if (line) line.style.left = gx(t) + 'px'; if (G.sel) guideInfo(G.sel.id, G.sel.k); }
+    else { if (line) line.style.left = gx(t) + 'px'; if (G.sel) guideInfo(G.sel.id, G.sel.k, G.sel.n); }
   }, 30000);
 }
 // The line under the channel name in the player: what is on, and what is next.
@@ -2736,7 +2736,7 @@ function paintGuide(keep) {
   if (row) { guideFillRow(row); gFocus(held.who ? row.firstChild : guideCellAt(row, Math.max(held.at, t)) || row.firstChild); }
   var sel = G.sel && G.ids.indexOf(G.sel.id) >= 0 ? G.sel : null;
   if (!sel && list.length) { var p0 = showAt(list[0].id, t); sel = { id: list[0].id, k: p0 ? showsOf(list[0].id).indexOf(p0) : -1 }; }
-  if (sel) guideInfo(sel.id, sel.k); else guideInfo(null);
+  if (sel) guideInfo(sel.id, sel.k, sel.n); else guideInfo(null);
 }
 function guideRow(id) { return id ? $('g-inner').querySelector('.g-row[data-id="' + id + '"]') : null; }
 // Rows are filled with their programmes only when they come near the screen.
@@ -2749,26 +2749,38 @@ function guideFill() {
 function guideFillRow(row) {
   if (!row || row.getAttribute('data-f')) return;
   row.setAttribute('data-f', '1');
-  var id = row.getAttribute('data-id'), shows = showsOf(id), t = nowS(), done = G.t0, h = '', k, p;
-  function cell(a, b, k) {
+  var id = row.getAttribute('data-id'), shows = showsOf(id), t = nowS(), done = G.t0, h = '', k, p, n, end;
+  // n > 1: a run of short items (songs, cartoons, bulletins) that share this cell
+  function cell(a, b, k, n) {
     var L = gx(Math.max(a, G.t0)), w = gx(Math.min(b, G.t1)) - L - 2;
     if (w < 4) return;
-    var p = k >= 0 ? shows[k] : null, txt = '';
+    var p = k >= 0 ? shows[k] : null, txt = '', i;
+    if (n > 1) { for (i = k; i < k + n; i++) { if (shows[i][0] <= t && t < shows[i][1]) p = shows[i]; } }
     if (w > 36) {
       if (!p) txt = w > 150 ? '<b>No programme details</b>' : '';
-      else txt = '<b>' + esc(showTitle(p)) + '</b>' + (p[2] && p[3] ? '<span class="ar">' + esc(p[3]) + '</span>' : '<span>' + clockT(p[0]) + (p[4] ? ' · ' + esc(p[4]) : '') + '</span>');
+      else if (n > 1) txt = '<b' + (p[2] ? '' : ' class="ar"') + '>' + esc(showTitle(p)) + '</b><span>' + clockT(p[0]) + ' · and ' + (n - 1) + ' more</span>';
+      else txt = '<b' + (p[2] ? '' : ' class="ar"') + '>' + esc(showTitle(p)) + '</b>' + (p[2] && p[3] ? '<span class="ar">' + esc(p[3]) + '</span>' : '<span>' + clockT(p[0]) + (p[4] ? ' · ' + esc(p[4]) : '') + '</span>');
     }
-    h += '<button class="g-cell' + (!p ? ' none' : (a <= t && t < b ? ' now' : '')) + '" data-id="' + id + '" data-k="' + k +
+    h += '<button class="g-cell' + (!p ? ' none' : (a <= t && t < b ? ' now' : '')) + '" data-id="' + id + '" data-k="' + k + (n > 1 ? '" data-n="' + n : '') +
       '" data-a="' + Math.round(a) + '" data-b="' + Math.round(b) + '" style="left:' + L + 'px;width:' + w + 'px">' + txt + '</button>';
   }
+  // too narrow to carry its own title
+  function small(p) { return (Math.min(p[1], G.t1) - Math.max(p[0], G.t0)) / 60 * G.ppm < 42; }
   // a stretch with no listing is drawn in three-hour pieces, so its label is never far away
   function gap(a, b) { for (var s = a; s < b; s += 10800) cell(s, Math.min(b, s + 10800), -1); }
   for (k = 0; k < shows.length; k++) {
     p = shows[k];
     if (p[1] <= G.t0 || p[0] >= G.t1) continue;
     if (p[0] - done > 120) gap(done, p[0]);
-    cell(Math.max(p[0], done), p[1], k);
-    done = Math.max(done, p[1]);
+    n = 1;
+    if (small(p)) {     // short items in a row become one cell, an hour long at most
+      while (k + n < shows.length && small(shows[k + n]) && shows[k + n][0] < G.t1 &&
+             shows[k + n][0] - shows[k + n - 1][1] <= 120 && shows[k + n][1] - p[0] <= 3600) n++;
+    }
+    end = shows[k + n - 1][1];
+    cell(Math.max(p[0], done), end, k, n);
+    done = Math.max(done, end);
+    k += n - 1;
   }
   if (G.t1 - done > 120) gap(done, G.t1);
   row.insertAdjacentHTML('beforeend', h);
@@ -2795,7 +2807,8 @@ function guideJump(d) {
   G.cursor = d ? G.t0 + grid.scrollLeft / G.ppm * 60 + 60 : 0;
 }
 // The panel above the grid. k is the show's place in its channel's list; -1 is a stretch with no listing.
-function guideInfo(id, k) {
+// n > 1: the cell holds n short items from k on; the panel describes the one on now (or the first) and names the rest.
+function guideInfo(id, k, n) {
   var c = id ? byId(id) : null, t = nowS(), w = $('g-watch'), bar = $('g-bar');
   if (!c) {
     G.sel = null;
@@ -2805,8 +2818,14 @@ function guideInfo(id, k) {
     bar.classList.remove('on'); w.style.display = 'none';
     return;
   }
-  var p = k >= 0 ? showsOf(id)[k] || null : null;
-  G.sel = { id: id, k: p ? k : -1 };
+  var list = showsOf(id), p = k >= 0 ? list[k] || null : null, also = '', i;
+  n = p && n > 1 ? Math.min(n, list.length - k) : 1;
+  G.sel = { id: id, k: p ? k : -1, n: n };
+  if (n > 1) {
+    for (i = k; i < k + n; i++) { if (list[i][0] <= t && t < list[i][1]) p = list[i]; }
+    for (i = k; i < k + n; i++) { if (list[i] !== p) also += (also ? ' · ' : '') + clockT(list[i][0]) + ' ' + showTitle(list[i]); }
+    also = 'With it: ' + also;
+  }
   $('g-ch-en').textContent = c.name;
   $('g-ch-ar').textContent = c.ar || '';
   $('g-t-en').textContent = p ? showTitle(p) : 'Live broadcast';
@@ -2817,7 +2836,7 @@ function guideInfo(id, k) {
   else $('g-when').textContent = (day === 'Today' ? '' : day + ' · ') + clockT(p[0]) + ' – ' + clockT(p[1]) + (p[4] ? ' · ' + p[4] : '');
   bar.classList.toggle('on', live);
   if (live) bar.firstChild.style.width = ((t - p[0]) / (p[1] - p[0]) * 100).toFixed(1) + '%';
-  $('g-about').textContent = p ? String(p[5] || '') : (guide.at ? 'No programme details for this channel right now.' : 'Programme details have not arrived yet. Every channel still plays.');
+  $('g-about').textContent = p ? String(p[5] || '') + (also ? (p[5] ? ' ' : '') + also : '') : (guide.at ? 'No programme details for this channel right now.' : 'Programme details have not arrived yet. Every channel still plays.');
   w.style.display = '';
   $('g-watch-name').textContent = ' ' + c.name;
   guideMark();
@@ -2837,7 +2856,7 @@ function guideSelect(el) {
   var id = el.getAttribute('data-id'), k = -1;
   if (el.classList.contains('g-who')) { var p = showAt(id, nowS()); k = p ? showsOf(id).indexOf(p) : -1; }
   else k = +el.getAttribute('data-k');
-  guideInfo(id, k);
+  guideInfo(id, k, +el.getAttribute('data-n') || 1);
 }
 function guideWatch() { if (G.sel) play(G.sel.id, 'guide'); }
 // A tap chooses a programme (the panel describes it); a second tap on what is on
