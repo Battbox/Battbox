@@ -193,6 +193,8 @@ def both(a, b):
     abouts = [x[4] for x in (a, b) if x and x[4]]
     about = next((t for t in abouts if not is_arabic(t)), "") or (abouts[0] if abouts else "")
     ep = next((x[3] for x in (a, b) if x and x[3]), "")
+    if any(t and about.lower().startswith(t.lower()) and len(about) < len(t) + 12 for t in (en, ar)):
+        about = ""                      # a description that only says the title again
     return [a[0], a[1], en, ar, ep, shorten(about)]
 
 
