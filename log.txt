@@ -1,0 +1,29 @@
+11 channels in Other
+jordan-drama     source 1: from here tier 0 720p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/Onidel) > rendition 200, 200 > picture 200, 200
+jordan-comedy    source 1: from here tier 0 720p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/HostHatch) > rendition 200, 200 > picture 200, 200
+al-rayyan-old    source 1: from here tier 0 1080p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/HostHatch) > rendition 200, 200 > picture 200, 200
+jordan-archive   source 1: from here tier 0 1080p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/HostHatch) > rendition 200, 200 > picture 200, 200
+jordan-kitchen   source 1: from here tier 0 1080p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/DigitalOcean) > rendition 200, 200 > picture 200, 200
+jordan-songs     source 1: from here tier 0 1080p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/Onidel) > rendition 200, 200 > picture 200, 200
+jordan-tourism   source 1: from here tier 0 1080p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/Onidel) > rendition 200, 200 > picture 200, 200
+al-shallal       source 1: from here tier 0 1080p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/HostHatch) > rendition 200, 200 > picture 200, 200
+sharqiya-kalba   source 1: from here tier 0 1080p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/Onidel) > rendition 200, 200 > picture 200, 200
+2m-monde         source 1: from here tier 0 1080p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/Onidel) > rendition 200, 200 > picture 200, 200
+2m-monde         source 2: from here tier 0 540p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle) after redirect > rendition 200, 200 > picture 200, 200
+chada-tv         source 1: from here tier 0 720p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/DigitalOcean) > rendition 200, 200 > picture 200, 200
+chada-tv         source 2: from here tier 0 720p cors=True  | from Australia PLAYS: playlist 200 (Sydney/Oracle), 200 (Sydney/VERGETEL), 200 (Sydney/HostHatch) > rendition 200, 200 > picture 200, 200
+92 measurements asked of Globalping
+jordan-archive-1     PLAYS: picture after 3.4s, 1280x720, ran on 25s 
+al-rayyan-old-1      PLAYS: picture after 3.4s, 640x360, ran on 25s (bufferAppendNoProgress)
+jordan-comedy-1      PLAYS: picture after 4.0s, 1920x1080, ran on 25s 
+jordan-drama-1       PLAYS: picture after 4.0s, 2100x1080, ran on 25s 
+jordan-tourism-1     PLAYS: picture after 1.0s, 640x360, ran on 25s 
+al-shallal-1         PLAYS: picture after 1.0s, 426x240, ran on 25s 
+jordan-songs-1       PLAYS: picture after 2.0s, 1920x1080, ran on 25s (bufferAppendNoProgress)
+jordan-kitchen-1     PLAYS: picture after 1.0s, 1920x1080, ran on 26s (bufferAppendNoProgress)
+2m-monde-1           PLAYS: picture after 1.0s, 1280x720, ran on 25s 
+sharqiya-kalba-1     PLAYS: picture after 2.0s, 640x360, ran on 25s (bufferAppendNoProgress)
+chada-tv-1           PLAYS: picture after 2.0s, 1280x720, ran on 25s 
+2m-monde-2           PLAYS: picture after 2.0s, 640x360, ran on 32s (bufferStalledError | bufferAppendNoProgress | aborted | aborted | bufferAppendNoProgress | bufferAppendNoProgress | buff)
+chada-tv-2           PLAYS: picture after 2.0s, 1280x720, ran on 25s (bufferSeekOverHole)
+3 sheets
