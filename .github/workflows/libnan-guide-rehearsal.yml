@@ -7,7 +7,7 @@ name: Libnan guide rehearsal (temporary)
 "on":
   push:
     branches: [libnan-guide-rehearsal]
-    paths: ['probe/**', 'scripts/build_guide.py', 'scripts/guide_sources.json', '.github/workflows/libnan-guide-rehearsal.yml']
+    paths: ['scripts/build_guide.py', 'scripts/guide_sources.json', '.github/workflows/libnan-guide-rehearsal.yml']
 
 permissions:
   contents: write
@@ -30,14 +30,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/data/out" "$RUNNER_TEMP/data/raw"
           python3 scripts/build_guide.py "$RUNNER_TEMP/data/out" --save "$RUNNER_TEMP/data/raw" 2>&1 | tee "$RUNNER_TEMP/data/build.log" || true
 
-      - name: Save a few more answers
-        run: python3 probe/rehearse.py "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/data/probe.log" || true
-
       - name: Hand the answers back
         run: |
           cd "$RUNNER_TEMP/data"
           gzip -9 raw/*.html raw/*.json 2>/dev/null || true
-          du -sh . raw extra out 2>/dev/null || true
+          du -sh . raw out 2>/dev/null || true
           git init -q -b libnan-guide-rehearsal-data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
