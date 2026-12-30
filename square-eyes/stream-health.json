@@ -20,6 +20,10 @@
   "https://amg01076-lightning-amg01076c3-lg-au-7573.playouts.now.amagi.tv/playlist/amg01076-lightning-now90s-lgau/playlist.m3u8": {
    "channel": "nowrock",
    "since": "2026-12-28"
+  },
+  "https://d1ajqvq0vxzy02.cloudfront.net/10007/99993043/hls/master.m3u8?ads.xumo_channelId=99993043": {
+   "channel": "badgirls",
+   "since": "2026-12-30"
   }
  }
 }
