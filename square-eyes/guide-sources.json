@@ -74,13 +74,6 @@
     "how": "agrees with the one in use",
     "for": "https://d29h829bjuxghm.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99993100",
     "since": "2026-12-28"
-   },
-   {
-    "source": "S:CA3900028KU",
-    "from": "Samsung TV Plus",
-    "how": "agrees with the one in use",
-    "for": "https://d29h829bjuxghm.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99993100",
-    "since": "2026-12-29"
    }
   ],
   "baywatch": [
@@ -910,6 +903,9 @@
   ]
  },
  "wrong": {
+  "barney": [
+   "S:US1600011FY"
+  ],
   "dickvan": [
    "R:b84d4953c086589c9d5202b7895552a7"
   ],
