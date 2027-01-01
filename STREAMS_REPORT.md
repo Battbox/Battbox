@@ -1,14 +1,14 @@
 # Stream Sync Report
 
-**Generated:** 2026-12-31 08:52 UTC
+**Generated:** 2027-01-01 09:09 UTC
 **Validation:** playlist + segment + CORS check, as the app loads them
-**Run time:** 30s
+**Run time:** 28s
 
 - **Channels with a verified source:** 138 of 168
-- **Verified sources in total:** 203
+- **Verified sources in total:** 205
 - **Channels with nothing verified:** 30
 
-- **Channels whose source list changed:** 11
+- **Channels whose source list changed:** 9
 
 ## Channels with nothing verified
 
@@ -17,11 +17,13 @@ They stay in the app (the stream may only be blocked for the GitHub runner) and 
 | Channel | Sources kept | Why the best one failed |
 |---|---|---|
 | Tele Liban (`teleliban`) | 2 | HTTP 401 (with and without our Origin) |
+| Red TV (`red-tv`) | 1 | HTTP 404 |
 | Alhurra (`alhurra`) | 4 | rendition: HTTP 404 |
 | Al Mamlaka (`almamlaka`) | 3 | HTTP 401 (with and without our Origin) |
 | Al Mashhad (`almashhad`) | 1 | HTTP 400 |
 | Al Qahera News (`al-qahera-news`) | 2 | HTTP 400 |
-| Rotana Khalijia (`rotana-khalijia`) | 1 | [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed:  |
+| iFilm Arabic (`ifilm-ar`) | 3 | HTTP 404 |
+| Rotana Khalijia (`rotana-khalijia`) | 2 | HTTP 403 (with and without our Origin) |
 | Nogoum FM TV (`nogoum`) | 1 | HTTP 403 (with and without our Origin) |
 | Spacetoon (`spacetoon`) | 3 | [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed:  |
 | Majid (`majid`) | 2 | [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error |
@@ -43,8 +45,6 @@ They stay in the app (the stream may only be blocked for the GitHub runner) and 
 | Falestinona (`falestinona`) | 1 | [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed:  |
 | Orient News (`orient-news`) | 2 | [Errno -2] Name or service not known |
 | Al Jazeera Documentary (`ajd`) | 5 | HTTP 404 |
-| Asharq Documentary (`asharq-doc`) | 2 | HTTP 404 |
-| Asharq Discovery (`asharq-discovery`) | 1 | HTTP 404 |
 | Noursat English (`noursat-en`) | 1 | HTTP 404 |
 
 ## Channels that only play through the device's own player
@@ -55,31 +55,22 @@ Live, but not loadable by the web player — the app switches to the native HLS 
 |---|---|
 | OTV Lebanon (`otv-lb`) | no CORS headers |
 
-## Removed this run
-
-| Channel | URL | Reason |
-|---|---|---|
-| `rotana-cinema` | `https://rotana.hibridcdn.net/rotananet/cinema_net-7Y83PP5adWixDF93/pla` | needs a custom Referer/User-Agent |
-| `rotana-clip` | `https://rotana.hibridcdn.net/rotananet/clip_net-7Y83PP5adWixDF93/playl` | needs a custom Referer/User-Agent |
-| `rotana-music` | `https://rotana.hibridcdn.net/rotananet/music_net-7Y83PP5adWixDF93/play` | needs a custom Referer/User-Agent |
-| `rotana-khalijia` | `https://rotana.hibridcdn.net/rotananet/khaleejiya_net-7Y83PP5adWixDF93` | needs a custom Referer/User-Agent |
-
 ## Per-channel detail
 
 | Channel | Verified | Kept | Best | New | Sources |
 |---|---|---|---|---|---|
 | `aljadeed` | 2 | 4 | ✅ plays everywhere · 540p | 0 | 📌❌ ✅ 📺 ❌ |
 | `lbc` | 1 | 3 | 📺 TV app only (http) · 1080p | 0 | 📌❌ 📺 ❌ |
-| `mtv-lb` | 3 | 5 | ✅ plays everywhere · 1080p | 1 | ✅ ✅ ✅ ❌ ❌ |
+| `mtv-lb` | 3 | 5 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ ✅ ❌ ❌ |
 | `otv-lb` | 1 | 2 | ⚠️ native player only · 1080p | 0 | ⚠️ ❌ |
-| `nbn` | 1 | 2 | ✅ plays everywhere · 480p | 1 | ✅ ❌ |
+| `nbn` | 1 | 2 | ✅ plays everywhere · 480p | 0 | ✅ ❌ |
 | `teleliban` | 0 | 2 | ❌ no answer · 720p | 0 | 📌❌ ❌ |
 | `lbc-sat` | 2 | 2 | ✅ plays everywhere · 540p | 0 | ✅ 📺 |
 | `mayadeen` | 1 | 3 | ✅ plays everywhere · 540p | 0 | ✅ ❌ ❌ |
 | `manar` | 1 | 3 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ ❌ |
 | `vdl` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
-| `red-tv` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
-| `lana-tv` | 2 | 2 | ✅ plays everywhere · 1080p | 1 | ✅ ✅ |
+| `red-tv` | 0 | 1 | ❌ no answer · 1080p | 0 | ❌ |
+| `lana-tv` | 2 | 2 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ |
 | `al-ittihad` | 1 | 2 | 📺 TV app only (http) · 576p | 0 | 📺 ❌ |
 | `alwifak` | 1 | 1 | 📺 TV app only (http) · 432p | 0 | 📺 |
 | `aliman` | 1 | 1 | ✅ plays everywhere · 256p | 0 | ✅ |
@@ -89,7 +80,7 @@ Live, but not loadable by the web player — the app switches to the native HLS 
 | `alarabiya` | 4 | 5 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ ✅ ✅ ❌ |
 | `al-hadath` | 4 | 4 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ ✅ ✅ |
 | `sky-news-ar` | 3 | 3 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ ✅ |
-| `asharq-news` | 2 | 3 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ ❌ |
+| `asharq-news` | 3 | 4 | ✅ plays everywhere · 1080p | 1 | ✅ ✅ ✅ ❌ |
 | `alaraby` | 2 | 4 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ ❌ ❌ |
 | `alaraby2` | 3 | 3 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ ✅ |
 | `bbc-arabic` | 3 | 3 | ✅ plays everywhere · 720p | 0 | ✅ ✅ ✅ |
@@ -106,7 +97,7 @@ Live, but not loadable by the web player — the app switches to the native HLS 
 | `al-ghad` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
 | `al-qahera-news` | 0 | 2 | ❌ no answer | 0 | ❌ ❌ |
 | `alhiwar` | 1 | 2 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ |
-| `aje` | 5 | 6 | ✅ plays everywhere · 1080p | 1 | ✅ ✅ ✅ ✅ ✅ ❌ |
+| `aje` | 5 | 6 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ ✅ ✅ ✅ ❌ |
 | `mbc1` | 1 | 3 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ ❌ |
 | `mbc-drama` | 1 | 3 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ ❌ |
 | `mbc4` | 1 | 3 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ ❌ |
@@ -117,20 +108,20 @@ Live, but not loadable by the web player — the app switches to the native HLS 
 | `bab-al-hara` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
 | `maraya` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
 | `aflam` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
-| `rotana-cinema` | 1 | 1 | ✅ plays everywhere · 540p | 0 | ✅ |
+| `rotana-cinema` | 1 | 2 | ✅ plays everywhere · 540p | 1 | ✅ ❌ |
 | `rotana-classic` | 1 | 3 | ✅ plays everywhere · 540p | 0 | ✅ ❌ ❌ |
 | `zee-alwan` | 1 | 3 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ ❌ |
-| `ifilm-ar` | 1 | 3 | ✅ plays everywhere | 0 | ✅ ❌ ❌ |
+| `ifilm-ar` | 0 | 3 | ❌ no answer | 0 | ❌ ❌ ❌ |
 | `mbc-bollywood` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
 | `fairuz` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
 | `aghani` | 1 | 1 | ✅ plays everywhere · 1084p | 0 | ✅ |
-| `one-tv` | 2 | 2 | ✅ plays everywhere · 1080p | 1 | ✅ ✅ |
-| `mfm` | 2 | 2 | ✅ plays everywhere · 1080p | 1 | ✅ ✅ |
+| `one-tv` | 2 | 2 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ |
+| `mfm` | 2 | 2 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ |
 | `onefm` | 1 | 1 | ✅ plays everywhere · 720p | 0 | ✅ |
 | `senses` | 1 | 1 | 📺 TV app only (http) · 720p | 0 | 📺 |
-| `rotana-clip` | 1 | 1 | ✅ plays everywhere · 540p | 0 | ✅ |
-| `rotana-music` | 1 | 1 | ✅ plays everywhere · 540p | 0 | ✅ |
-| `rotana-khalijia` | 0 | 1 | ❌ no answer | 0 | ❌ |
+| `rotana-clip` | 1 | 2 | ✅ plays everywhere · 540p | 1 | ✅ ❌ |
+| `rotana-music` | 1 | 2 | ✅ plays everywhere · 540p | 1 | ✅ ❌ |
+| `rotana-khalijia` | 0 | 2 | ❌ no answer | 1 | ❌ ❌ |
 | `tarab` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
 | `mbc-mood` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
 | `mazzika` | 1 | 1 | 📺 TV app only (http) · 576p | 0 | 📺 |
@@ -145,8 +136,8 @@ Live, but not loadable by the web player — the app switches to the native HLS 
 | `ad-sport1` | 0 | 1 | ❌ no answer | 0 | ❌ |
 | `ad-sport2` | 0 | 3 | ❌ no answer | 0 | ❌ ❌ ❌ |
 | `sharjah-sp` | 1 | 3 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ ❌ |
-| `ksa-sports1` | 0 | 1 | ❌ no answer · 1080p | 0 | ❌ |
-| `ksa-sports2` | 0 | 1 | ❌ no answer · 1080p | 0 | ❌ |
+| `ksa-sports1` | 0 | 1 | ❌ no answer | 0 | ❌ |
+| `ksa-sports2` | 0 | 1 | ❌ no answer | 0 | ❌ |
 | `iraqia-sport` | 1 | 1 | ✅ plays everywhere · 720p | 0 | ✅ |
 | `bahrain-sports1` | 1 | 1 | ✅ plays everywhere · 720p | 0 | ✅ |
 | `oman-sports` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
@@ -176,12 +167,12 @@ Live, but not loadable by the web player — the app switches to the native HLS 
 | `saudi-alaan` | 1 | 2 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ |
 | `sbc` | 1 | 2 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ |
 | `thikrayat` | 1 | 2 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ |
-| `thaqafiya` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
+| `thaqafiya` | 2 | 2 | ✅ plays everywhere · 1080p | 1 | ✅ ✅ |
 | `roya` | 0 | 2 | ❌ no answer | 0 | ❌ ❌ |
 | `jordan-tv` | 1 | 2 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ |
 | `amman-tv` | 2 | 3 | ✅ plays everywhere · 720p | 0 | ✅ ✅ ❌ |
 | `jordan-drama` | 1 | 1 | ✅ plays everywhere · 720p | 0 | ✅ |
-| `jordan-comedy` | 1 | 1 | ✅ plays everywhere · 720p | 0 | ✅ |
+| `jordan-comedy` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
 | `al-iraqiya` | 1 | 3 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ ❌ |
 | `al-iraqia-news` | 1 | 1 | ✅ plays everywhere · 720p | 0 | ✅ |
 | `alsharqiya` | 1 | 3 | ✅ plays everywhere · 1080p | 0 | ✅ ❌ ❌ |
@@ -210,8 +201,8 @@ Live, but not loadable by the web player — the app switches to the native HLS 
 | `halab-today` | 2 | 2 | ✅ plays everywhere · 1080p | 0 | ✅ ✅ |
 | `orient-news` | 0 | 2 | ❌ no answer | 0 | ❌ ❌ |
 | `ajd` | 0 | 5 | ❌ no answer | 0 | ❌ ❌ ❌ ❌ ❌ |
-| `asharq-doc` | 0 | 2 | ❌ no answer · 1080p | 0 | ❌ ❌ |
-| `asharq-discovery` | 0 | 1 | ❌ no answer · 1080p | 0 | ❌ |
+| `asharq-doc` | 1 | 3 | ✅ plays everywhere · 1080p | 1 | ✅ ❌ ❌ |
+| `asharq-discovery` | 1 | 2 | ✅ plays everywhere · 1080p | 1 | ✅ ❌ |
 | `alarabiya-programs` | 1 | 1 | ✅ plays everywhere · 1080p | 0 | ✅ |
 | `quran-kareem` | 3 | 5 | ✅ plays everywhere · 384p | 0 | 📌✅ 📺 📺 ❌ ❌ |
 | `sunna-tv` | 3 | 5 | ✅ plays everywhere · 384p | 0 | 📌✅ 📺 📺 ❌ ❌ |
